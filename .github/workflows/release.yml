@@ -1,4 +1,4 @@
-name: Build Signed Release APK
+name: Generate Android Signing Key
 
 on:
   workflow_dispatch:
@@ -7,40 +7,25 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  generate:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Prepare project
+      - name: Generate signing keystore
         run: |
-          npm init -y
-          npm install @capacitor/core@6.2.1 @capacitor/android@6.2.1
-          npm install --save-dev @capacitor/cli@6.2.1
-          mkdir -p www
-          cp index.html www/index.html
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.chipcompare.app",
-            "appName": "移动处理器对比",
-            "webDir": "www"
-          }
-          EOF
+          keytool -genkeypair \
+            -keystore chip-release.jks \
+            -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
+            -keypass "${{ secrets.KEYSTORE_PASSWORD }}" \
+            -alias chipkey \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Chip Compare, OU=App, O=Personal, L=Unknown, ST=Unknown, C=CN"
 
-      - name: Create Android project
-        run: |
-          npx cap add android
-          npx cap sync android
+      - name: Upload signing keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-keystore
+          path: chip-release.jks
+          retention-days: 1

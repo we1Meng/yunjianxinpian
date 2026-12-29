@@ -92,6 +92,9 @@
 
   .btn{border:1px solid rgba(255,255,255,.9);border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .16s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.58));color:#3b5fa8;box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 3px 10px rgba(100,130,180,.14)}
   .btn:active{transform:scale(.96)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(59,130,246,.28)}
+  .btn-primary:active{transform:scale(.96)}
   .btn-ghost{color:#3b5fa8}
   .btn-danger{color:#b91c1c;border-color:rgba(229,72,77,.3)}
 
@@ -241,10 +244,42 @@
   .source-pill{font-size:9.5px;padding:2px 6px;border-radius:999px;background:rgba(18,165,148,.12);color:#0f766e;font-weight:700}
   .verdict{margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.72);border:1px solid rgba(18,165,148,.2);font-size:11px;color:#2f4a45;line-height:1.5}
 
-  .settings-placeholder{text-align:center;padding:50px 18px;border-radius:20px}
-  .settings-placeholder .ico{font-size:34px;margin-bottom:10px}
-  .settings-placeholder h3{font-size:15px;font-weight:800;color:#1a2233;margin-bottom:5px}
-  .settings-placeholder p{font-size:12px;color:var(--muted)}
+  /* 设置页 / 版本更新 */
+  .settings-panel{padding:18px}
+  .version-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .version-info .app-name{font-size:16px;font-weight:800;color:#1a2233}
+  .version-info .version-current{font-size:12px;color:var(--muted);margin-top:2px}
+  .version-current strong{color:#1d4ed8}
+  .update-status{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;
+    padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.85);color:#3a4658;
+  }
+  .update-status .status-dot{width:8px;height:8px;border-radius:50%;background:#8a97ad;flex-shrink:0}
+  .update-status.ok{color:#0f766e;border-color:rgba(18,165,148,.25);background:rgba(18,165,148,.08)}
+  .update-status.ok .status-dot{background:#12a594}
+  .update-status.new{color:#1d4ed8;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08)}
+  .update-status.new .status-dot{background:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.6)}
+  .update-status.err{color:#b91c1c;border-color:rgba(229,72,77,.25);background:rgba(229,72,77,.08)}
+  .update-status.err .status-dot{background:#e5484d}
+  .update-status.loading .status-dot{background:#f59e0b;animation:pulse 1s infinite}
+  .update-detail{
+    margin-top:12px;padding:14px;border-radius:14px;
+    background:linear-gradient(160deg,rgba(59,130,246,.08),rgba(255,255,255,.58));
+    border:1px solid rgba(59,130,246,.22);
+  }
+  .update-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .new-ver{font-size:14px;font-weight:800;color:#1d4ed8}
+  .new-date{font-size:11px;color:var(--muted);font-weight:600}
+  .update-log{margin:0 0 12px 18px;padding:0;color:#2f3b52;font-size:12px;line-height:1.7}
+  .update-log li{margin-bottom:3px}
+  .update-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .update-tip{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
+  .about-list{display:flex;flex-direction:column;gap:8px}
+  .about-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:8px 0;border-bottom:1px solid rgba(120,140,180,.08)}
+  .about-row:last-child{border-bottom:none}
+  .about-row span:first-child{color:var(--muted);flex-shrink:0;font-weight:600}
+  .about-row span:last-child{color:#2a3548;font-weight:550;text-align:right}
 
   .floating-island{
     position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
@@ -391,10 +426,41 @@
   </section>
 
   <section id="view-settings" class="view-section">
-    <div class="card glass settings-placeholder">
-      <div class="ico">⚙️</div>
-      <h3>设置 / 个人主页</h3>
-      <p>先占位，后续可加主题、数据来源说明、收藏对比方案、版本更新。</p>
+    <div class="card glass settings-panel">
+      <div class="card-title">版本更新 <small>检查新版本并下载</small></div>
+      <div class="version-top">
+        <div class="version-info">
+          <div class="app-name">云间芯片</div>
+          <div class="version-current">当前版本 <strong id="currentVersionText">v1.0.0 (Build 1)</strong></div>
+        </div>
+        <button class="btn btn-primary" id="checkUpdateBtn">检查更新</button>
+      </div>
+      <div class="update-status" id="updateStatus">
+        <span class="status-dot"></span>
+        <span id="updateStatusText">点击“检查更新”获取最新版本信息</span>
+      </div>
+      <div class="update-detail" id="updateDetail" style="display:none;">
+        <div class="update-head">
+          <span class="new-ver" id="newVersionName"></span>
+          <span class="new-date" id="newReleaseDate"></span>
+        </div>
+        <ul class="update-log" id="updateLog"></ul>
+        <div class="update-actions">
+          <button class="btn btn-primary" id="downloadUpdateBtn">立即下载更新</button>
+          <button class="btn btn-ghost" id="ignoreUpdateBtn">稍后再说</button>
+        </div>
+        <div class="update-tip" id="updateTip"></div>
+      </div>
+    </div>
+
+    <div class="card glass settings-panel">
+      <div class="card-title">关于与数据说明</div>
+      <div class="about-list">
+        <div class="about-row"><span>数据范围</span><span>骁龙 / 天玑 / 苹果 A 系列，约 150 款</span></div>
+        <div class="about-row"><span>评分口径</span><span>频率 25% + 制程 20% + 能效 20% + 单核 15% + 多核 20%</span></div>
+        <div class="about-row"><span>实测来源</span><span>极客湾 / 小白测评 / WHYLAB / 大米评测等公开数据整理</span></div>
+        <div class="about-row"><span>免责声明</span><span>数据仅供横向参考，实际体验受整机散热与调校影响</span></div>
+      </div>
     </div>
   </section>
 </div>
@@ -675,6 +741,9 @@ const statsBar=document.getElementById("statsBar");
 const vendorAccordion=document.getElementById("vendorAccordion");
 const tableModal=document.getElementById("tableModal");
 
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
 function norm(s){return String(s||"").toLowerCase().replace(/[\s\-_·]/g,"")}
 function searchHay(c){return norm(c.name+" "+(c.aliases||[]).join(" ")+" "+c.year)}
 function matchesSearch(c,q){
@@ -961,11 +1030,98 @@ document.getElementById("clearBtn").onclick=()=>{
   renderSelectionBar();renderTable();renderChart();updateSelStat();
 };
 
+/* ================= 版本更新 ================= */
+const APP_VERSION = { code: 1, name: "1.0.0" };
+const currentVersionText = document.getElementById("currentVersionText");
+if (currentVersionText) currentVersionText.textContent = `v${APP_VERSION.name} (Build ${APP_VERSION.code})`;
+
+const checkUpdateBtn = document.getElementById("checkUpdateBtn");
+const updateStatusEl = document.getElementById("updateStatus");
+const updateStatusText = document.getElementById("updateStatusText");
+const updateDetail = document.getElementById("updateDetail");
+const newVersionName = document.getElementById("newVersionName");
+const newReleaseDate = document.getElementById("newReleaseDate");
+const updateLog = document.getElementById("updateLog");
+const downloadUpdateBtn = document.getElementById("downloadUpdateBtn");
+const ignoreUpdateBtn = document.getElementById("ignoreUpdateBtn");
+const updateTip = document.getElementById("updateTip");
+
+let latestRemoteVersion = null;
+let hasCheckedUpdate = false;
+
+function setUpdateStatus(type, text){
+  updateStatusEl.className = "update-status " + type;
+  updateStatusText.textContent = text;
+}
+
+async function checkForUpdates(silent = false){
+  if (!silent) {
+    checkUpdateBtn.disabled = true;
+    checkUpdateBtn.textContent = "检查中...";
+    setUpdateStatus("loading", "正在检查更新...");
+  }
+  updateDetail.style.display = "none";
+  try {
+    if (location.protocol === "file:") {
+      throw new Error("当前是本地文件打开，无法读取 version.json。请部署到 HTTPS 网址后再检查更新。");
+    }
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("version.json 读取失败 (" + res.status + ")");
+    const data = await res.json();
+    latestRemoteVersion = data;
+    const remoteCode = Number(data.versionCode || 0);
+    const remoteName = data.versionName || "未知版本";
+
+    if (remoteCode > APP_VERSION.code) {
+      setUpdateStatus("new", `发现新版本 v${remoteName} (Build ${remoteCode})`);
+      newVersionName.textContent = `v${remoteName} (Build ${remoteCode})`;
+      newReleaseDate.textContent = data.releaseDate ? `发布日期：${data.releaseDate}` : "";
+      const logs = Array.isArray(data.changelog)
+        ? data.changelog
+        : (data.changelog ? [data.changelog] : ["暂无更新说明"]);
+      updateLog.innerHTML = logs.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+      updateTip.textContent = data.downloadUrl
+        ? ""
+        : "提示：version.json 里尚未配置 downloadUrl。";
+      updateDetail.style.display = "block";
+    } else {
+      setUpdateStatus("ok", `当前已是最新版本 v${APP_VERSION.name} (Build ${APP_VERSION.code})`);
+      updateDetail.style.display = "none";
+    }
+  } catch (err) {
+    setUpdateStatus("err", "检查更新失败：" + (err.message || "请检查网络或 version.json 是否已上传"));
+  } finally {
+    checkUpdateBtn.disabled = false;
+    checkUpdateBtn.textContent = "检查更新";
+  }
+}
+
+checkUpdateBtn.addEventListener("click", () => checkForUpdates(false));
+
+downloadUpdateBtn.addEventListener("click", () => {
+  if (!latestRemoteVersion) return;
+  const url = latestRemoteVersion.downloadUrl;
+  if (!url) {
+    alert("更新包下载链接尚未配置，请联系开发者。");
+    return;
+  }
+  window.open(url, "_blank");
+});
+
+ignoreUpdateBtn.addEventListener("click", () => {
+  updateDetail.style.display = "none";
+  setUpdateStatus("ok", "已忽略本次更新，可稍后再次检查");
+});
+
 function switchView(view){
   document.querySelectorAll(".view-section").forEach(s=>s.classList.remove("active"));
   document.getElementById("view-"+view)?.classList.add("active");
   document.querySelectorAll(".island-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   if(view==="compare"){requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()})}
+  if(view==="settings" && !hasCheckedUpdate && location.protocol !== "file:"){
+    hasCheckedUpdate = true;
+    checkForUpdates(true);
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));

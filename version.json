@@ -1,0 +1,12 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "releaseDate": "2026-12-29",
+  "changelog": [
+    "新增天玑 9500S、9600M、骁龙 8 Elite Gen 5 V 等处理器",
+    "新增厂商 → 年份双层折叠，按需渲染减少掉帧",
+    "对比表支持放大与横屏查看",
+    "顶部标识更新为「云间芯片」"
+  ],
+  "downloadUrl": "https://你的域名/你的仓库/cloud-chip-v1.1.0.apk"
+}

@@ -12,11 +12,13 @@ jobs:
 
     steps:
       - name: Generate signing keystore
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          keytool -genkeypair \
+          keytool -genkeypair -noprompt \
             -keystore chip-release.jks \
-            -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
-            -keypass "${{ secrets.KEYSTORE_PASSWORD }}" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEYSTORE_PASSWORD" \
             -alias chipkey \
             -keyalg RSA \
             -keysize 2048 \

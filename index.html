@@ -849,7 +849,24 @@ async function fetchJSON(url){
 }
 
 
+  
 async function loadData(){
+  function buildRecent(list){
+    const now = new Date();
+    const cutoff = new Date(now);
+    cutoff.setMonth(cutoff.getMonth() - 3);
+
+    return list.filter(chip => {
+      const time = Date.parse(chip.date || "");
+      return Number.isFinite(time) &&
+        time >= cutoff.getTime() &&
+        time <= now.getTime() &&
+        (chip.official || chip.review);
+    }).sort((a,b) =>
+      new Date(b.date) - new Date(a.date)
+    );
+  }
+
   try{
     const chipsData = await fetchJSON(CHIPS_URL)
       .catch(()=>fetchJSON("./chips.json"));
@@ -859,10 +876,10 @@ async function loadData(){
     }
 
     CHIPS = prepareChips(chipsData);
-    RECENT_CHIPS = [];
+    RECENT_CHIPS = buildRecent(chipsData);
 
     localStorage.setItem("yunjian_chips", JSON.stringify(chipsData));
-    localStorage.setItem("yunjian_recent", "[]");
+    localStorage.setItem("yunjian_recent", JSON.stringify(RECENT_CHIPS));
 
     dataStatus.textContent = `已同步最新数据 · 共 ${CHIPS.length} 款芯片`;
   }catch(err){
@@ -872,7 +889,7 @@ async function loadData(){
       );
 
       CHIPS = prepareChips(cachedChips);
-      RECENT_CHIPS = [];
+      RECENT_CHIPS = buildRecent(cachedChips);
 
       dataStatus.textContent = CHIPS.length
         ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款`

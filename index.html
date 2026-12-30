@@ -49,7 +49,7 @@
   }
   .glass>*{position:relative;z-index:2}
 
-  .hero{text-align:center;margin-bottom:22px;padding-top:4px}
+  .hero{text-align:center;margin-bottom:20px;padding-top:4px}
   .hero .badge{
     display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.6px;
     color:#3b5fa8;font-weight:800;
@@ -62,10 +62,9 @@
     font-size:clamp(24px,4.8vw,42px);font-weight:820;letter-spacing:-1px;
     background:linear-gradient(115deg,#1a2233 5%,#3b82f6 38%,#8b5cf6 68%,#1a2233 96%);
     background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:8px;animation:shine 9s linear infinite;
+    margin-bottom:0;animation:shine 9s linear infinite;
   }
   @keyframes shine{to{background-position:200% center}}
-  .hero p{color:var(--muted);font-size:13px;max-width:720px;margin:0 auto;line-height:1.65}
 
   .view-section{display:none}
   .view-section.active{display:block;animation:fadeUp .3s ease}
@@ -92,9 +91,6 @@
 
   .btn{border:1px solid rgba(255,255,255,.9);border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .16s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.58));color:#3b5fa8;box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 3px 10px rgba(100,130,180,.14)}
   .btn:active{transform:scale(.96)}
-  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-  .btn-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(59,130,246,.28)}
-  .btn-primary:active{transform:scale(.96)}
   .btn-ghost{color:#3b5fa8}
   .btn-danger{color:#b91c1c;border-color:rgba(229,72,77,.3)}
 
@@ -158,15 +154,8 @@
   .vendor-panel.open .vendor-body{display:block}
 
   .year-accordion{display:flex;flex-direction:column;gap:7px}
-  .year-panel{
-    border-radius:12px;overflow:hidden;
-    background:rgba(255,255,255,.38);
-    border:1px solid rgba(255,255,255,.7);
-  }
-  .year-header{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:9px 12px;cursor:pointer;user-select:none;
-  }
+  .year-panel{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.7)}
+  .year-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;cursor:pointer;user-select:none}
   .year-header:active{background:rgba(255,255,255,.5)}
   .year-panel.open .year-header{background:rgba(255,255,255,.58)}
   .year-header-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
@@ -227,6 +216,8 @@
   .meta-tag.vendor-qualcomm{color:#b91c1c;background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.25)}
   .meta-tag.vendor-mediatek{color:#0f766e;background:rgba(18,165,148,.12);border-color:rgba(18,165,148,.25)}
   .meta-tag.vendor-apple{color:#5b21b6;background:rgba(124,92,255,.12);border-color:rgba(124,92,255,.25)}
+  .linked-badge{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(59,130,246,.12);color:#1d4ed8;font-weight:700}
+  .linked-badge.miss{background:rgba(120,140,180,.12);color:var(--muted)}
   .recent-dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .data-panel{border-radius:14px;padding:12px 13px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85)}
   .data-panel.official{background:linear-gradient(160deg,rgba(59,130,246,.1),rgba(255,255,255,.58));border-color:rgba(59,130,246,.22)}
@@ -241,49 +232,16 @@
   .kv-val{font-weight:650;color:#1f2a3d;text-align:right}
   .kv-val.good{color:#0f766e}
   .review-sources{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-  .source-pill{font-size:9.5px;padding:2px 6px;border-radius:999px;background:rgba(18,165,148,.12);color:#0f766e;font-weight:700}
+  .source-pill{font-size:9.5px;padding:2px 6px;border-radius:999px;background:rgba(18,165,148,.12);color:#0f766e;font-weight:700;text-decoration:none;display:inline-block}
   .verdict{margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.72);border:1px solid rgba(18,165,148,.2);font-size:11px;color:#2f4a45;line-height:1.5}
+  .env-note{font-size:10px;color:var(--dim);margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+  .env-chip{background:rgba(120,140,180,.1);padding:2px 6px;border-radius:6px}
 
-  /* 设置页 / 版本更新 */
-  .settings-panel{padding:18px}
-  .version-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-  .version-info .app-name{font-size:16px;font-weight:800;color:#1a2233}
-  .version-info .version-current{font-size:12px;color:var(--muted);margin-top:2px}
-  .version-current strong{color:#1d4ed8}
-  .update-status{
-    display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;
-    padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.55);
-    border:1px solid rgba(255,255,255,.85);color:#3a4658;
-  }
-  .update-status .status-dot{width:8px;height:8px;border-radius:50%;background:#8a97ad;flex-shrink:0}
-  .update-status.ok{color:#0f766e;border-color:rgba(18,165,148,.25);background:rgba(18,165,148,.08)}
-  .update-status.ok .status-dot{background:#12a594}
-  .update-status.new{color:#1d4ed8;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08)}
-  .update-status.new .status-dot{background:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.6)}
-  .update-status.err{color:#b91c1c;border-color:rgba(229,72,77,.25);background:rgba(229,72,77,.08)}
-  .update-status.err .status-dot{background:#e5484d}
-  .update-status.loading .status-dot{background:#f59e0b;animation:pulse 1s infinite}
-  .update-detail{
-    margin-top:12px;padding:14px;border-radius:14px;
-    background:linear-gradient(160deg,rgba(59,130,246,.08),rgba(255,255,255,.58));
-    border:1px solid rgba(59,130,246,.22);
-  }
-  .update-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-  .new-ver{font-size:14px;font-weight:800;color:#1d4ed8}
-  .new-date{font-size:11px;color:var(--muted);font-weight:600}
-  .update-log{margin:0 0 12px 18px;padding:0;color:#2f3b52;font-size:12px;line-height:1.7}
-  .update-log li{margin-bottom:3px}
-  .update-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .update-tip{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
-  .about-list{display:flex;flex-direction:column;gap:8px}
-  .about-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:8px 0;border-bottom:1px solid rgba(120,140,180,.08)}
-  .about-row:last-child{border-bottom:none}
-  .about-row span:first-child{color:var(--muted);flex-shrink:0;font-weight:600}
-  .about-row span:last-child{color:#2a3548;font-weight:550;text-align:right}
+  .data-status{font-size:11px;color:var(--dim);text-align:center;margin-top:6px}
 
   .floating-island{
     position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
-    display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:999px;z-index:999;
+    display:flex;align-items:center;justify-content:center;gap:24px;padding:6px 24px;border-radius:999px;z-index:999;
     background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
     backdrop-filter:blur(26px) saturate(200%);
     -webkit-backdrop-filter:blur(26px) saturate(200%);
@@ -296,8 +254,8 @@
     background:transparent;color:#4a5a75;cursor:pointer;
     transition:all .18s ease;-webkit-tap-highlight-color:transparent;
   }
-  .island-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .island-btn span{font-size:9px;font-weight:750;letter-spacing:.2px}
+  .island-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .island-btn span{font-size:9.5px;font-weight:750;letter-spacing:.2px}
   .island-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.24),rgba(139,92,246,.16));border-color:rgba(255,255,255,.85);color:#1d4ed8;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 4px 14px rgba(59,130,246,.22)}
   .island-btn:active{transform:scale(.94)}
 
@@ -311,8 +269,8 @@
     .stat .n{font-size:18px}
     .vendor-top{display:none}
     .vendor-header{padding:11px 12px}
-    .floating-island{bottom:12px;padding:5px 7px}
-    .island-btn{width:56px;height:46px}
+    .floating-island{bottom:12px;padding:5px 18px;gap:20px}
+    .island-btn{width:58px;height:46px}
     .table-modal{padding:6px}
   }
 </style>
@@ -322,20 +280,20 @@
   <header class="hero">
     <div class="badge">云间芯片</div>
     <h1>移动处理器数据与对比</h1>
-    <p>左侧看近三个月新芯片官方与实测；中间按厂商 → 年份展开，按需渲染减少掉帧。</p>
   </header>
 
   <section id="view-recent" class="view-section active">
     <div class="recent-intro">
       <div>
         <h2>近三个月芯片发布数据 <span>官方 vs 博主实测</span></h2>
-        <p>按发布时间从新到旧，左侧官方规格，右侧第三方实测汇总。</p>
+        <p>按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。</p>
       </div>
     </div>
     <div class="source-note">
       数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。
     </div>
     <div class="recent-list" id="recentList"></div>
+    <div class="data-status" id="dataStatus">正在加载芯片数据...</div>
   </section>
 
   <section id="view-compare" class="view-section">
@@ -424,45 +382,6 @@
       </div>
     </div>
   </section>
-
-  <section id="view-settings" class="view-section">
-    <div class="card glass settings-panel">
-      <div class="card-title">版本更新 <small>检查新版本并下载</small></div>
-      <div class="version-top">
-        <div class="version-info">
-          <div class="app-name">云间芯片</div>
-          <div class="version-current">当前版本 <strong id="currentVersionText">v1.0.0 (Build 1)</strong></div>
-        </div>
-        <button class="btn btn-primary" id="checkUpdateBtn">检查更新</button>
-      </div>
-      <div class="update-status" id="updateStatus">
-        <span class="status-dot"></span>
-        <span id="updateStatusText">点击“检查更新”获取最新版本信息</span>
-      </div>
-      <div class="update-detail" id="updateDetail" style="display:none;">
-        <div class="update-head">
-          <span class="new-ver" id="newVersionName"></span>
-          <span class="new-date" id="newReleaseDate"></span>
-        </div>
-        <ul class="update-log" id="updateLog"></ul>
-        <div class="update-actions">
-          <button class="btn btn-primary" id="downloadUpdateBtn">立即下载更新</button>
-          <button class="btn btn-ghost" id="ignoreUpdateBtn">稍后再说</button>
-        </div>
-        <div class="update-tip" id="updateTip"></div>
-      </div>
-    </div>
-
-    <div class="card glass settings-panel">
-      <div class="card-title">关于与数据说明</div>
-      <div class="about-list">
-        <div class="about-row"><span>数据范围</span><span>骁龙 / 天玑 / 苹果 A 系列，约 150 款</span></div>
-        <div class="about-row"><span>评分口径</span><span>频率 25% + 制程 20% + 能效 20% + 单核 15% + 多核 20%</span></div>
-        <div class="about-row"><span>实测来源</span><span>极客湾 / 小白测评 / WHYLAB / 大米评测等公开数据整理</span></div>
-        <div class="about-row"><span>免责声明</span><span>数据仅供横向参考，实际体验受整机散热与调校影响</span></div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <div class="table-modal" id="tableModal">
@@ -486,245 +405,25 @@
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
   </button>
-  <button class="island-btn" data-view="settings">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-    <span>我的</span>
-  </button>
 </nav>
 
 <script>
-/* ================= 近期芯片 ================= */
-const RECENT_CHIPS = [
-  {name:"天玑 9600",vendor:"mediatek",date:"2026-12-02",tier:"旗舰 / 次旗舰",
-    official:{"制程工艺":"台积电 2nm","CPU 架构":"8 核全大核，最高 4.4GHz","GPU":"G2-Ultra","内存/闪存":"LPDDR6 + UFS 4.1","官方宣称":"同档能效提升约 35%，AI 算力增强"},
-    review:{"GB6 单核 / 多核":"3700 / 11520","安兔兔 V11":"约 372 万分","《原神》帧率/整机功耗":"59.8fps / 4.7W","《王者荣耀》":"119.8fps / 3.1W","机身最高温度":"42.9℃","能效评价":"中低负载极佳，高负载稳帧靠整机散热","verdict":"同档能效非常突出，日常发热控制优于上一代，重载游戏建议搭配散热背夹。"},
-    sources:["小白测评","极客湾","WHYLAB"]},
-  {name:"骁龙 8 Elite Gen 6",vendor:"qualcomm",date:"2026-11-18",tier:"旗舰",
-    official:{"制程工艺":"台积电 2nm","CPU 架构":"Oryon 3，2×5.0GHz + 6×4.0GHz","GPU":"Adreno 850","内存/闪存":"LPDDR6 + UFS 4.1","官方宣称":"CPU +22%，能效 +35%，AI 120 TOPS"},
-    review:{"GB6 单核 / 多核":"4210 / 12980","安兔兔 V11":"约 415 万分","《原神》帧率/整机功耗":"60.2fps / 5.1W","芯片平均功耗":"约 4.2W","机身最高温度":"43.8℃","30 分钟持续衰减":"约 6%","verdict":"峰值目前安卓最强，持续释放稳定，但满载绝对功耗偏高，散热决定上限。"},
-    sources:["极客湾","小白测评","大米评测"]},
-  {name:"天玑 9600 Pro",vendor:"mediatek",date:"2026-11-05",tier:"旗舰",
-    official:{"制程工艺":"台积电 2nm","CPU 架构":"2×4.55GHz + 3×4.35GHz + 3×3.10GHz","GPU":"G2-Ultra NX","内存/闪存":"LPDDR6 + UFS 4.1","官方宣称":"GPU 光追 +40%，整机能效 +30%"},
-    review:{"GB6 单核 / 多核":"3820 / 12040","《原神》帧率/整机功耗":"60.1fps / 5.3W","《星穹铁道》":"59.6fps / 6.1W","机身最高温度":"45.2℃","能效评价":"GPU 能效优秀，重载温度略高","verdict":"图形性能拉满，适合高画质游戏；日常能效与 9600 接近。"},
-    sources:["极客湾","WHYLAB"]},
-  {name:"苹果 A20 Pro",vendor:"apple",date:"2026-10-20",tier:"旗舰",
-    official:{"制程工艺":"台积电 2nm","CPU 架构":"2×4.93GHz + 4×2.6GHz","GPU":"自研 6 核 GPU","NPU":"16 核神经网络引擎","官方宣称":"CPU +18%，GPU 光追 2.5×"},
-    review:{"GB6 单核 / 多核":"4300 / 13010","单核能效":"继续大幅领先安卓","《原神》机身温度":"42.5℃","持续整机功耗":"约 4.9W","GPU 峰值功耗":"约 7.8W","verdict":"单核和日常能效顶级，散热改善后高负载温度可接受，极限 GPU 功耗仍高。"},
-    sources:["极客湾","钟文泽","大米评测"]},
-  {name:"骁龙 8 Gen 5",vendor:"qualcomm",date:"2026-10-08",tier:"旗舰 / 次旗舰",
-    official:{"制程工艺":"台积电 3nm","CPU 架构":"8 核 Oryon，最高 3.8GHz","GPU":"Adreno 840","内存/闪存":"LPDDR5X + UFS 4.1","官方宣称":"同性能功耗下降 28%"},
-    review:{"GB6 单核 / 多核":"3300 / 10020","《原神》帧率/整机功耗":"59.4fps / 4.9W","机身最高温度":"43.5℃","能效评价":"次旗舰能效很稳，温控友好","verdict":"定位低于 8 Elite Gen 6，但能效和温控更均衡。"},
-    sources:["小白测评","WHYLAB"]}
-];
-
 const VENDOR_COLORS={qualcomm:"#e5484d",mediatek:"#12a594",apple:"#7c5cff"};
 const VENDOR_NAMES={qualcomm:"骁龙",mediatek:"天玑",apple:"苹果"};
-
-function renderRecentChips(){
-  const wrap=document.getElementById("recentList");
-  wrap.innerHTML="";
-  RECENT_CHIPS.forEach(chip=>{
-    const card=document.createElement("div");
-    card.className="recent-card glass";
-    const officialRows=Object.entries(chip.official).map(([k,v])=>`<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val">${v}</span></div>`).join("");
-    const reviewRows=Object.entries(chip.review).filter(([k])=>k!=="verdict").map(([k,v])=>`<div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val ${/能效|温度|功耗/.test(k)?'good':''}">${v}</span></div>`).join("");
-    const sourcesHtml=chip.sources.map(s=>`<span class="source-pill">${s}</span>`).join("");
-    card.innerHTML=`
-      <div class="recent-head"><div class="recent-title-wrap">
-        <span class="recent-name">${chip.name}</span>
-        <span class="meta-tag vendor-${chip.vendor}">${VENDOR_NAMES[chip.vendor]}</span>
-        <span class="meta-tag">${chip.date}</span><span class="meta-tag">${chip.tier}</span>
-      </div></div>
-      <div class="recent-dual">
-        <div class="data-panel official"><div class="panel-title">厂家官方数据 <small>发布会 / 官网</small></div><div class="kv-list">${officialRows}</div></div>
-        <div class="data-panel review"><div class="panel-title">博主实测数据 <small>第三方测试</small></div><div class="kv-list">${reviewRows}</div><div class="review-sources">${sourcesHtml}</div><div class="verdict">${chip.review.verdict}</div></div>
-      </div>`;
-    wrap.appendChild(card);
-  });
-}
-
-/* ================= 全量芯片数据库 ================= */
-const CHIPS = [
-/* 骁龙 */
-{name:"骁龙 800",v:"qualcomm",tier:"flagship",year:2013,p:"28nm",f:2.26,cores:"4×2.26GHz",gpu:"Adreno 330",tdp:4.0,s:600,m:1800,aliases:["s800"]},
-{name:"骁龙 801",v:"qualcomm",tier:"flagship",year:2014,p:"28nm",f:2.45,cores:"4×2.45GHz",gpu:"Adreno 330",tdp:4.0,s:650,m:1900,aliases:["s801"]},
-{name:"骁龙 805",v:"qualcomm",tier:"flagship",year:2014,p:"28nm",f:2.7,cores:"4×2.7GHz",gpu:"Adreno 420",tdp:4.5,s:700,m:2100,aliases:["s805"]},
-{name:"骁龙 808",v:"qualcomm",tier:"flagship",year:2015,p:"20nm",f:2.0,cores:"6核",gpu:"Adreno 418",tdp:4.0,s:750,m:2300,aliases:["s808"]},
-{name:"骁龙 810",v:"qualcomm",tier:"flagship",year:2015,p:"20nm",f:2.0,cores:"8核",gpu:"Adreno 430",tdp:7.5,s:800,m:2500,aliases:["s810"]},
-{name:"骁龙 820",v:"qualcomm",tier:"flagship",year:2015,p:"14nm",f:2.2,cores:"4×2.2GHz",gpu:"Adreno 530",tdp:5.0,s:850,m:2700,aliases:["s820"]},
-{name:"骁龙 821",v:"qualcomm",tier:"flagship",year:2016,p:"14nm",f:2.4,cores:"4×2.4GHz",gpu:"Adreno 530",tdp:5.0,s:900,m:2900,aliases:["s821"]},
-{name:"骁龙 835",v:"qualcomm",tier:"flagship",year:2016,p:"10nm",f:2.45,cores:"8核",gpu:"Adreno 540",tdp:4.0,s:950,m:3200,aliases:["s835"]},
-{name:"骁龙 845",v:"qualcomm",tier:"flagship",year:2017,p:"10nm",f:2.8,cores:"8核",gpu:"Adreno 630",tdp:4.5,s:1000,m:3500,aliases:["s845"]},
-{name:"骁龙 855",v:"qualcomm",tier:"flagship",year:2018,p:"7nm",f:2.84,cores:"1×2.84+3×2.42+4×1.78",gpu:"Adreno 640",tdp:5.0,s:1050,m:3800,aliases:["s855"]},
-{name:"骁龙 855+",v:"qualcomm",tier:"flagship",year:2019,p:"7nm",f:2.96,cores:"1×2.96+3×2.42+4×1.78",gpu:"Adreno 640",tdp:5.0,s:1100,m:4000,aliases:["s855plus"]},
-{name:"骁龙 865",v:"qualcomm",tier:"flagship",year:2019,p:"7nm",f:2.84,cores:"1×2.84+3×2.4+4×1.8",gpu:"Adreno 650",tdp:5.0,s:1150,m:4300,aliases:["s865"]},
-{name:"骁龙 865+",v:"qualcomm",tier:"flagship",year:2020,p:"7nm",f:3.1,cores:"1×3.1+3×2.4+4×1.8",gpu:"Adreno 650",tdp:5.5,s:1200,m:4500,aliases:["s865plus"]},
-{name:"骁龙 888",v:"qualcomm",tier:"flagship",year:2020,p:"5nm",f:2.84,cores:"1×2.84+3×2.4+4×1.8",gpu:"Adreno 660",tdp:7.8,s:1250,m:4700,aliases:["s888"]},
-{name:"骁龙 888+",v:"qualcomm",tier:"flagship",year:2021,p:"5nm",f:3.0,cores:"1×3.0+3×2.4+4×1.8",gpu:"Adreno 660",tdp:7.5,s:1300,m:4900,aliases:["s888plus"]},
-{name:"骁龙 8 Gen 1",v:"qualcomm",tier:"flagship",year:2021,p:"4nm",f:3.0,cores:"1×3.0+3×2.5+4×1.8",gpu:"Adreno 730",tdp:8.5,s:1350,m:5000,aliases:["8gen1","s8g1"]},
-{name:"骁龙 8+ Gen 1",v:"qualcomm",tier:"flagship",year:2022,p:"4nm",f:3.2,cores:"1×3.2+3×2.8+4×2.0",gpu:"Adreno 730",tdp:6.0,s:1450,m:5600,aliases:["8plusgen1","s8+gen1"]},
-{name:"骁龙 8+ Gen 1 领先版",v:"qualcomm",tier:"flagship",year:2022,p:"4nm",f:3.36,cores:"1×3.36+3×2.8+4×2.0",gpu:"Adreno 730",tdp:6.2,s:1550,m:5900,aliases:["8+gen1领先版"]},
-{name:"骁龙 8 Gen 2",v:"qualcomm",tier:"flagship",year:2022,p:"4nm",f:3.2,cores:"1×3.2+4×2.8+3×2.0",gpu:"Adreno 740",tdp:6.5,s:1550,m:6000,aliases:["8gen2","s8g2"]},
-{name:"骁龙 8 Gen 2 领先版",v:"qualcomm",tier:"flagship",year:2023,p:"4nm",f:3.36,cores:"1×3.36+4×2.8+3×2.0",gpu:"Adreno 740",tdp:6.5,s:1650,m:6300,aliases:["8gen2领先版"]},
-{name:"骁龙 8 Gen 3",v:"qualcomm",tier:"flagship",year:2023,p:"4nm",f:3.3,cores:"1×3.3+5×3.2+2×2.3",gpu:"Adreno 750",tdp:7.5,s:2200,m:6800,aliases:["8gen3","s8g3"]},
-{name:"骁龙 8 Gen 3 领先版",v:"qualcomm",tier:"flagship",year:2023,p:"4nm",f:3.4,cores:"1×3.4+5×3.2+2×2.3",gpu:"Adreno 750",tdp:7.5,s:2350,m:7000,aliases:["8gen3领先版"]},
-{name:"骁龙 8 Elite",v:"qualcomm",tier:"flagship",year:2024,p:"3nm",f:4.32,cores:"2×4.32+6×3.53",gpu:"Adreno 830",tdp:7.0,s:3000,m:9500,aliases:["8elite","s8elite"]},
-{name:"骁龙 8 Gen 5",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:3.8,cores:"8核 Oryon",gpu:"Adreno 840",tdp:6.0,s:3300,m:10000,aliases:["8gen5","s8g5"]},
-{name:"骁龙 8 Gen 5 Pro",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:4.0,cores:"8核 Oryon",gpu:"Adreno 840 Pro",tdp:6.3,s:3450,m:10600,aliases:["8gen5pro"]},
-{name:"骁龙 8 Elite Gen 5",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:4.6,cores:"2×4.6+6×3.62",gpu:"Adreno 840",tdp:6.8,s:3800,m:11500,aliases:["8elitegen5","8e5"]},
-{name:"骁龙 8 Elite Gen 5 领先版",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:4.8,cores:"2×4.8+6×3.7",gpu:"Adreno 840",tdp:7.0,s:3950,m:12000,aliases:["8elitegen5领先版","8e5领先版"]},
-{name:"骁龙 8 Elite Gen 5 V",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:4.4,cores:"2×4.4+6×3.5",gpu:"Adreno 840",tdp:6.3,s:3600,m:10800,aliases:["8elitegen5v","8e5v"]},
-{name:"骁龙 8 Elite Gen 5 Pro",v:"qualcomm",tier:"flagship",year:2025,p:"3nm",f:4.9,cores:"2×4.9+6×3.8",gpu:"Adreno 840 Pro",tdp:7.2,s:4050,m:12400,aliases:["8elitegen5pro","8e5pro"]},
-{name:"骁龙 8 Elite Gen 6",v:"qualcomm",tier:"flagship",year:2026,p:"2nm",f:5.0,cores:"2×5.0+6×4.0",gpu:"Adreno 850",tdp:6.5,s:4200,m:13000,aliases:["8elitegen6","8e6"]},
-{name:"骁龙 8 Elite Gen 6 Pro",v:"qualcomm",tier:"flagship",year:2026,p:"2nm",f:5.2,cores:"2×5.2+6×4.2",gpu:"Adreno 850 Pro",tdp:7.0,s:4400,m:13800,aliases:["8elitegen6pro","8e6pro"]},
-{name:"骁龙 8 Elite Gen 6 V",v:"qualcomm",tier:"flagship",year:2026,p:"2nm",f:4.8,cores:"2×4.8+6×3.9",gpu:"Adreno 850",tdp:6.2,s:4000,m:12200,aliases:["8elitegen6v","8e6v"]},
-{name:"骁龙 8s Gen 3",v:"qualcomm",tier:"upper-mid",year:2024,p:"4nm",f:3.0,cores:"1×3.0+4×2.8+3×2.0",gpu:"Adreno 735",tdp:5.0,s:2000,m:5600,aliases:["8sgen3"]},
-{name:"骁龙 8s Gen 4",v:"qualcomm",tier:"upper-mid",year:2025,p:"4nm",f:3.21,cores:"1×3.21+7×",gpu:"Adreno 825",tdp:5.5,s:2400,m:6200,aliases:["8sgen4"]},
-{name:"骁龙 8s Elite",v:"qualcomm",tier:"upper-mid",year:2025,p:"4nm",f:3.4,cores:"1×3.4+7×",gpu:"Adreno 825",tdp:5.2,s:2600,m:7200,aliases:["8selite"]},
-{name:"骁龙 8s Gen 5",v:"qualcomm",tier:"upper-mid",year:2026,p:"4nm",f:3.5,cores:"1×3.5+7×",gpu:"Adreno 835",tdp:5.4,s:2800,m:7800,aliases:["8sgen5"]},
-{name:"骁龙 7+ Gen 2",v:"qualcomm",tier:"upper-mid",year:2023,p:"4nm",f:2.91,cores:"1×2.91+3×2.49+4×1.9",gpu:"Adreno 725",tdp:4.0,s:1500,m:4000,aliases:["7+gen2"]},
-{name:"骁龙 7+ Gen 3",v:"qualcomm",tier:"upper-mid",year:2024,p:"4nm",f:2.8,cores:"1×2.8+4×2.6+3×1.9",gpu:"Adreno 732",tdp:4.5,s:1800,m:4800,aliases:["7+gen3"]},
-{name:"骁龙 7+ Gen 4",v:"qualcomm",tier:"upper-mid",year:2025,p:"4nm",f:3.0,cores:"1×3.0+4×2.7+3×2.0",gpu:"Adreno 740",tdp:4.8,s:2000,m:5500,aliases:["7+gen4"]},
-{name:"骁龙 7 Gen 1",v:"qualcomm",tier:"mid",year:2022,p:"4nm",f:2.4,cores:"1×2.4+3×2.36+4×1.8",gpu:"Adreno 644",tdp:4.0,s:900,m:2300,aliases:["7gen1"]},
-{name:"骁龙 7 Gen 3",v:"qualcomm",tier:"mid",year:2023,p:"4nm",f:2.63,cores:"1×2.63+3×2.4+4×1.8",gpu:"Adreno 720",tdp:3.5,s:1300,m:3200,aliases:["7gen3"]},
-{name:"骁龙 7 Gen 4",v:"qualcomm",tier:"upper-mid",year:2025,p:"4nm",f:2.8,cores:"1×2.8+4×2.4+3×1.8",gpu:"Adreno 722",tdp:4.0,s:1600,m:4000,aliases:["7gen4"]},
-{name:"骁龙 7 Gen 5",v:"qualcomm",tier:"upper-mid",year:2026,p:"4nm",f:2.7,cores:"1×2.7+4×2.3+3×1.8",gpu:"Adreno 730",tdp:3.8,s:1500,m:4200,aliases:["7gen5"]},
-{name:"骁龙 7s Gen 2",v:"qualcomm",tier:"mid",year:2023,p:"4nm",f:2.4,cores:"4×2.4+4×1.95",gpu:"Adreno 710",tdp:3.2,s:950,m:2800,aliases:["7sgen2"]},
-{name:"骁龙 7s Gen 3",v:"qualcomm",tier:"mid",year:2024,p:"4nm",f:2.5,cores:"1×2.5+3×2.4+4×1.8",gpu:"Adreno 810",tdp:3.3,s:1100,m:3100,aliases:["7sgen3"]},
-{name:"骁龙 7s Gen 4",v:"qualcomm",tier:"mid",year:2025,p:"4nm",f:2.6,cores:"1×2.6+3×2.4+4×1.9",gpu:"Adreno 820",tdp:3.4,s:1200,m:3400,aliases:["7sgen4"]},
-{name:"骁龙 778G",v:"qualcomm",tier:"mid",year:2021,p:"6nm",f:2.4,cores:"1×2.4+3×2.2+4×1.9",gpu:"Adreno 642L",tdp:3.5,s:850,m:2200,aliases:["778g"]},
-{name:"骁龙 780G",v:"qualcomm",tier:"mid",year:2021,p:"5nm",f:2.4,cores:"1×2.4+3×2.2+4×1.9",gpu:"Adreno 642",tdp:3.5,s:900,m:2300,aliases:["780g"]},
-{name:"骁龙 870",v:"qualcomm",tier:"upper-mid",year:2021,p:"7nm",f:3.2,cores:"1×3.2+3×2.42+4×1.8",gpu:"Adreno 650",tdp:5.0,s:1200,m:4500,aliases:["s870"]},
-{name:"骁龙 860",v:"qualcomm",tier:"upper-mid",year:2020,p:"7nm",f:2.96,cores:"1×2.96+3×2.42+4×1.78",gpu:"Adreno 640",tdp:5.0,s:1100,m:4000,aliases:["s860"]},
-{name:"骁龙 768G",v:"qualcomm",tier:"mid",year:2020,p:"7nm",f:2.8,cores:"1×2.8+1×2.4+6×1.8",gpu:"Adreno 620",tdp:4.0,s:900,m:2400,aliases:["768g"]},
-{name:"骁龙 765G",v:"qualcomm",tier:"mid",year:2019,p:"7nm",f:2.4,cores:"1×2.4+1×2.2+6×1.8",gpu:"Adreno 620",tdp:3.5,s:800,m:2100,aliases:["765g"]},
-{name:"骁龙 750G",v:"qualcomm",tier:"mid",year:2020,p:"8nm",f:2.2,cores:"2×2.2+6×1.8",gpu:"Adreno 619",tdp:3.0,s:700,m:1900,aliases:["750g"]},
-{name:"骁龙 695",v:"qualcomm",tier:"mid",year:2021,p:"6nm",f:2.2,cores:"2×2.2+6×1.7",gpu:"Adreno 619",tdp:3.0,s:750,m:2000,aliases:["s695"]},
-{name:"骁龙 6 Gen 1",v:"qualcomm",tier:"entry",year:2022,p:"4nm",f:2.2,cores:"4×2.2+4×1.8",gpu:"Adreno 710",tdp:2.5,s:700,m:1900,aliases:["6gen1"]},
-{name:"骁龙 6 Gen 3",v:"qualcomm",tier:"mid",year:2024,p:"4nm",f:2.4,cores:"4×2.4+4×1.8",gpu:"Adreno 710",tdp:3.0,s:850,m:2300,aliases:["6gen3"]},
-{name:"骁龙 6 Gen 4",v:"qualcomm",tier:"mid",year:2025,p:"4nm",f:2.3,cores:"1×2.3+3×2.2+4×1.8",gpu:"Adreno 710",tdp:3.0,s:950,m:2600,aliases:["6gen4"]},
-{name:"骁龙 6 Gen 5",v:"qualcomm",tier:"mid",year:2026,p:"4nm",f:2.5,cores:"1×2.5+3×2.3+4×1.8",gpu:"Adreno 720",tdp:3.1,s:1050,m:3000,aliases:["6gen5"]},
-{name:"骁龙 6s Gen 3",v:"qualcomm",tier:"mid",year:2024,p:"6nm",f:2.3,cores:"2×2.3+6×2.0",gpu:"Adreno 619",tdp:2.8,s:800,m:2200,aliases:["6sgen3"]},
-{name:"骁龙 6s Gen 4",v:"qualcomm",tier:"mid",year:2025,p:"6nm",f:2.4,cores:"2×2.4+6×2.0",gpu:"Adreno 619",tdp:2.8,s:850,m:2300,aliases:["6sgen4"]},
-{name:"骁龙 4 Gen 1",v:"qualcomm",tier:"entry",year:2022,p:"6nm",f:2.0,cores:"2×2.0+6×1.8",gpu:"Adreno 619",tdp:2.0,s:500,m:1300,aliases:["4gen1"]},
-{name:"骁龙 4 Gen 2",v:"qualcomm",tier:"entry",year:2023,p:"4nm",f:2.2,cores:"2×2.2+6×1.9",gpu:"Adreno 613",tdp:2.0,s:550,m:1500,aliases:["4gen2"]},
-{name:"骁龙 4 Gen 3",v:"qualcomm",tier:"entry",year:2025,p:"4nm",f:2.3,cores:"2×2.3+6×2.0",gpu:"Adreno 615",tdp:2.1,s:650,m:1800,aliases:["4gen3"]},
-{name:"骁龙 4s Gen 2",v:"qualcomm",tier:"entry",year:2024,p:"4nm",f:2.0,cores:"2×2.0+6×1.8",gpu:"Adreno 610",tdp:1.9,s:500,m:1400,aliases:["4sgen2"]},
-{name:"骁龙 4s Gen 3",v:"qualcomm",tier:"entry",year:2025,p:"4nm",f:2.1,cores:"2×2.1+6×1.9",gpu:"Adreno 612",tdp:2.0,s:540,m:1500,aliases:["4sgen3"]},
-{name:"骁龙 480+",v:"qualcomm",tier:"entry",year:2021,p:"8nm",f:2.2,cores:"2×2.2+6×1.9",gpu:"Adreno 619",tdp:2.5,s:600,m:1700,aliases:["480plus"]},
-{name:"骁龙 680",v:"qualcomm",tier:"entry",year:2021,p:"6nm",f:2.4,cores:"4×2.4+4×1.9",gpu:"Adreno 610",tdp:2.5,s:550,m:1600,aliases:["s680"]},
-{name:"骁龙 660",v:"qualcomm",tier:"entry",year:2017,p:"14nm",f:2.2,cores:"4×2.2+4×1.8",gpu:"Adreno 512",tdp:3.0,s:400,m:1200,aliases:["s660"]},
-
-/* 天玑 */
-{name:"天玑 1000",v:"mediatek",tier:"flagship",year:2019,p:"7nm",f:2.0,cores:"4×A77+4×A55",gpu:"Mali-G77 MC9",tdp:4.5,s:800,m:2400,aliases:["d1000"]},
-{name:"天玑 1000+",v:"mediatek",tier:"flagship",year:2020,p:"7nm",f:2.0,cores:"4×A77+4×A55",gpu:"Mali-G77 MC9",tdp:4.5,s:850,m:2500,aliases:["d1000+"]},
-{name:"天玑 1200",v:"mediatek",tier:"flagship",year:2021,p:"6nm",f:3.0,cores:"1×A78+3×A78+4×A55",gpu:"Mali-G77 MC9",tdp:4.0,s:1100,m:3500,aliases:["d1200"]},
-{name:"天玑 9000",v:"mediatek",tier:"flagship",year:2021,p:"4nm",f:3.05,cores:"1×X2+3×A710+4×A510",gpu:"Mali-G710 MC10",tdp:5.0,s:1500,m:4500,aliases:["d9000"]},
-{name:"天玑 9000+",v:"mediatek",tier:"flagship",year:2022,p:"4nm",f:3.2,cores:"1×X2+3×A710+4×A510",gpu:"Mali-G710 MC10",tdp:5.0,s:1550,m:4700,aliases:["d9000+"]},
-{name:"天玑 9000S",v:"mediatek",tier:"flagship",year:2023,p:"4nm",f:3.1,cores:"1×X2+3×A710+4×A510",gpu:"Mali-G710 MC10",tdp:5.0,s:1480,m:4400,aliases:["d9000s"]},
-{name:"天玑 9200",v:"mediatek",tier:"flagship",year:2022,p:"4nm",f:3.05,cores:"1×X3+3×A715+4×A510",gpu:"Immortalis-G715 MC11",tdp:5.5,s:1600,m:5000,aliases:["d9200"]},
-{name:"天玑 9200+",v:"mediatek",tier:"flagship",year:2023,p:"4nm",f:3.35,cores:"1×X3+3×A715+4×A510",gpu:"Immortalis-G715 MC11",tdp:5.5,s:1650,m:5200,aliases:["d9200+"]},
-{name:"天玑 9200S",v:"mediatek",tier:"flagship",year:2023,p:"4nm",f:3.2,cores:"1×X3+3×A715+4×A510",gpu:"Immortalis-G715 MC11",tdp:5.3,s:1580,m:4900,aliases:["d9200s"]},
-{name:"天玑 9300",v:"mediatek",tier:"flagship",year:2023,p:"4nm",f:3.25,cores:"4×X4+4×A720",gpu:"Immortalis-G720 MC12",tdp:6.5,s:2200,m:7000,aliases:["d9300"]},
-{name:"天玑 9300+",v:"mediatek",tier:"flagship",year:2024,p:"4nm",f:3.4,cores:"1×X4+3×X4+4×A720",gpu:"Immortalis-G720 MC12",tdp:6.0,s:2300,m:7200,aliases:["d9300+"]},
-{name:"天玑 9300S",v:"mediatek",tier:"flagship",year:2024,p:"4nm",f:3.1,cores:"4×X4+4×A720",gpu:"Immortalis-G720 MC12",tdp:6.2,s:2100,m:6600,aliases:["d9300s"]},
-{name:"天玑 9300D",v:"mediatek",tier:"flagship",year:2024,p:"4nm",f:3.0,cores:"4×X4+4×A720",gpu:"Immortalis-G720 MC12",tdp:6.0,s:2050,m:6400,aliases:["d9300d"]},
-{name:"天玑 9400",v:"mediatek",tier:"flagship",year:2024,p:"3nm",f:3.62,cores:"1×X925+3×X4+4×A720",gpu:"Immortalis-G925 MC12",tdp:6.5,s:2800,m:8500,aliases:["d9400"]},
-{name:"天玑 9400+",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:3.73,cores:"1×X925+3×X4+4×A720",gpu:"Immortalis-G925 MC12",tdp:6.0,s:2900,m:8800,aliases:["d9400+"]},
-{name:"天玑 9400S",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:3.5,cores:"1×X925+3×X4+4×A720",gpu:"Immortalis-G925 MC12",tdp:5.8,s:2650,m:8000,aliases:["d9400s"]},
-{name:"天玑 9400D",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:3.4,cores:"1×X925+3×X4+4×A720",gpu:"Immortalis-G925 MC12",tdp:5.7,s:2550,m:7800,aliases:["d9400d"]},
-{name:"天玑 9500",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:4.21,cores:"1×4.21+3×C1+4×C1",gpu:"Mali G1-Ultra MC12",tdp:6.5,s:3400,m:10500,aliases:["d9500"]},
-{name:"天玑 9500S",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:4.0,cores:"1×4.0+3×C1+4×C1",gpu:"Mali G1-Ultra MC12",tdp:6.0,s:3200,m:9800,aliases:["d9500s","9500s"]},
-{name:"天玑 9500D",v:"mediatek",tier:"flagship",year:2025,p:"3nm",f:3.9,cores:"1×3.9+3×C1+4×C1",gpu:"Mali G1-Ultra MC12",tdp:5.8,s:3100,m:9500,aliases:["d9500d"]},
-{name:"天玑 9500+",v:"mediatek",tier:"flagship",year:2026,p:"3nm",f:4.35,cores:"1×4.35+3×C1+4×C1",gpu:"Mali G1-Ultra MC12",tdp:6.6,s:3550,m:11000,aliases:["d9500+"]},
-{name:"天玑 9600",v:"mediatek",tier:"flagship",year:2026,p:"2nm",f:4.4,cores:"8核全大核",gpu:"G2-Ultra",tdp:5.5,s:3700,m:11500,aliases:["d9600"]},
-{name:"天玑 9600M",v:"mediatek",tier:"flagship",year:2026,p:"2nm",f:4.2,cores:"8核全大核",gpu:"G2-Ultra",tdp:5.2,s:3500,m:10200,aliases:["d9600m","9600m"]},
-{name:"天玑 9600 Pro",v:"mediatek",tier:"flagship",year:2026,p:"2nm",f:4.55,cores:"2×4.55+3×4.35+3×3.10",gpu:"G2-Ultra NX",tdp:6.0,s:3800,m:12000,aliases:["d9600pro"]},
-{name:"天玑 9600 Pro Max",v:"mediatek",tier:"flagship",year:2026,p:"2nm",f:4.7,cores:"2×4.7+3×4.5+3×3.2",gpu:"G2-Ultra NX+",tdp:6.3,s:3950,m:12500,aliases:["d9600promax"]},
-{name:"天玑 9400e",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:3.4,cores:"4×X4+4×A720",gpu:"Immortalis-G720 MC12",tdp:5.0,s:2100,m:6000,aliases:["d9400e"]},
-{name:"天玑 8450",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:3.3,cores:"4×A725+4×A725",gpu:"Immortalis-G720 MC7",tdp:4.6,s:1900,m:5500,aliases:["d8450"]},
-{name:"天玑 8400",v:"mediatek",tier:"upper-mid",year:2024,p:"4nm",f:3.25,cores:"8×A725",gpu:"Immortalis-G720 MC7",tdp:4.5,s:1800,m:5200,aliases:["d8400"]},
-{name:"天玑 8400S",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:3.1,cores:"8×A725",gpu:"Immortalis-G720 MC7",tdp:4.3,s:1700,m:4900,aliases:["d8400s"]},
-{name:"天玑 8400 Ultra",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:3.4,cores:"8×A725",gpu:"Immortalis-G720 MC7",tdp:4.7,s:1900,m:5600,aliases:["d8400ultra"]},
-{name:"天玑 8350",v:"mediatek",tier:"upper-mid",year:2024,p:"4nm",f:3.35,cores:"1×X4+3×A720+4×A520",gpu:"Mali-G615 MC6",tdp:4.5,s:1600,m:4800,aliases:["d8350"]},
-{name:"天玑 8300",v:"mediatek",tier:"upper-mid",year:2023,p:"4nm",f:3.35,cores:"1×X4+3×A720+4×A520",gpu:"Mali-G615 MC6",tdp:4.5,s:1500,m:4500,aliases:["d8300"]},
-{name:"天玑 8300 Ultra",v:"mediatek",tier:"upper-mid",year:2024,p:"4nm",f:3.4,cores:"1×X4+3×A720+4×A520",gpu:"Mali-G615 MC6",tdp:4.6,s:1600,m:4700,aliases:["d8300ultra"]},
-{name:"天玑 8250",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:3.2,cores:"1×A725+3×A725+4×A520",gpu:"Mali-G615 MC4",tdp:4.0,s:1300,m:3800,aliases:["d8250"]},
-{name:"天玑 8200",v:"mediatek",tier:"upper-mid",year:2022,p:"4nm",f:3.1,cores:"1×A78+3×A78+4×A55",gpu:"Mali-G610 MC6",tdp:4.0,s:1200,m:3500,aliases:["d8200"]},
-{name:"天玑 8200 Ultra",v:"mediatek",tier:"upper-mid",year:2023,p:"4nm",f:3.1,cores:"1×A78+3×A78+4×A55",gpu:"Mali-G610 MC6",tdp:4.0,s:1250,m:3600,aliases:["d8200ultra"]},
-{name:"天玑 8100",v:"mediatek",tier:"upper-mid",year:2022,p:"5nm",f:2.85,cores:"4×A78+4×A55",gpu:"Mali-G610 MC6",tdp:3.8,s:1100,m:3300,aliases:["d8100"]},
-{name:"天玑 8100 Max",v:"mediatek",tier:"upper-mid",year:2023,p:"5nm",f:3.0,cores:"4×A78+4×A55",gpu:"Mali-G610 MC6",tdp:4.0,s:1180,m:3500,aliases:["d8100max"]},
-{name:"天玑 8050",v:"mediatek",tier:"upper-mid",year:2025,p:"4nm",f:2.6,cores:"4×A78+4×A55",gpu:"Mali-G615 MC4",tdp:3.2,s:1100,m:3300,aliases:["d8050"]},
-{name:"天玑 8000",v:"mediatek",tier:"upper-mid",year:2021,p:"5nm",f:2.75,cores:"4×A78+4×A55",gpu:"Mali-G610 MC6",tdp:3.5,s:1050,m:3100,aliases:["d8000"]},
-{name:"天玑 7400",v:"mediatek",tier:"mid",year:2025,p:"4nm",f:2.6,cores:"4×A725+4×A55",gpu:"Mali-G615 MC2",tdp:3.0,s:950,m:2800,aliases:["d7400"]},
-{name:"天玑 7400X",v:"mediatek",tier:"mid",year:2025,p:"4nm",f:2.7,cores:"4×A725+4×A55",gpu:"Mali-G615 MC2",tdp:3.1,s:1000,m:2900,aliases:["d7400x"]},
-{name:"天玑 7300",v:"mediatek",tier:"mid",year:2024,p:"4nm",f:2.5,cores:"4×A78+4×A55",gpu:"Mali-G615 MC2",tdp:3.0,s:900,m:2600,aliases:["d7300"]},
-{name:"天玑 7300X",v:"mediatek",tier:"mid",year:2024,p:"4nm",f:2.5,cores:"4×A78+4×A55",gpu:"Mali-G615 MC2",tdp:3.0,s:900,m:2600,aliases:["d7300x"]},
-{name:"天玑 7200",v:"mediatek",tier:"mid",year:2023,p:"4nm",f:2.8,cores:"2×A715+6×A510",gpu:"Mali-G610 MC4",tdp:3.0,s:950,m:2700,aliases:["d7200"]},
-{name:"天玑 7200 Ultra",v:"mediatek",tier:"mid",year:2024,p:"4nm",f:2.9,cores:"2×A715+6×A510",gpu:"Mali-G610 MC4",tdp:3.1,s:1000,m:2850,aliases:["d7200ultra"]},
-{name:"天玑 7050",v:"mediatek",tier:"mid",year:2024,p:"6nm",f:2.4,cores:"2×A78+6×A55",gpu:"Mali-G77 MC4",tdp:2.6,s:720,m:2000,aliases:["d7050"]},
-{name:"天玑 7025",v:"mediatek",tier:"entry",year:2025,p:"6nm",f:2.5,cores:"2×A78+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:650,m:1800,aliases:["d7025"]},
-{name:"天玑 6400",v:"mediatek",tier:"entry",year:2025,p:"6nm",f:2.3,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.4,s:620,m:1700,aliases:["d6400"]},
-{name:"天玑 6300",v:"mediatek",tier:"entry",year:2024,p:"6nm",f:2.4,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:600,m:1600,aliases:["d6300"]},
-{name:"天玑 6300M",v:"mediatek",tier:"entry",year:2025,p:"6nm",f:2.4,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:610,m:1650,aliases:["d6300m"]},
-{name:"天玑 6100+",v:"mediatek",tier:"entry",year:2023,p:"6nm",f:2.2,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:550,m:1500,aliases:["d6100+"]},
-{name:"天玑 6100",v:"mediatek",tier:"entry",year:2024,p:"6nm",f:2.2,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:540,m:1480,aliases:["d6100"]},
-{name:"天玑 6080",v:"mediatek",tier:"entry",year:2022,p:"7nm",f:2.4,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.5,s:580,m:1550,aliases:["d6080"]},
-{name:"天玑 6020",v:"mediatek",tier:"entry",year:2023,p:"7nm",f:2.0,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.3,s:480,m:1300,aliases:["d6020"]},
-{name:"天玑 900",v:"mediatek",tier:"entry",year:2021,p:"6nm",f:2.4,cores:"2×A78+6×A55",gpu:"Mali-G68 MC4",tdp:2.8,s:700,m:1900,aliases:["d900"]},
-{name:"天玑 810",v:"mediatek",tier:"entry",year:2021,p:"7nm",f:2.4,cores:"4×A76+4×A55",gpu:"Mali-G57 MC4",tdp:2.5,s:620,m:1700,aliases:["d810"]},
-{name:"天玑 800",v:"mediatek",tier:"entry",year:2020,p:"7nm",f:2.0,cores:"4×A76+4×A55",gpu:"Mali-G57 MC4",tdp:2.5,s:550,m:1500,aliases:["d800"]},
-{name:"天玑 720",v:"mediatek",tier:"entry",year:2020,p:"7nm",f:2.0,cores:"2×A76+6×A55",gpu:"Mali-G57 MC3",tdp:2.3,s:500,m:1400,aliases:["d720"]},
-{name:"天玑 700",v:"mediatek",tier:"entry",year:2020,p:"7nm",f:2.2,cores:"2×A76+6×A55",gpu:"Mali-G57 MC2",tdp:2.3,s:520,m:1450,aliases:["d700"]},
-{name:"天玑 1080",v:"mediatek",tier:"mid",year:2021,p:"6nm",f:2.6,cores:"2×A78+6×A55",gpu:"Mali-G77 MC9",tdp:3.0,s:800,m:2200,aliases:["d1080"]},
-
-/* 苹果 */
-{name:"A4",v:"apple",tier:"flagship",year:2010,p:"45nm",f:1.0,cores:"1×1.0GHz",gpu:"PowerVR SGX535",tdp:2.5,s:150,m:180,aliases:["a4"]},
-{name:"A5",v:"apple",tier:"flagship",year:2011,p:"45nm",f:1.0,cores:"2×1.0GHz",gpu:"PowerVR SGX543MP2",tdp:3.0,s:200,m:250,aliases:["a5"]},
-{name:"A6",v:"apple",tier:"flagship",year:2012,p:"32nm",f:1.3,cores:"2×1.3GHz",gpu:"PowerVR SGX543MP3",tdp:3.5,s:300,m:400,aliases:["a6"]},
-{name:"A7",v:"apple",tier:"flagship",year:2013,p:"28nm",f:1.3,cores:"2×1.3GHz",gpu:"PowerVR G6430",tdp:4.0,s:350,m:600,aliases:["a7"]},
-{name:"A8",v:"apple",tier:"flagship",year:2014,p:"20nm",f:1.4,cores:"2×1.4GHz",gpu:"PowerVR GX6450",tdp:4.0,s:400,m:800,aliases:["a8"]},
-{name:"A9",v:"apple",tier:"flagship",year:2015,p:"14nm",f:1.85,cores:"2×1.85GHz",gpu:"PowerVR GT7600",tdp:4.5,s:500,m:1200,aliases:["a9"]},
-{name:"A9X",v:"apple",tier:"flagship",year:2015,p:"14nm",f:2.26,cores:"2×2.26GHz",gpu:"PowerVR GT7800",tdp:6.5,s:650,m:1700,aliases:["a9x"]},
-{name:"A10",v:"apple",tier:"flagship",year:2016,p:"16nm",f:2.34,cores:"2×2.34+2×1.2",gpu:"PowerVR GT7600 Plus",tdp:5.0,s:600,m:1700,aliases:["a10","a10fusion"]},
-{name:"A10X",v:"apple",tier:"flagship",year:2017,p:"10nm",f:2.39,cores:"3×2.39+3×1.6",gpu:"Apple 12核",tdp:8.0,s:850,m:2800,aliases:["a10x"]},
-{name:"A11",v:"apple",tier:"flagship",year:2017,p:"10nm",f:2.39,cores:"2×2.39+4×1.4",gpu:"Apple 3核",tdp:5.5,s:900,m:2300,aliases:["a11","a11bionic"]},
-{name:"A12",v:"apple",tier:"flagship",year:2018,p:"7nm",f:2.49,cores:"2×2.49+4×1.6",gpu:"Apple 4核",tdp:5.0,s:1100,m:2800,aliases:["a12","a12bionic"]},
-{name:"A12X",v:"apple",tier:"flagship",year:2018,p:"7nm",f:2.49,cores:"4×2.49+4×1.6",gpu:"Apple 7核",tdp:10.0,s:1150,m:4600,aliases:["a12x"]},
-{name:"A12Z",v:"apple",tier:"flagship",year:2020,p:"7nm",f:2.49,cores:"4×2.49+4×1.6",gpu:"Apple 8核",tdp:10.5,s:1180,m:4700,aliases:["a12z"]},
-{name:"A13",v:"apple",tier:"flagship",year:2019,p:"7nm",f:2.65,cores:"2×2.65+4×1.8",gpu:"Apple 4核",tdp:5.0,s:1300,m:3400,aliases:["a13","a13bionic"]},
-{name:"A14",v:"apple",tier:"flagship",year:2020,p:"5nm",f:3.1,cores:"2×3.1+4×1.8",gpu:"Apple 4核",tdp:5.0,s:1600,m:4100,aliases:["a14","a14bionic"]},
-{name:"A15",v:"apple",tier:"flagship",year:2021,p:"5nm",f:3.23,cores:"2×3.23+4×2.0",gpu:"Apple 5核",tdp:5.0,s:2200,m:5500,aliases:["a15","a15bionic"]},
-{name:"A16",v:"apple",tier:"flagship",year:2022,p:"4nm",f:3.46,cores:"2×3.46+4×2.0",gpu:"Apple 5核",tdp:5.0,s:2500,m:6200,aliases:["a16","a16bionic"]},
-{name:"A17 Pro",v:"apple",tier:"flagship",year:2023,p:"3nm",f:3.78,cores:"2×3.78+4×2.1",gpu:"Apple 6核",tdp:4.5,s:2900,m:7200,aliases:["a17pro"]},
-{name:"A18",v:"apple",tier:"flagship",year:2024,p:"3nm",f:3.9,cores:"6核 CPU",gpu:"Apple 5核",tdp:4.0,s:3100,m:7800,aliases:["a18"]},
-{name:"A18 Pro",v:"apple",tier:"flagship",year:2024,p:"3nm",f:4.04,cores:"2×4.04+4×2.2",gpu:"Apple 6核",tdp:4.5,s:3300,m:8200,aliases:["a18pro"]},
-{name:"A19",v:"apple",tier:"flagship",year:2025,p:"3nm",f:4.26,cores:"6核 CPU",gpu:"Apple 5核",tdp:4.0,s:3600,m:8800,aliases:["a19"]},
-{name:"A19 Pro",v:"apple",tier:"flagship",year:2025,p:"3nm",f:4.26,cores:"2×4.26+4×2.4",gpu:"Apple 6核",tdp:4.5,s:3800,m:9500,aliases:["a19pro"]},
-{name:"A20",v:"apple",tier:"flagship",year:2026,p:"2nm",f:4.5,cores:"6核 CPU",gpu:"自研 5核",tdp:4.0,s:4000,m:10000,aliases:["a20"]},
-{name:"A20 Pro",v:"apple",tier:"flagship",year:2026,p:"2nm",f:4.93,cores:"2×4.93+4×2.6",gpu:"自研 6核",tdp:4.5,s:4300,m:13000,aliases:["a20pro"]}
-];
-
-function calcScore(c){
-  const freq=Math.min(c.f/5.0,1)*100;
-  const nm=parseFloat(c.p);
-  const proc=Math.max(0,Math.min(1,(45-nm)/43))*100;
-  const eff=Math.max(0,Math.min(1,(10-(c.tdp||5))/8))*100;
-  const single=Math.min((c.s||0)/4500,1)*100;
-  const multi=Math.min((c.m||0)/13000,1)*100;
-  return Math.round(freq*.25+proc*.20+eff*.20+single*.15+multi*.20);
-}
-CHIPS.forEach(c=>{c.score=calcScore(c)});
-CHIPS.sort((a,b)=>b.score-a.score||b.f-a.f||b.year-a.year);
-CHIPS.forEach((c,i)=>{c.globalRank=i+1});
-
-const VENDORS=["qualcomm","mediatek","apple"];
 const TIER_NAMES={flagship:"旗舰","upper-mid":"次旗舰",mid:"中端",entry:"入门"};
+const VENDORS=["qualcomm","mediatek","apple"];
+const MAX_SELECT=8;
+
+const DATA_BASE = "https://we1meng.github.io/yunjianxinpian";
+const CHIPS_URL = DATA_BASE + "/chips.json";
+const RECENT_URL = DATA_BASE + "/recent.json";
+
+let RECENT_CHIPS = [];
+let CHIPS = [];
 let selected=new Set();
 let currentTier="all", currentSearch="", currentMetric="freq";
 let openVendor="qualcomm";
 let openYearByVendor={qualcomm:2026,mediatek:2026,apple:2026};
-const MAX_SELECT=8;
 
 const tierFilter=document.getElementById("tierFilter");
 const searchInput=document.getElementById("searchInput");
@@ -740,12 +439,116 @@ const metricTabs=document.getElementById("metricTabs");
 const statsBar=document.getElementById("statsBar");
 const vendorAccordion=document.getElementById("vendorAccordion");
 const tableModal=document.getElementById("tableModal");
+const dataStatus=document.getElementById("dataStatus");
 
 function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  return String(s==null?"":s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
 function norm(s){return String(s||"").toLowerCase().replace(/[\s\-_·]/g,"")}
-function searchHay(c){return norm(c.name+" "+(c.aliases||[]).join(" ")+" "+c.year)}
+function calcScore(c){
+  const freq=Math.min((c.f||0)/5.0,1)*100;
+  const nm=parseFloat(c.p||45);
+  const proc=Math.max(0,Math.min(1,(45-nm)/43))*100;
+  const eff=Math.max(0,Math.min(1,(10-(c.tdp||5))/8))*100;
+  const single=Math.min((c.s||0)/4500,1)*100;
+  const multi=Math.min((c.m||0)/13000,1)*100;
+  return Math.round(freq*.25+proc*.20+eff*.20+single*.15+multi*.20);
+}
+
+function prepareChips(list){
+  const arr=(Array.isArray(list)?list:[]).map(c=>{
+    const copy=Object.assign({},c);
+    copy.id = copy.id || copy.name;
+    copy.aliases = Array.isArray(copy.aliases) ? copy.aliases : [];
+    copy.score = calcScore(copy);
+    return copy;
+  });
+  arr.sort((a,b)=>b.score-a.score||(b.f||0)-(a.f||0)||(b.year||0)-(a.year||0));
+  arr.forEach((c,i)=>{c.globalRank=i+1});
+  return arr;
+}
+
+function chipKey(obj){
+  return String((obj && (obj.id || obj.name)) || "").trim().toLowerCase();
+}
+function findLinkedChip(recent){
+  if(!recent) return null;
+  const rKey=chipKey(recent);
+  const rName=norm(recent.name);
+  return CHIPS.find(c=>
+    chipKey(c)===rKey ||
+    norm(c.name)===rName ||
+    (c.aliases||[]).some(a=>norm(a)===rName)
+  ) || null;
+}
+
+function renderRecentChips(){
+  const wrap=document.getElementById("recentList");
+  wrap.innerHTML="";
+  if(!RECENT_CHIPS.length){
+    wrap.innerHTML=`<div class="empty-state">暂无近期芯片数据</div>`;
+    return;
+  }
+  RECENT_CHIPS.forEach(chip=>{
+    const card=document.createElement("div");
+    card.className="recent-card glass";
+
+    const officialRows=Object.entries(chip.official||{}).map(([k,v])=>
+      `<div class="kv-row"><span class="kv-key">${escapeHtml(k)}</span><span class="kv-val">${escapeHtml(v)}</span></div>`
+    ).join("");
+
+    const reviewRows=Object.entries(chip.review||{}).filter(([k])=>k!=="verdict").map(([k,v])=>
+      `<div class="kv-row"><span class="kv-key">${escapeHtml(k)}</span><span class="kv-val ${/能效|温度|功耗/.test(k)?'good':''}">${escapeHtml(v)}</span></div>`
+    ).join("");
+
+    const sourcesHtml=(chip.sources||[]).map(s=>{
+      if(typeof s==="string"){
+        return `<span class="source-pill">${escapeHtml(s)}</span>`;
+      }
+      const name=escapeHtml(s.name||s.title||"来源");
+      if(s.url){
+        return `<a class="source-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${name}</a>`;
+      }
+      return `<span class="source-pill">${name}</span>`;
+    }).join("");
+
+    const linked=findLinkedChip(chip);
+    const linkedHtml=linked
+      ? `<span class="linked-badge">已关联 · 综合 #${linked.globalRank}（${linked.score}分）</span>`
+      : `<span class="linked-badge miss">未在全量库中找到同名芯片</span>`;
+
+    const envParts=[];
+    if(chip.device) envParts.push(`<span class="env-chip">机型：${escapeHtml(chip.device)}</span>`);
+    if(chip.system) envParts.push(`<span class="env-chip">系统：${escapeHtml(chip.system)}</span>`);
+    if(chip.benchmark_version) envParts.push(`<span class="env-chip">跑分版本：${escapeHtml(chip.benchmark_version)}</span>`);
+    const envHtml=envParts.length?`<div class="env-note">${envParts.join("")}</div>`:"";
+
+    card.innerHTML=`
+      <div class="recent-head"><div class="recent-title-wrap">
+        <span class="recent-name">${escapeHtml(chip.name)}</span>
+        <span class="meta-tag vendor-${escapeHtml(chip.vendor)}">${escapeHtml(VENDOR_NAMES[chip.vendor]||chip.vendor)}</span>
+        <span class="meta-tag">最近评测：${escapeHtml(chip.date||"未知")}</span>
+        <span class="meta-tag">${escapeHtml(chip.tier||"")}</span>
+        ${linkedHtml}
+      </div></div>
+      <div class="recent-dual">
+        <div class="data-panel official">
+          <div class="panel-title">厂家官方数据 <small>发布会 / 官网</small></div>
+          <div class="kv-list">${officialRows}</div>
+        </div>
+        <div class="data-panel review">
+          <div class="panel-title">博主实测数据 <small>第三方测试</small></div>
+          ${envHtml}
+          <div class="kv-list">${reviewRows}</div>
+          <div class="review-sources">${sourcesHtml}</div>
+          <div class="verdict">${escapeHtml((chip.review||{}).verdict||"")}</div>
+        </div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+}
+
+function searchHay(c){return norm(c.name+" "+(c.aliases||[]).join(" ")+" "+(c.year||""))}
 function matchesSearch(c,q){
   if(!q)return true;
   const tokens=q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -769,7 +572,7 @@ function renderStats(){
     <div class="stat glass q"><div class="n">${q}</div><div class="l">骁龙</div></div>
     <div class="stat glass m"><div class="n">${m}</div><div class="l">天玑</div></div>
     <div class="stat glass a"><div class="n">${a}</div><div class="l">苹果 A 系列</div></div>
-    <div class="stat glass"><div class="n" id="statSel">0</div><div class="l">已选对比</div></div>`;
+    <div class="stat glass"><div class="n" id="statSel">${selected.size}</div><div class="l">已选对比</div></div>`;
 }
 
 function buildYearSkeletons(){
@@ -818,9 +621,9 @@ function renderYearCards(v, year){
   if(!group.length){grid.innerHTML=`<div class="vendor-empty">该年份无匹配芯片</div>`;return}
   grid.innerHTML=group.map(c=>{
     const isSel=selected.has(c.name);
-    return `<div class="chip-card${isSel?" sel":""}" data-name="${c.name}">
-      <div class="row1"><span class="nm">${c.name}</span><span class="vd" style="color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;">${VENDOR_NAMES[c.v]}</span></div>
-      <div class="meta"><span class="rank-badge">#${c.globalRank}</span>${c.score}分 · ${c.p} · ${c.f}GHz · ${c.tdp}W</div>
+    return `<div class="chip-card${isSel?" sel":""}" data-name="${escapeHtml(c.name)}">
+      <div class="row1"><span class="nm">${escapeHtml(c.name)}</span><span class="vd" style="color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;">${VENDOR_NAMES[c.v]}</span></div>
+      <div class="meta"><span class="rank-badge">#${c.globalRank}</span>${c.score}分 · ${escapeHtml(c.p)} · ${c.f}GHz · ${c.tdp}W</div>
     </div>`;
   }).join("");
 }
@@ -884,7 +687,7 @@ function updateSelStat(){const el=document.getElementById("statSel");if(el)el.te
 function renderSelectionBar(){
   if(!selected.size){selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span>`;return}
   const chips=Array.from(selected).map(n=>CHIPS.find(c=>c.name===n)).filter(Boolean).sort((a,b)=>b.score-a.score);
-  selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${c.name} <span class="x" data-name="${c.name}">×</span></span>`).join("");
+  selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("");
   selectionBar.querySelectorAll(".x").forEach(x=>x.onclick=e=>{
     e.stopPropagation(); const name=x.dataset.name; selected.delete(name);
     document.querySelectorAll(".chip-card").forEach(card=>{if(card.dataset.name===name)card.classList.remove("sel")});
@@ -894,7 +697,7 @@ function renderSelectionBar(){
 
 const METRIC_META={freq:{label:"最高主频",unit:" GHz",better:"high"},tdp:{label:"功耗 TDP",unit:" W",better:"low"},score:{label:"综合评分",unit:"",better:"high"},s:{label:"GB6 单核",unit:"",better:"high"},m:{label:"GB6 多核",unit:"",better:"high"}};
 function metricVal(c,m){return m==="freq"?c.f:m==="tdp"?c.tdp:m==="score"?c.score:m==="s"?c.s:c.m}
-function fmtVal(v,m){return m==="freq"?v.toFixed(2):m==="tdp"?v.toFixed(1):v>=1000?(v/1000).toFixed(1)+"k":Math.round(v)}
+function fmtVal(v,m){return m==="freq"?Number(v).toFixed(2):m==="tdp"?Number(v).toFixed(1):v>=1000?(v/1000).toFixed(1)+"k":Math.round(v)}
 function truncate(s,n){return s.length>n?s.slice(0,n-1)+"…":s}
 function renderChart(){currentMetric==="scatter"?renderScatter():renderBarChart()}
 
@@ -916,9 +719,9 @@ function renderBarChart(){
   if(!chips.length){svg+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8a97ad" font-size="13">没有可展示的处理器</text></svg>`;chartWrap.innerHTML=svg;return}
   chips.forEach((c,i)=>{
     const y=topPad+i*rowH,v=metricVal(c,metric)||0,w=Math.max(4,(v/maxVal)*barW);
-    svg+=`<text x="${padL+labelW}" y="${y+rowH/2+5}" text-anchor="end" fill="#2a3548" font-size="11.5" font-weight="700">${truncate(c.name,12)}</text>`;
+    svg+=`<text x="${padL+labelW}" y="${y+rowH/2+5}" text-anchor="end" fill="#2a3548" font-size="11.5" font-weight="700">${escapeHtml(truncate(c.name,12))}</text>`;
     svg+=`<rect x="${barX}" y="${y+10}" width="${barW}" height="20" rx="6" fill="rgba(120,140,180,.12)"/>`;
-    svg+=`<rect x="${barX}" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6" fill="${gm[c.v]}"><title>${c.name} · ${meta.label} ${fmtVal(v,metric)}${meta.unit}</title></rect>`;
+    svg+=`<rect x="${barX}" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6" fill="${gm[c.v]}"><title>${escapeHtml(c.name)} · ${meta.label} ${fmtVal(v,metric)}${meta.unit}</title></rect>`;
     svg+=`<text x="${barX+barW+8}" y="${y+rowH/2+5}" fill="#1a2233" font-size="11.5" font-weight="800">${fmtVal(v,metric)}${meta.unit}</text>`;
   });
   svg+=`</svg>`; chartWrap.innerHTML=svg;
@@ -935,8 +738,8 @@ function renderScatter(){
   svg+=`<line x1="${qx}" y1="${pad.t}" x2="${qx}" y2="${pad.t+plotH}" stroke="rgba(59,130,246,.35)" stroke-dasharray="5 5"/><line x1="${pad.l}" y1="${qy}" x2="${W-pad.r}" y2="${qy}" stroke="rgba(59,130,246,.35)" stroke-dasharray="5 5"/>`;
   svg+=`<text x="${pad.l+plotW/2}" y="${H-12}" text-anchor="middle" fill="#5a6a85" font-size="11.5" font-weight="700">功耗 TDP (W) →</text>`;
   svg+=`<text x="16" y="${pad.t+plotH/2}" text-anchor="middle" fill="#5a6a85" font-size="11.5" font-weight="700" transform="rotate(-90 16 ${pad.t+plotH/2})">最高主频 (GHz) →</text>`;
-  CHIPS.forEach(c=>{if(c.tdp==null)return;const cx=x(c.tdp),cy=y(c.f);if(cx<pad.l-2||cx>W-pad.r+2||cy<pad.t-2||cy>pad.t+plotH+2)return;if(selected.has(c.name))return;svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="${VENDOR_COLORS[c.v]}" opacity="0.22"><title>${c.name} · ${c.f}GHz · ${c.tdp}W</title></circle>`});
-  CHIPS.filter(c=>selected.has(c.name)&&c.tdp!=null).forEach(c=>{const cx=x(c.tdp),cy=y(c.f);svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${VENDOR_COLORS[c.v]}" stroke="#fff" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy-11).toFixed(1)}" text-anchor="middle" fill="#1a2233" font-size="10.5" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="3.4">${c.name.replace("骁龙 ","").replace("天玑 ","").replace("苹果 ","")}</text>`});
+  CHIPS.forEach(c=>{if(c.tdp==null)return;const cx=x(c.tdp),cy=y(c.f);if(cx<pad.l-2||cx>W-pad.r+2||cy<pad.t-2||cy>pad.t+plotH+2)return;if(selected.has(c.name))return;svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="${VENDOR_COLORS[c.v]}" opacity="0.22"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`});
+  CHIPS.filter(c=>selected.has(c.name)&&c.tdp!=null).forEach(c=>{const cx=x(c.tdp),cy=y(c.f);svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${VENDOR_COLORS[c.v]}" stroke="#fff" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy-11).toFixed(1)}" text-anchor="middle" fill="#1a2233" font-size="10.5" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="3.4">${escapeHtml(c.name.replace("骁龙 ","").replace("天玑 ","").replace("苹果 ",""))}</text>`});
   svg+=`</svg>`; chartWrap.innerHTML=svg;
 }
 
@@ -946,10 +749,10 @@ function buildTableHTML(){
   let html=`<thead><tr><th>处理器</th><th>厂商</th><th>定位</th><th>年份</th><th>制程</th><th>CPU 架构</th><th>GPU</th><th>最高主频</th><th>功耗</th><th>GB6 单核</th><th>GB6 多核</th><th>综合评分</th></tr></thead><tbody>`;
   chips.forEach(c=>{
     html+=`<tr>
-      <td class="name-cell">${c.name}</td>
+      <td class="name-cell">${escapeHtml(c.name)}</td>
       <td><span style="font-size:10px;color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;padding:2px 7px;border-radius:999px;font-weight:750;">${VENDOR_NAMES[c.v]}</span></td>
-      <td>${TIER_NAMES[c.tier]}</td><td>${c.year}</td><td>${c.p}</td>
-      <td style="font-size:11px;color:#3a4658;">${c.cores}</td><td style="font-size:11px;color:#3a4658;">${c.gpu}</td>
+      <td>${TIER_NAMES[c.tier]||c.tier}</td><td>${c.year}</td><td>${escapeHtml(c.p)}</td>
+      <td style="font-size:11px;color:#3a4658;">${escapeHtml(c.cores)}</td><td style="font-size:11px;color:#3a4658;">${escapeHtml(c.gpu)}</td>
       <td class="num ${c.f===maxF?'win':''}">${c.f} GHz</td>
       <td class="num ${c.tdp===minT?'win':''}">${c.tdp!=null?c.tdp+' W':'—'}</td>
       <td class="num ${c.s===maxS?'win':''}">${c.s||'—'}</td>
@@ -1030,108 +833,53 @@ document.getElementById("clearBtn").onclick=()=>{
   renderSelectionBar();renderTable();renderChart();updateSelStat();
 };
 
-/* ================= 版本更新 ================= */
-const APP_VERSION = { code: 1, name: "1.0.0" };
-const currentVersionText = document.getElementById("currentVersionText");
-if (currentVersionText) currentVersionText.textContent = `v${APP_VERSION.name} (Build ${APP_VERSION.code})`;
-
-const checkUpdateBtn = document.getElementById("checkUpdateBtn");
-const updateStatusEl = document.getElementById("updateStatus");
-const updateStatusText = document.getElementById("updateStatusText");
-const updateDetail = document.getElementById("updateDetail");
-const newVersionName = document.getElementById("newVersionName");
-const newReleaseDate = document.getElementById("newReleaseDate");
-const updateLog = document.getElementById("updateLog");
-const downloadUpdateBtn = document.getElementById("downloadUpdateBtn");
-const ignoreUpdateBtn = document.getElementById("ignoreUpdateBtn");
-const updateTip = document.getElementById("updateTip");
-
-let latestRemoteVersion = null;
-let hasCheckedUpdate = false;
-
-function setUpdateStatus(type, text){
-  updateStatusEl.className = "update-status " + type;
-  updateStatusText.textContent = text;
-}
-
-async function checkForUpdates(silent = false){
-  if (!silent) {
-    checkUpdateBtn.disabled = true;
-    checkUpdateBtn.textContent = "检查中...";
-    setUpdateStatus("loading", "正在检查更新...");
-  }
-  updateDetail.style.display = "none";
-  try {
-    if (location.protocol === "file:") {
-      throw new Error("当前是本地文件打开，无法读取 version.json。请部署到 HTTPS 网址后再检查更新。");
-    }
-    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("version.json 读取失败 (" + res.status + ")");
-    const data = await res.json();
-    latestRemoteVersion = data;
-    const remoteCode = Number(data.versionCode || 0);
-    const remoteName = data.versionName || "未知版本";
-
-    if (remoteCode > APP_VERSION.code) {
-      setUpdateStatus("new", `发现新版本 v${remoteName} (Build ${remoteCode})`);
-      newVersionName.textContent = `v${remoteName} (Build ${remoteCode})`;
-      newReleaseDate.textContent = data.releaseDate ? `发布日期：${data.releaseDate}` : "";
-      const logs = Array.isArray(data.changelog)
-        ? data.changelog
-        : (data.changelog ? [data.changelog] : ["暂无更新说明"]);
-      updateLog.innerHTML = logs.map(item => `<li>${escapeHtml(item)}</li>`).join("");
-      updateTip.textContent = data.downloadUrl
-        ? ""
-        : "提示：version.json 里尚未配置 downloadUrl。";
-      updateDetail.style.display = "block";
-    } else {
-      setUpdateStatus("ok", `当前已是最新版本 v${APP_VERSION.name} (Build ${APP_VERSION.code})`);
-      updateDetail.style.display = "none";
-    }
-  } catch (err) {
-    setUpdateStatus("err", "检查更新失败：" + (err.message || "请检查网络或 version.json 是否已上传"));
-  } finally {
-    checkUpdateBtn.disabled = false;
-    checkUpdateBtn.textContent = "检查更新";
-  }
-}
-
-checkUpdateBtn.addEventListener("click", () => checkForUpdates(false));
-
-downloadUpdateBtn.addEventListener("click", () => {
-  if (!latestRemoteVersion) return;
-  const url = latestRemoteVersion.downloadUrl;
-  if (!url) {
-    alert("更新包下载链接尚未配置，请联系开发者。");
-    return;
-  }
-  window.open(url, "_blank");
-});
-
-ignoreUpdateBtn.addEventListener("click", () => {
-  updateDetail.style.display = "none";
-  setUpdateStatus("ok", "已忽略本次更新，可稍后再次检查");
-});
-
 function switchView(view){
   document.querySelectorAll(".view-section").forEach(s=>s.classList.remove("active"));
   document.getElementById("view-"+view)?.classList.add("active");
   document.querySelectorAll(".island-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   if(view==="compare"){requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()})}
-  if(view==="settings" && !hasCheckedUpdate && location.protocol !== "file:"){
-    hasCheckedUpdate = true;
-    checkForUpdates(true);
-  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 
-renderRecentChips();
-renderStats();
-applyFilterAndRender(false);
-renderSelectionBar();
-renderTable();
-renderChart();
+async function fetchJSON(url){
+  const res=await fetch(`${url}?t=${Date.now()}`, {cache:"no-store"});
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  return res.json();
+}
+
+async function loadData(){
+  try{
+    const [chipsData, recentData] = await Promise.all([
+      fetchJSON(CHIPS_URL).catch(()=>fetchJSON("./chips.json")),
+      fetchJSON(RECENT_URL).catch(()=>fetchJSON("./recent.json"))
+    ]);
+    if(!Array.isArray(chipsData)) throw new Error("chips.json 格式错误");
+    CHIPS = prepareChips(chipsData);
+    RECENT_CHIPS = Array.isArray(recentData) ? recentData : [];
+    localStorage.setItem("yunjian_chips", JSON.stringify(chipsData));
+    localStorage.setItem("yunjian_recent", JSON.stringify(recentData));
+    dataStatus.textContent = `已同步最新数据 · 共 ${CHIPS.length} 款芯片`;
+  }catch(err){
+    try{
+      const cachedChips=JSON.parse(localStorage.getItem("yunjian_chips")||"[]");
+      const cachedRecent=JSON.parse(localStorage.getItem("yunjian_recent")||"[]");
+      CHIPS=prepareChips(cachedChips);
+      RECENT_CHIPS=Array.isArray(cachedRecent)?cachedRecent:[];
+      dataStatus.textContent = CHIPS.length ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款` : "数据加载失败，请联网后刷新";
+    }catch(e){
+      dataStatus.textContent = "数据加载失败，请联网后刷新";
+    }
+  }
+  renderRecentChips();
+  renderStats();
+  applyFilterAndRender(false);
+  renderSelectionBar();
+  renderTable();
+  renderChart();
+}
+
+loadData();
 </script>
 </body>
 </html>

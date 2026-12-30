@@ -56,8 +56,17 @@ jobs:
           package com.chipcompare.app;
 
           import android.os.Bundle;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.GradientDrawable;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.Window;
+          import android.view.WindowManager;
+          import android.widget.LinearLayout;
+          import android.widget.TextView;
           import android.webkit.WebView;
-          import androidx.appcompat.app.AlertDialog;
+          import android.app.Dialog;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
@@ -99,16 +108,109 @@ jobs:
                   showVersionDialog();
               }
 
+              private int dp(float value) {
+                  return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+              }
+
+              private GradientDrawable shape(int color, int radius) {
+                  GradientDrawable drawable = new GradientDrawable();
+                  drawable.setColor(color);
+                  drawable.setCornerRadius(dp(radius));
+                  return drawable;
+              }
+
               private void showVersionDialog() {
-                  new AlertDialog.Builder(this)
-                      .setTitle("云间芯片")
-                      .setMessage("当前版本：V1.0.0\n感谢使用云间芯片！")
-                      .setPositiveButton("我知道了", (dialog, which) -> dialog.dismiss())
-                      .setCancelable(false)
-                      .show();
+                  Dialog dialog = new Dialog(this);
+                  dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+                  LinearLayout card = new LinearLayout(this);
+                  card.setOrientation(LinearLayout.VERTICAL);
+                  card.setPadding(dp(26), dp(28), dp(26), dp(24));
+                  card.setBackground(shape(Color.rgb(250, 248, 241), 22));
+
+                  TextView title = new TextView(this);
+                  title.setText("云间芯片");
+                  title.setTextSize(25);
+                  title.setTextColor(Color.rgb(35, 55, 48));
+                  title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+                  card.addView(title);
+
+                  TextView version = new TextView(this);
+                  version.setText("当前版本：V1.0.0");
+                  version.setTextSize(14);
+                  version.setTextColor(Color.rgb(43, 125, 103));
+                  version.setPadding(dp(12), dp(9), dp(12), dp(9));
+                  version.setBackground(shape(Color.rgb(226, 239, 230), 10));
+
+                  LinearLayout.LayoutParams versionParams =
+                      new LinearLayout.LayoutParams(-2, -2);
+                  versionParams.topMargin = dp(20);
+                  card.addView(version, versionParams);
+
+                  TextView tip = new TextView(this);
+                  tip.setText("长按可以更换背景");
+                  tip.setTextSize(15);
+                  tip.setTextColor(Color.rgb(75, 85, 78));
+
+                  LinearLayout.LayoutParams tipParams =
+                      new LinearLayout.LayoutParams(-1, -2);
+                  tipParams.topMargin = dp(20);
+                  card.addView(tip, tipParams);
+
+                  TextView thanks = new TextView(this);
+                  thanks.setText("感谢使用云间芯片！");
+                  thanks.setTextSize(14);
+                  thanks.setTextColor(Color.rgb(125, 125, 115));
+
+                  LinearLayout.LayoutParams thanksParams =
+                      new LinearLayout.LayoutParams(-1, -2);
+                  thanksParams.topMargin = dp(9);
+                  card.addView(thanks, thanksParams);
+
+                  TextView button = new TextView(this);
+                  button.setText("我知道了");
+                  button.setTextSize(15);
+                  button.setTextColor(Color.WHITE);
+                  button.setGravity(Gravity.CENTER);
+                  button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+                  button.setPadding(dp(25), dp(12), dp(25), dp(12));
+                  button.setBackground(shape(Color.rgb(48, 145, 117), 24));
+
+                  LinearLayout.LayoutParams buttonParams =
+                      new LinearLayout.LayoutParams(-1, -2);
+                  buttonParams.topMargin = dp(26);
+                  card.addView(button, buttonParams);
+
+                  dialog.setContentView(card);
+                  dialog.setCancelable(false);
+
+                  button.setOnClickListener(v -> dialog.dismiss());
+
+                  Window window = dialog.getWindow();
+                  if (window != null) {
+                      window.setBackgroundDrawableResource(android.R.color.transparent);
+                      window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                      WindowManager.LayoutParams params = window.getAttributes();
+                      params.width = getResources().getDisplayMetrics().widthPixels
+                          - dp(48);
+                      params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                      params.dimAmount = 0.55f;
+                      window.setAttributes(params);
+                  }
+
+                  dialog.show();
+
+                  if (dialog.getWindow() != null) {
+                      dialog.getWindow().setLayout(
+                          getResources().getDisplayMetrics().widthPixels - dp(48),
+                          WindowManager.LayoutParams.WRAP_CONTENT
+                      );
+                  }
               }
           }
           EOF
+
+                      
 
       - name: Build APK
         run: |

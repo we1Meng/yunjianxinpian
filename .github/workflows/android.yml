@@ -39,7 +39,7 @@ jobs:
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.chipcompare.app",
-            "appName": "移动处理器对比",
+            "appName": "云间芯片",
             "webDir": "www"
           }
           EOF

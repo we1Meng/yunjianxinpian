@@ -60,7 +60,6 @@ jobs:
           package com.chipcompare.app;
 
           import android.os.Bundle;
-          import android.content.SharedPreferences;
           import android.graphics.Color;
           import android.graphics.Typeface;
           import android.graphics.drawable.GradientDrawable;
@@ -76,21 +75,14 @@ jobs:
 
           public class MainActivity extends BridgeActivity {
 
-              private static final String VERSION = "V1.0.0";
-              private static final String PREF_NAME = "version_dialog";
-              private static final String KEY_VERSION = "shown_version";
+              private boolean dialogShown = false;
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
 
-                  SharedPreferences prefs =
-                      getSharedPreferences(PREF_NAME, MODE_PRIVATE);
-
-                  String shownVersion =
-                      prefs.getString(KEY_VERSION, "");
-
-                  if (!VERSION.equals(shownVersion)) {
+                  if (!dialogShown) {
+                      dialogShown = true;
                       showVersionDialog();
                   }
               }
@@ -146,7 +138,7 @@ jobs:
                   card.addView(title);
 
                   TextView version = new TextView(this);
-                  version.setText("当前版本：" + VERSION);
+                  version.setText("当前版本：V1.0.0");
                   version.setTextSize(14);
                   version.setTextColor(Color.rgb(43, 125, 103));
                   version.setPadding(dp(12), dp(9), dp(12), dp(9));
@@ -198,14 +190,7 @@ jobs:
                   dialog.setContentView(card);
                   dialog.setCancelable(false);
 
-                  button.setOnClickListener(v -> {
-                      getSharedPreferences(PREF_NAME, MODE_PRIVATE)
-                          .edit()
-                          .putString(KEY_VERSION, VERSION)
-                          .apply();
-
-                      dialog.dismiss();
-                  });
+                  button.setOnClickListener(v -> dialog.dismiss());
 
                   Window window = dialog.getWindow();
                   if (window != null) {

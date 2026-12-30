@@ -65,7 +65,7 @@ jobs:
               private boolean wasInBackground = false;
 
               @Override
-              protected void onStop() {
+              public void onStop() {
                   super.onStop();
                   if (getBridge() != null) {
                       WebView webView = getBridge().getWebView();
@@ -76,7 +76,7 @@ jobs:
               }
 
               @Override
-              protected void onStart() {
+              public void onStart() {
                   super.onStart();
 
                   if (wasInBackground) {

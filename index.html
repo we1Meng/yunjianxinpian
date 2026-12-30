@@ -19,6 +19,7 @@
     background-attachment:fixed;
     color:var(--text);min-height:100vh;padding:28px 12px 126px;line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .4s ease;
   }
   body::before{
     content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
@@ -32,15 +33,24 @@
   @keyframes bgFloat{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.04)}100%{transform:translate(3%,-2%) scale(.98)}}
   .wrap{max-width:1360px;margin:0 auto;position:relative;z-index:1}
 
+  body[data-bg="red"]{background:linear-gradient(135deg,#ffe4e4 0%,#fff1f1 35%,#ffffff 60%,#ffe9e9 100%)}
+  body[data-bg="orange"]{background:linear-gradient(135deg,#ffedd5 0%,#fff7ed 35%,#ffffff 60%,#ffe8d1 100%)}
+  body[data-bg="yellow"]{background:linear-gradient(135deg,#fef9c3 0%,#fffbe6 35%,#ffffff 60%,#fef3a8 100%)}
+  body[data-bg="green"]{background:linear-gradient(135deg,#dcfce7 0%,#f0fdf4 35%,#ffffff 60%,#d1fae5 100%)}
+  body[data-bg="cyan"]{background:linear-gradient(135deg,#cffafe 0%,#ecfeff 35%,#ffffff 60%,#c9f7ff 100%)}
+  body[data-bg="blue"]{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 35%,#ffffff 60%,#d6e4ff 100%)}
+  body[data-bg="purple"]{background:linear-gradient(135deg,#ede9fe 0%,#f5f3ff 35%,#ffffff 60%,#e4dcff 100%)}
+
   .glass{
     position:relative;
-    background:
-      radial-gradient(circle at 20% 20%,rgba(255,255,255,.42),transparent 55%),
-      linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.48) 55%,rgba(255,255,255,.6));
-    backdrop-filter:blur(22px) saturate(180%);
-    -webkit-backdrop-filter:blur(22px) saturate(180%);
-    border:1px solid rgba(255,255,255,.86);
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(255,255,255,.4) inset,0 8px 26px rgba(90,130,200,.16);
+    background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.12));
+    backdrop-filter:blur(12px) saturate(160%);
+    -webkit-backdrop-filter:blur(12px) saturate(160%);
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:
+      4px 4px 12px rgba(255,255,255,.45) inset,
+      -4px -4px 12px rgba(255,255,255,.18) inset,
+      0 8px 24px rgba(80,120,190,.14);
   }
   .glass::before{
     content:"";position:absolute;top:0;left:6%;right:6%;height:2px;
@@ -67,8 +77,17 @@
   @keyframes shine{to{background-position:200% center}}
 
   .view-section{display:none}
-  .view-section.active{display:block;animation:fadeUp .3s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .view-section.active{display:block}
+  .view-section.slide-from-right{animation:slideFromRight .36s cubic-bezier(.22,.61,.36,1)}
+  .view-section.slide-from-left{animation:slideFromLeft .36s cubic-bezier(.22,.61,.36,1)}
+  @keyframes slideFromRight{
+    from{opacity:0;transform:translateX(32px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes slideFromLeft{
+    from{opacity:0;transform:translateX(-32px)}
+    to{opacity:1;transform:none}
+  }
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
   .stat{border-radius:16px;padding:12px 14px}
@@ -242,11 +261,14 @@
   .floating-island{
     position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
     display:flex;align-items:center;justify-content:center;gap:24px;padding:6px 24px;border-radius:999px;z-index:999;
-    background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
-    backdrop-filter:blur(26px) saturate(200%);
-    -webkit-backdrop-filter:blur(26px) saturate(200%);
-    border:1px solid rgba(255,255,255,.9);
-    box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 10px 26px rgba(80,120,190,.22);
+    background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.16));
+    backdrop-filter:blur(14px) saturate(180%);
+    -webkit-backdrop-filter:blur(14px) saturate(180%);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:
+      4px 4px 12px rgba(255,255,255,.5) inset,
+      -4px -4px 12px rgba(255,255,255,.2) inset,
+      0 10px 26px rgba(80,120,190,.2);
   }
   .island-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -258,6 +280,81 @@
   .island-btn span{font-size:9.5px;font-weight:750;letter-spacing:.2px}
   .island-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.24),rgba(139,92,246,.16));border-color:rgba(255,255,255,.85);color:#1d4ed8;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 4px 14px rgba(59,130,246,.22)}
   .island-btn:active{transform:scale(.94)}
+
+  .bg-modal{
+    position:fixed;inset:0;z-index:3000;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(240,246,255,.5);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .bg-modal.show{display:flex;animation:bgFade .22s ease}
+  @keyframes bgFade{from{opacity:0}to{opacity:1}}
+  .bg-modal-card{
+    position:relative;
+    width:min(340px,86vw);
+    border-radius:22px;
+    padding:22px 18px 20px;
+    background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.62));
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 18px 48px rgba(80,120,190,.28);
+    animation:bgPop .28s cubic-bezier(.22,.61,.36,1);
+  }
+  @keyframes bgPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  .bg-close{
+    position:absolute;left:12px;top:12px;
+    width:28px;height:28px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.75);
+    color:#5a6a85;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;line-height:1;
+    transition:transform .14s ease,background .14s ease;
+  }
+  .bg-close:active{transform:scale(.9);background:rgba(255,255,255,.95)}
+  .bg-title{
+    text-align:center;font-size:15px;font-weight:800;color:#1a2233;
+    margin-bottom:16px;letter-spacing:.5px;
+  }
+  .bg-swatches{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  }
+  .bg-swatch{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.92);
+    background:var(--c);
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    transition:transform .14s ease,box-shadow .18s ease;
+  }
+  .bg-swatch:active{transform:scale(.9)}
+  .bg-swatch.active{
+    box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5px var(--c);
+  }
+
+  .longpress-tip{
+    position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
+    z-index:998;display:flex;align-items:center;gap:9px;
+    padding:9px 16px;border-radius:999px;
+    font-size:12px;font-weight:700;color:#3b5fa8;
+    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+    backdrop-filter:blur(16px) saturate(180%);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 8px 26px rgba(80,120,190,.24);
+    animation:tipIn .4s cubic-bezier(.22,.61,.36,1);
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .longpress-tip .tip-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+    animation:tipPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes tipPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.55}}
+  .longpress-tip.out{animation:tipOut .35s ease forwards}
+  @keyframes tipIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  @keyframes tipOut{to{opacity:0;transform:translateX(-50%) translateY(6px)}}
 
   @media(max-width:760px){.recent-dual{grid-template-columns:1fr}}
   @media(max-width:640px){
@@ -272,6 +369,7 @@
     .floating-island{bottom:12px;padding:5px 18px;gap:20px}
     .island-btn{width:58px;height:46px}
     .table-modal{padding:6px}
+    .longpress-tip{bottom:82px;font-size:11.5px;padding:8px 14px}
   }
 </style>
 </head>
@@ -406,6 +504,22 @@
     <span>对比</span>
   </button>
 </nav>
+
+<div class="bg-modal" id="bgModal">
+  <div class="bg-modal-card">
+    <button class="bg-close" id="bgClose">✕</button>
+    <div class="bg-title">更改背景</div>
+    <div class="bg-swatches">
+      <button class="bg-swatch" data-bg="red" style="--c:#ef4444"></button>
+      <button class="bg-swatch" data-bg="orange" style="--c:#f97316"></button>
+      <button class="bg-swatch" data-bg="yellow" style="--c:#eab308"></button>
+      <button class="bg-swatch" data-bg="green" style="--c:#22c55e"></button>
+      <button class="bg-swatch" data-bg="cyan" style="--c:#06b6d4"></button>
+      <button class="bg-swatch" data-bg="blue" style="--c:#3b82f6"></button>
+      <button class="bg-swatch" data-bg="purple" style="--c:#8b5cf6"></button>
+    </div>
+  </div>
+</div>
 
 <script>
 const VENDOR_COLORS={qualcomm:"#e5484d",mediatek:"#12a594",apple:"#7c5cff"};
@@ -838,14 +952,191 @@ document.getElementById("clearBtn").onclick=()=>{
   renderSelectionBar();renderTable();renderChart();updateSelStat();
 };
 
+const VIEW_ORDER={recent:0,compare:1};
 function switchView(view){
-  document.querySelectorAll(".view-section").forEach(s=>s.classList.remove("active"));
-  document.getElementById("view-"+view)?.classList.add("active");
+  const current=document.querySelector(".view-section.active");
+  const next=document.getElementById("view-"+view);
+  if(current===next)return;
+
+  const fromIdx=current?VIEW_ORDER[current.id.replace("view-","")]:-1;
+  const toIdx=VIEW_ORDER[view];
+  const dir=toIdx>=fromIdx?"right":"left";
+
   document.querySelectorAll(".island-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  if(view==="compare"){requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()})}
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(current){
+    current.classList.remove("active","slide-from-right","slide-from-left");
+  }
+  next.classList.remove("slide-from-right","slide-from-left");
+  void next.offsetWidth;
+  next.classList.add("active",dir==="right"?"slide-from-right":"slide-from-left");
+
+  window.scrollTo({top:0,behavior:"auto"});
+
+  if(view==="compare"){
+    requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()});
+  }
 }
 document.querySelectorAll(".island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+
+/* ===== 长按弹窗 & 背景切换 ===== */
+const bgModal=document.getElementById("bgModal");
+const bgClose=document.getElementById("bgClose");
+const bgSwatches=document.querySelectorAll(".bg-swatch");
+
+function removeLongpressTip(){
+  const tip=document.querySelector(".longpress-tip");
+  if(tip)tip.remove();
+}
+
+function openBgModal(){
+  if(bgModal.classList.contains("show"))return;
+  removeLongpressTip();
+  bgModal.classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeBgModal(){
+  bgModal.classList.remove("show");
+  if(!tableModal.classList.contains("show")) document.body.style.overflow="";
+}
+bgClose.addEventListener("click",e=>{
+  e.stopPropagation();
+  closeBgModal();
+});
+bgModal.addEventListener("click",e=>{
+  if(e.target===bgModal)closeBgModal();
+});
+
+function applyBg(name){
+  if(name) document.body.dataset.bg=name;
+  else document.body.removeAttribute("data-bg");
+  try{ localStorage.setItem("yunjian_bg", name||""); }catch(e){}
+  bgSwatches.forEach(s=>s.classList.toggle("active",s.dataset.bg===name));
+}
+bgSwatches.forEach(sw=>{
+  sw.addEventListener("click",e=>{
+    e.stopPropagation();
+    applyBg(sw.dataset.bg);
+    closeBgModal();
+  });
+});
+try{
+  const saved=localStorage.getItem("yunjian_bg");
+  if(saved)applyBg(saved);
+}catch(e){}
+
+let pressTimer=null, pressStart=null, longPressTriggered=false, blockNextClick=false;
+
+function startPress(e){
+  if(e.button!==undefined && e.button!==0)return;
+  if(e.target.closest("input,textarea,select"))return;
+  if(e.target.closest(".bg-modal"))return;
+  if(bgModal.classList.contains("show"))return;
+  longPressTriggered=false;
+  pressStart={x:e.clientX,y:e.clientY};
+  clearTimeout(pressTimer);
+  pressTimer=setTimeout(()=>{
+    longPressTriggered=true;
+    openBgModal();
+    if(navigator.vibrate){try{navigator.vibrate(10)}catch(err){}}
+  },600);
+}
+function cancelPress(){
+  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+  pressStart=null;
+  if(longPressTriggered){
+    blockNextClick=true;
+    setTimeout(()=>{blockNextClick=false;longPressTriggered=false;},50);
+  }
+}
+document.addEventListener("pointerdown",startPress);
+document.addEventListener("pointermove",e=>{
+  if(!pressStart)return;
+  if(Math.abs(e.clientX-pressStart.x)>10||Math.abs(e.clientY-pressStart.y)>10)cancelPress();
+});
+document.addEventListener("pointerup",cancelPress);
+document.addEventListener("pointercancel",cancelPress);
+
+document.addEventListener("click",e=>{
+  if(blockNextClick){
+    e.preventDefault();
+    e.stopPropagation();
+    blockNextClick=false;
+    longPressTriggered=false;
+  }
+},true);
+/* ===== 长按弹窗 & 背景切换 end ===== */
+
+/* ===== 长按提示 ===== */
+function showLongpressTip(){
+  try{
+    if(localStorage.getItem("yunjian_tip_shown"))return;
+  }catch(e){}
+  if(document.querySelector(".longpress-tip"))return;
+  if(bgModal.classList.contains("show"))return;
+  const tip=document.createElement("div");
+  tip.className="longpress-tip";
+  tip.innerHTML=`<span class="tip-dot"></span>长按屏幕任意位置，可更换背景`;
+  document.body.appendChild(tip);
+  try{ localStorage.setItem("yunjian_tip_shown","1"); }catch(e){}
+  setTimeout(()=>{
+    if(tip.parentNode){
+      tip.classList.add("out");
+      setTimeout(()=>tip.remove(),380);
+    }
+  },4500);
+}
+/* ===== 长按提示 end ===== */
+
+/* ===== 滑动切换页面 ===== */
+const SWIPE_ORDER=["recent","compare"];
+const SWIPE_MIN=60;
+let swipeStartX=null, swipeStartY=null, swipeTracking=false;
+
+function isInHorizontalScrollable(el){
+  let node=el;
+  while(node && node!==document.body){
+    if(node.classList && (node.classList.contains("table-wrap") || node.classList.contains("table-modal-content"))){
+      return true;
+    }
+    node=node.parentElement;
+  }
+  return false;
+}
+
+document.addEventListener("touchstart", e=>{
+  if(e.touches.length!==1)return;
+  if(bgModal.classList.contains("show"))return;
+  if(e.target.closest("input,textarea,select"))return;
+  if(e.target.closest(".bg-modal"))return;
+  const t=e.touches[0];
+  swipeStartX=t.clientX;
+  swipeStartY=t.clientY;
+  swipeTracking=!isInHorizontalScrollable(e.target);
+},{passive:true});
+
+document.addEventListener("touchend", e=>{
+  if(!swipeTracking||swipeStartX==null){swipeTracking=false;return;}
+  swipeTracking=false;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-swipeStartX;
+  const dy=t.clientY-swipeStartY;
+  swipeStartX=null; swipeStartY=null;
+  if(Math.abs(dx)<SWIPE_MIN)return;
+  if(Math.abs(dx)<Math.abs(dy)*1.2)return;
+  cancelPress();
+  const current=document.querySelector(".view-section.active");
+  if(!current)return;
+  const curId=current.id.replace("view-","");
+  const idx=SWIPE_ORDER.indexOf(curId);
+  if(idx<0)return;
+  if(dx<0 && idx<SWIPE_ORDER.length-1){
+    switchView(SWIPE_ORDER[idx+1]);
+  }else if(dx>0 && idx>0){
+    switchView(SWIPE_ORDER[idx-1]);
+  }
+},{passive:true});
+/* ===== 滑动切换页面 end ===== */
 
 async function fetchJSON(url){
   const res=await fetch(`${url}?t=${Date.now()}`, {cache:"no-store"});
@@ -880,6 +1171,7 @@ async function loadData(){
 }
 
 loadData();
+setTimeout(showLongpressTip, 900);
 </script>
 </body>
 </html>

@@ -36,10 +36,20 @@
       radial-gradient(520px circle at 82% 35%,rgba(180,150,255,.28),transparent 60%),
       radial-gradient(560px circle at 45% 85%,rgba(255,160,210,.24),transparent 60%),
       radial-gradient(480px circle at 75% 75%,rgba(120,220,200,.20),transparent 60%);
-    animation:bgFloat 22s ease-in-out infinite alternate;filter:blur(26px);
+    animation:bgFloat 22s ease-in-out infinite alternate;filter:blur(26px);will-change:transform;
   }
   @keyframes bgFloat{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.04)}100%{transform:translate(3%,-2%) scale(.98)}}
   .wrap{max-width:1360px;margin:0 auto;position:relative;z-index:1}
+
+  /* 性能模式：优先降低持续绘制与滤镜开销 */
+  body[data-performance="balanced"]::before{animation-duration:42s;filter:blur(14px);opacity:.72}
+  body[data-performance="balanced"] .glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(80,120,190,.10)}
+  body[data-performance="smooth"]::before{animation:none;filter:none;opacity:.28}
+  body[data-performance="smooth"] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 8px rgba(80,120,190,.08)}
+  body[data-performance="smooth"] *,body[data-performance="smooth"] *::before,body[data-performance="smooth"] *::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  body[data-performance="balanced"] .view-section.slide-from-right,body[data-performance="balanced"] .view-section.slide-from-left{animation-duration:.12s}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
 
   body[data-bg="red"]{background:linear-gradient(135deg,#ffe4e4 0%,#fff1f1 35%,#ffffff 60%,#ffe9e9 100%)}
   body[data-bg="orange"]{background:linear-gradient(135deg,#ffedd5 0%,#fff7ed 35%,#ffffff 60%,#ffe8d1 100%)}
@@ -390,6 +400,12 @@
   .mode-switch{display:flex;gap:8px}
   .mode-btn{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);color:#5a6a85;font-size:12.5px;font-weight:750;cursor:pointer;transition:all .16s}
   .mode-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.14));border-color:rgba(59,130,246,.38);color:#1d4ed8}
+  .performance-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .performance-btn{min-width:0;padding:9px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);color:#5a6a85;font-size:11.5px;font-weight:750;cursor:pointer}
+  .performance-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.14));border-color:rgba(59,130,246,.38);color:#1d4ed8}
+  body[data-mode="dark"] .performance-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#aebbd0}
+  body[data-mode="dark"] .performance-btn.active{background:rgba(59,130,246,.2);border-color:rgba(59,130,246,.45);color:#93c5fd}
+  @media(max-width:360px){.performance-btn{font-size:10.5px;padding:8px 2px}}
   .appearance-tip{margin-top:10px;font-size:10.5px;color:var(--dim);font-weight:550;line-height:1.55}
 
   .site-modal-card{
@@ -1177,6 +1193,17 @@
       </div>
       <div class="appearance-tip">改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。</div>
     </div>
+
+    <div class="appearance-section">
+      <div class="appearance-label">性能模式 <small>改善不同设备的运行流畅度</small></div>
+      <div class="mode-switch performance-switch">
+        <button class="performance-btn" data-performance="auto">自动</button>
+        <button class="performance-btn" data-performance="standard">标准</button>
+        <button class="performance-btn" data-performance="balanced">均衡</button>
+        <button class="performance-btn" data-performance="smooth">流畅</button>
+      </div>
+      <div class="appearance-tip" id="performanceTip">自动模式会根据设备能力选择合适的视觉效果；也可以手动调整。</div>
+    </div>
   </div>
 </div>
 
@@ -1229,22 +1256,46 @@ const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
 const MAX_RADAR_SELECT=3;
 
-const APP_VERSION="1.0.0（正式版）";
+const APP_VERSION="1.2.0（正式版）";
 const CHANGELOG=[
+  {
+    version:"1.2.0（正式版）",
+    date:"2026-12-30",
+    items:[
+      "新增自动、标准、均衡、流畅四档性能模式，可在外观与背景中切换",
+      "自动模式根据设备硬件能力及减少动态效果偏好选择视觉配置",
+      "均衡模式降低背景动画与毛玻璃滤镜开销",
+      "流畅模式关闭动态背景并简化阴影、动画和页面过渡",
+      "优化低性能 Android 设备上的持续绘制负担，优先保障列表浏览与操作响应"
+    ]
+  },
+  {
+    version:"1.0.1（正式版）",
+    date:"2026-12-30",
+    items:[
+      "图表区域新增柱状图与六维雷达图手动切换",
+      "柱状图最多对比 8 款处理器，六维雷达图最多对比 3 款处理器",
+      "两种图表均新增放大、缩小与恢复默认大小功能",
+      "保留图表全屏及横屏查看，切换图表时保留已选处理器",
+      "移除频率-功耗散点图，精简图表类型",
+      "将「全选当前」和「清空」移动到已选处理器区域，并移除复制分享链接",
+      "设置页移除单独的「添加作者微信」入口，保留「数据纠错反馈」",
+      "完善版本更新记录，支持查看当前版本及历史版本内容"
+    ]
+  },
   {
     version:"1.0.0（正式版）",
     date:"2026-12-30",
     items:[
       "收录近三个月芯片发布数据，展示官方规格与第三方实测汇总",
       "支持按定位筛选、搜索、厂商与年份折叠选择处理器",
-      "支持柱状图与六维雷达图切换，提供多项性能指标对比",
+      "支持最高主频、功耗 TDP、综合评分及 GB6 单核/多核等指标对比",
       "支持芯片详情弹窗、自动对比结论与快速对比模板",
       "记住上次选择与筛选条件",
       "对比表格支持固定首列与表头排序",
-      "新增深色模式，与背景主题合并设置，切换时提醒背景暂不生效",
-      "图表支持点击查看详情、图例隐藏厂商、缩放及全屏横屏查看",
-      "提供品牌官网入口与数据纠错反馈",
-      "设置页提供访问网站与数据纠错反馈"
+      "新增深色模式与背景主题设置",
+      "图表支持点击查看详情、图例隐藏厂商及全屏横屏查看",
+      "提供品牌官网入口、数据纠错反馈及作者微信入口"
     ]
   }
 ];
@@ -2282,6 +2333,27 @@ modeBtns.forEach(btn=>{
   });
 });
 
+/* ===== 性能模式 ===== */
+const performanceButtons=document.querySelectorAll(".performance-btn");
+const performanceTip=document.getElementById("performanceTip");
+function detectPerformanceMode(){
+  const cores=navigator.hardwareConcurrency||4;
+  const memory=navigator.deviceMemory||4;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (cores<=4 || memory<=3 || reduced)?"balanced":"standard";
+}
+function applyPerformanceMode(mode, silent=false){
+  const chosen=mode||"auto";
+  const effective=chosen==="auto"?detectPerformanceMode():chosen;
+  document.body.dataset.performance=effective;
+  performanceButtons.forEach(btn=>btn.classList.toggle("active",btn.dataset.performance===chosen));
+  const labels={auto:"自动模式：已根据设备能力应用合适的视觉效果。",standard:"标准模式：保留完整视觉效果。",balanced:"均衡模式：降低动画与模糊效果开销。",smooth:"流畅模式：关闭动态背景并简化动画与阴影。"};
+  if(performanceTip)performanceTip.textContent=labels[chosen]||labels.auto;
+  try{localStorage.setItem("yunjian_performance",chosen)}catch(e){}
+  if(!silent && typeof showToast==="function")showToast(labels[chosen]||labels.auto);
+}
+performanceButtons.forEach(btn=>btn.addEventListener("click",()=>applyPerformanceMode(btn.dataset.performance)));
+
 /* ===== 设置页入口 ===== */
 document.getElementById("openBgSettings").addEventListener("click",()=>{
   openBgModal();
@@ -2376,7 +2448,7 @@ function renderVersionContent(){
   settingVersionText.textContent=APP_VERSION;
   let html=`<div class="version-badge">当前版本 ${escapeHtml(APP_VERSION)}</div>`;
   html+=`<div class="version-title">更新内容</div>`;
-  html+=`<div class="version-sub">正式版发布记录</div>`;
+  html+=`<div class="version-sub">版本更新记录 · 可查看历史版本</div>`;
   CHANGELOG.forEach(entry=>{
     const items=(entry.items||[]).map(item=>`<li>${escapeHtml(item)}</li>`).join("");
     html+=`<div class="changelog-item">
@@ -2515,6 +2587,9 @@ async function fetchJSON(url){
 }
 
 function initPreferences(){
+  let savedPerformance="auto";
+  try{savedPerformance=localStorage.getItem("yunjian_performance")||"auto"}catch(e){}
+  applyPerformanceMode(savedPerformance,true);
   try{
     const f=JSON.parse(localStorage.getItem("yunjian_filters")||"null");
     if(f&&typeof f==="object"){

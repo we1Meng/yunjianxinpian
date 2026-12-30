@@ -36,6 +36,7 @@ jobs:
           npm install --save-dev @capacitor/cli@6.2.1
           mkdir -p www
           cp index.html www/index.html
+          cp chips.json www/chips.json
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.chipcompare.app",

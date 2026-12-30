@@ -848,29 +848,40 @@ async function fetchJSON(url){
   return res.json();
 }
 
+
 async function loadData(){
   try{
-    const [chipsData, recentData] = await Promise.all([
-      fetchJSON(CHIPS_URL).catch(()=>fetchJSON("./chips.json")),
-      fetchJSON(RECENT_URL).catch(()=>fetchJSON("./recent.json"))
-    ]);
-    if(!Array.isArray(chipsData)) throw new Error("chips.json 格式错误");
+    const chipsData = await fetchJSON(CHIPS_URL)
+      .catch(()=>fetchJSON("./chips.json"));
+
+    if(!Array.isArray(chipsData)){
+      throw new Error("chips.json 格式错误");
+    }
+
     CHIPS = prepareChips(chipsData);
-    RECENT_CHIPS = Array.isArray(recentData) ? recentData : [];
+    RECENT_CHIPS = [];
+
     localStorage.setItem("yunjian_chips", JSON.stringify(chipsData));
-    localStorage.setItem("yunjian_recent", JSON.stringify(recentData));
+    localStorage.setItem("yunjian_recent", "[]");
+
     dataStatus.textContent = `已同步最新数据 · 共 ${CHIPS.length} 款芯片`;
   }catch(err){
     try{
-      const cachedChips=JSON.parse(localStorage.getItem("yunjian_chips")||"[]");
-      const cachedRecent=JSON.parse(localStorage.getItem("yunjian_recent")||"[]");
-      CHIPS=prepareChips(cachedChips);
-      RECENT_CHIPS=Array.isArray(cachedRecent)?cachedRecent:[];
-      dataStatus.textContent = CHIPS.length ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款` : "数据加载失败，请联网后刷新";
+      const cachedChips = JSON.parse(
+        localStorage.getItem("yunjian_chips") || "[]"
+      );
+
+      CHIPS = prepareChips(cachedChips);
+      RECENT_CHIPS = [];
+
+      dataStatus.textContent = CHIPS.length
+        ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款`
+        : "数据加载失败，请联网后刷新";
     }catch(e){
       dataStatus.textContent = "数据加载失败，请联网后刷新";
     }
   }
+
   renderRecentChips();
   renderStats();
   applyFilterAndRender(false);

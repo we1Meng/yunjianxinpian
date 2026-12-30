@@ -49,6 +49,66 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Create custom Android MainActivity
+        run: |
+          mkdir -p android/app/src/main/java/com/chipcompare/app
+          cat > android/app/src/main/java/com/chipcompare/app/MainActivity.java <<'EOF'
+          package com.chipcompare.app;
+
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import androidx.appcompat.app.AlertDialog;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+
+              private boolean wasInBackground = false;
+
+              @Override
+              protected void onStop() {
+                  super.onStop();
+                  if (getBridge() != null) {
+                      WebView webView = getBridge().getWebView();
+                      webView.onPause();
+                      webView.pauseTimers();
+                  }
+                  wasInBackground = true;
+              }
+
+              @Override
+              protected void onStart() {
+                  super.onStart();
+
+                  if (wasInBackground) {
+                      wasInBackground = false;
+
+                      if (getBridge() != null) {
+                          WebView webView = getBridge().getWebView();
+                          webView.resumeTimers();
+                          webView.onResume();
+                          webView.reload();
+                      }
+
+                      showVersionDialog();
+                  }
+              }
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  showVersionDialog();
+              }
+
+              private void showVersionDialog() {
+                  new AlertDialog.Builder(this)
+                      .setTitle("云间芯片")
+                      .setMessage("当前版本：V1.0.0\n感谢使用云间芯片！")
+                      .setPositiveButton("我知道了", (dialog, which) -> dialog.dismiss())
+                      .setCancelable(false)
+                      .show();
+              }
+          }
+          EOF
 
       - name: Build APK
         run: |

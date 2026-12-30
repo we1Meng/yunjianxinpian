@@ -416,7 +416,6 @@ const MAX_SELECT=8;
 
 const DATA_BASE = "https://we1meng.github.io/yunjianxinpian";
 const CHIPS_URL = DATA_BASE + "/chips.json";
-const RECENT_URL = DATA_BASE + "/recent.json";
 
 let RECENT_CHIPS = [];
 let CHIPS = [];
@@ -468,18 +467,24 @@ function prepareChips(list){
   return arr;
 }
 
-function chipKey(obj){
-  return String((obj && (obj.id || obj.name)) || "").trim().toLowerCase();
-}
-function findLinkedChip(recent){
-  if(!recent) return null;
-  const rKey=chipKey(recent);
-  const rName=norm(recent.name);
-  return CHIPS.find(c=>
-    chipKey(c)===rKey ||
-    norm(c.name)===rName ||
-    (c.aliases||[]).some(a=>norm(a)===rName)
-  ) || null;
+function extractRecentChips(allChips){
+  return allChips
+    .filter(c => c.review || c.official)
+    .map(c => ({
+      id: c.id || c.name,
+      name: c.name,
+      vendor: c.v,
+      date: c.date || "",
+      tier: TIER_NAMES[c.tier] || c.tier || "",
+      official: c.official || {},
+      review: c.review || {},
+      sources: c.sources || [],
+      device: c.device,
+      system: c.system,
+      benchmark_version: c.benchmark_version,
+      linkedChip: c
+    }))
+    .sort((a,b)=> (b.date||"").localeCompare(a.date||""));
 }
 
 function renderRecentChips(){
@@ -512,10 +517,10 @@ function renderRecentChips(){
       return `<span class="source-pill">${name}</span>`;
     }).join("");
 
-    const linked=findLinkedChip(chip);
+    const linked=chip.linkedChip;
     const linkedHtml=linked
       ? `<span class="linked-badge">已关联 · 综合 #${linked.globalRank}（${linked.score}分）</span>`
-      : `<span class="linked-badge miss">未在全量库中找到同名芯片</span>`;
+      : `<span class="linked-badge miss">未关联</span>`;
 
     const envParts=[];
     if(chip.device) envParts.push(`<span class="env-chip">机型：${escapeHtml(chip.device)}</span>`);
@@ -848,57 +853,24 @@ async function fetchJSON(url){
   return res.json();
 }
 
-
-  
 async function loadData(){
-  function buildRecent(list){
-    const now = new Date();
-    const cutoff = new Date(now);
-    cutoff.setMonth(cutoff.getMonth() - 3);
-
-    return list.filter(chip => {
-      const time = Date.parse(chip.date || "");
-      return Number.isFinite(time) &&
-        time >= cutoff.getTime() &&
-        time <= now.getTime() &&
-        (chip.official || chip.review);
-    }).sort((a,b) =>
-      new Date(b.date) - new Date(a.date)
-    );
-  }
-
   try{
-    const chipsData = await fetchJSON(CHIPS_URL)
-      .catch(()=>fetchJSON("./chips.json"));
-
-    if(!Array.isArray(chipsData)){
-      throw new Error("chips.json 格式错误");
-    }
-
+    const chipsData = await fetchJSON(CHIPS_URL).catch(()=>fetchJSON("./chips.json"));
+    if(!Array.isArray(chipsData)) throw new Error("chips.json 格式错误");
     CHIPS = prepareChips(chipsData);
-    RECENT_CHIPS = buildRecent(chipsData);
-
+    RECENT_CHIPS = extractRecentChips(CHIPS);
     localStorage.setItem("yunjian_chips", JSON.stringify(chipsData));
-    localStorage.setItem("yunjian_recent", JSON.stringify(RECENT_CHIPS));
-
     dataStatus.textContent = `已同步最新数据 · 共 ${CHIPS.length} 款芯片`;
   }catch(err){
     try{
-      const cachedChips = JSON.parse(
-        localStorage.getItem("yunjian_chips") || "[]"
-      );
-
-      CHIPS = prepareChips(cachedChips);
-      RECENT_CHIPS = buildRecent(cachedChips);
-
-      dataStatus.textContent = CHIPS.length
-        ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款`
-        : "数据加载失败，请联网后刷新";
+      const cachedChips=JSON.parse(localStorage.getItem("yunjian_chips")||"[]");
+      CHIPS=prepareChips(cachedChips);
+      RECENT_CHIPS=extractRecentChips(CHIPS);
+      dataStatus.textContent = CHIPS.length ? `网络获取失败，使用本地缓存 · ${CHIPS.length} 款` : "数据加载失败，请联网后刷新";
     }catch(e){
       dataStatus.textContent = "数据加载失败，请联网后刷新";
     }
   }
-
   renderRecentChips();
   renderStats();
   applyFilterAndRender(false);

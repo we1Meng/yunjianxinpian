@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<title>云间芯片 · 移动处理器对比</title>
+<title>移动处理器对比</title>
 <style>
   :root{
     --text:#1a2233; --muted:#5a6a85; --dim:#8a97ad;
@@ -21,10 +21,7 @@
     background-attachment:fixed;
     color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
-    transition:background .4s ease;
-    -webkit-user-select:none;
-    user-select:none;
-    -webkit-touch-callout:none;
+    transition:background .4s ease,color .25s ease;
     -webkit-tap-highlight-color:transparent;
   }
   input,textarea,select,[contenteditable="true"]{
@@ -69,23 +66,6 @@
     pointer-events:none;z-index:2;border-radius:2px;
   }
   .glass>*{position:relative;z-index:2}
-
-  .hero{text-align:center;margin-bottom:20px;padding-top:4px}
-  .hero .badge{
-    display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.6px;
-    color:#3b5fa8;font-weight:800;
-    background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
-    border:1px solid rgba(255,255,255,.9);padding:6px 16px;border-radius:999px;margin-bottom:12px;
-  }
-  .hero .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#12a594;box-shadow:0 0 8px #12a594;animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-  .hero h1{
-    font-size:clamp(24px,4.8vw,42px);font-weight:820;letter-spacing:-1px;
-    background:linear-gradient(115deg,#1a2233 5%,#3b82f6 38%,#8b5cf6 68%,#1a2233 96%);
-    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:0;animation:shine 9s linear infinite;
-  }
-  @keyframes shine{to{background-position:200% center}}
 
   .view-section{display:none}
   .view-section.active{display:block}
@@ -135,21 +115,45 @@
 
   #chartWrap{width:100%;overflow:hidden;border-radius:12px;min-height:180px;contain:layout paint}
   #chartWrap svg{display:block;width:100%;height:auto}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:11px;color:var(--muted);font-weight:600}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;justify-content:space-between}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);font-weight:600}
+  .legend-item{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;padding:2px 4px;border-radius:6px;transition:opacity .15s}
+  .legend-item i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .legend-item.off{opacity:.35;text-decoration:line-through}
+
+  .template-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+  .template-row .template-label{font-size:10.5px;color:var(--dim);font-weight:700;margin-right:2px}
+  .template-btn{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)}
 
   .selection-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px;min-height:32px}
   .sel-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.95);color:#1a2233;padding:5px 10px;border-radius:999px;font-weight:600}
   .sel-pill .x{cursor:pointer;color:#e5484d;font-weight:800;font-size:14px;line-height:1;width:15px;height:15px;display:flex;align-items:center;justify-content:center;border-radius:50%}
   .sel-empty{font-size:12px;color:var(--dim);font-weight:500}
 
+  .summary-card{padding:14px 16px}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .summary-item{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:9px 11px}
+  .summary-item .k{font-size:10px;color:var(--dim);font-weight:650}
+  .summary-item .v{font-size:13px;font-weight:800;color:#1a2233;margin-top:2px;line-height:1.35}
+  .summary-item .val{font-size:11px;color:var(--muted);font-weight:650;margin-top:1px}
+
   .table-wrap{overflow-x:auto;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85)}
-  table{width:100%;border-collapse:collapse;min-width:1120px;font-size:12px}
-  thead th{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);padding:10px 11px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800;border-bottom:1px solid rgba(120,140,180,.14);white-space:nowrap}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:1120px;font-size:12px}
+  thead th{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);padding:10px 11px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800;border-bottom:1px solid rgba(120,140,180,.14);white-space:nowrap;cursor:pointer;user-select:none}
+  thead th.sorted{color:#1d4ed8}
   tbody td{padding:9px 11px;border-bottom:1px solid rgba(120,140,180,.08);vertical-align:middle;color:#2a3548}
   tbody tr:last-child td{border-bottom:none}
   tbody tr:hover td{background:rgba(59,130,246,.045)}
+  .table-wrap thead th:first-child,
+  .table-wrap tbody td:first-child,
+  .table-modal-content thead th:first-child,
+  .table-modal-content tbody td:first-child{
+    position:sticky;left:0;z-index:3;
+    background:rgba(255,255,255,.97);
+    box-shadow:2px 0 6px rgba(100,130,180,.08);
+  }
+  .table-wrap thead th:first-child,
+  .table-modal-content thead th:first-child{z-index:4}
   td.name-cell{font-weight:750;white-space:nowrap;color:#1a2233}
   td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
   td.win{color:#0f766e}
@@ -211,9 +215,21 @@
   .chip-card:active{transform:scale(.98)}
   .chip-card.sel{background:linear-gradient(160deg,rgba(59,130,246,.18),rgba(139,92,246,.1));border-color:rgba(59,130,246,.45)}
   .chip-card .row1{display:flex;align-items:center;justify-content:space-between;gap:5px}
+  .chip-card .card-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
   .chip-card .nm{font-size:12px;font-weight:750;color:#1a2233;line-height:1.3}
   .chip-card.sel .nm{color:#1d4ed8}
   .chip-card .vd{font-size:9.5px;padding:2px 7px;border-radius:999px;white-space:nowrap;font-weight:750}
+  .info-btn{
+    width:22px;height:22px;border-radius:50%;padding:0;
+    border:1px solid rgba(120,140,180,.3);
+    background:rgba(255,255,255,.7);
+    color:#3b5fa8;font-size:11px;font-weight:800;font-style:italic;
+    font-family:Georgia,"Times New Roman",serif;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;line-height:1;flex-shrink:0;
+    transition:transform .12s ease,background .15s ease;
+  }
+  .info-btn:active{transform:scale(.9)}
   .chip-card .meta{font-size:10px;color:var(--dim);margin-top:3px;font-weight:550;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
   .rank-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:rgba(59,130,246,.12);color:#1d4ed8}
 
@@ -231,6 +247,8 @@
   .table-modal-content table{font-size:14px;min-width:1000px}
   .table-modal-content thead th{padding:12px 13px}
   .table-modal-content tbody td{padding:11px 13px}
+  .chart-modal-content{display:flex;align-items:center;justify-content:center;padding:12px}
+  .chart-modal-content svg{width:100%;height:auto;max-height:100%}
 
   .recent-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .recent-intro h2{font-size:17px;font-weight:800;color:#1a2233;display:flex;align-items:center;gap:7px}
@@ -274,8 +292,8 @@
     left:0;right:0;
     bottom:calc(var(--island-bottom, 18px) + env(safe-area-inset-bottom, 0px));
     margin:0 auto;
-    width:264px;
-    display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;border-radius:999px;z-index:999;
+    width:316px;
+    display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;border-radius:999px;z-index:999;
     background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.16));
     backdrop-filter:blur(14px) saturate(180%);
     -webkit-backdrop-filter:blur(14px) saturate(180%);
@@ -295,7 +313,7 @@
   }
   .island-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    width:62px;height:50px;border-radius:999px;border:1px solid transparent;
+    width:56px;height:50px;border-radius:999px;border:1px solid transparent;
     background:transparent;color:#4a5a75;cursor:pointer;
     transition:all .18s ease;-webkit-tap-highlight-color:transparent;
   }
@@ -310,6 +328,7 @@
     background:rgba(240,246,255,.5);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
+    padding:16px;
   }
   .bg-modal.show{display:flex;animation:bgFade .22s ease}
   @keyframes bgFade{from{opacity:0}to{opacity:1}}
@@ -333,6 +352,7 @@
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;line-height:1;
     transition:transform .14s ease,background .14s ease;
+    z-index:5;
   }
   .bg-close:active{transform:scale(.9);background:rgba(255,255,255,.95)}
   .bg-title{
@@ -354,6 +374,95 @@
   .bg-swatch.active{
     box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5px var(--c);
   }
+
+  .appearance-modal-card{width:min(360px,90vw);padding:48px 20px 22px}
+  .appearance-section{padding:12px 0;border-top:1px solid rgba(120,140,180,.12)}
+  .appearance-section:first-of-type{border-top:none;padding-top:0}
+  .appearance-label{font-size:12px;font-weight:800;color:#1a2233;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .appearance-label small{font-size:10px;font-weight:600;color:var(--dim)}
+  .mode-switch{display:flex;gap:8px}
+  .mode-btn{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);color:#5a6a85;font-size:12.5px;font-weight:750;cursor:pointer;transition:all .16s}
+  .mode-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.14));border-color:rgba(59,130,246,.38);color:#1d4ed8}
+  .appearance-tip{margin-top:10px;font-size:10.5px;color:var(--dim);font-weight:550;line-height:1.55}
+
+  .site-modal-card{
+    width:min(340px,88vw);
+    padding:48px 20px 24px;
+  }
+  .site-body{
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .site-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;
+    padding:12px 16px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(59,130,246,.92),rgba(139,92,246,.88));
+    color:#fff;font-size:14px;font-weight:800;
+    text-decoration:none;letter-spacing:.3px;
+    border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 8px 20px rgba(80,120,190,.28),0 1px 0 rgba(255,255,255,.4) inset;
+    transition:transform .14s ease,box-shadow .18s ease,opacity .15s ease;
+  }
+  .site-btn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(80,120,190,.24)}
+  .site-tip{
+    font-size:11.5px;color:var(--muted);font-weight:600;
+    text-align:center;line-height:1.55;
+  }
+
+  .wechat-modal-card{
+    width:min(330px,88vw);
+    padding:48px 20px 24px;
+  }
+  .wechat-body{
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .wechat-id-row{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 12px;border-radius:12px;
+    background:rgba(255,255,255,.66);
+    border:1px solid rgba(255,255,255,.9);
+    max-width:100%;
+  }
+  .wechat-id{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14px;font-weight:750;color:#1a2233;
+    word-break:break-all;
+  }
+  .wechat-copy{
+    border:1px solid rgba(59,130,246,.32);
+    background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.14));
+    color:#1d4ed8;font-size:11.5px;font-weight:750;
+    padding:5px 10px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .wechat-copy:active{transform:scale(.95)}
+  .wechat-tip{
+    font-size:11px;color:var(--dim);font-weight:550;
+    text-align:center;line-height:1.55;
+  }
+
+  .detail-modal-card{
+    width:min(430px,92vw);
+    max-height:84vh;
+    display:flex;flex-direction:column;
+    padding:48px 18px 18px;
+  }
+  .detail-body{
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    display:flex;flex-direction:column;gap:12px;
+    padding-right:2px;
+  }
+  .detail-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .detail-name{font-size:17px;font-weight:850;color:#1a2233}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .detail-cell{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:10px;padding:8px 10px}
+  .detail-cell .k{font-size:10px;color:var(--dim);font-weight:600}
+  .detail-cell .v{font-size:12.5px;font-weight:750;color:#1a2233;margin-top:2px;word-break:break-all}
+  .detail-full{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:10px;padding:8px 10px}
+  .detail-full .k{font-size:10px;color:var(--dim);font-weight:600;display:block}
+  .detail-full .v{font-size:12px;font-weight:700;color:#1a2233;margin-top:2px;word-break:break-all;line-height:1.45}
+  .detail-actions{display:flex;gap:8px;margin-top:2px}
 
   .official-list{display:flex;flex-direction:column;gap:14px}
   .official-card{
@@ -381,6 +490,352 @@
     font-size:11.5px;color:var(--muted);line-height:1.55;font-weight:550;
   }
 
+  .settings-list{display:flex;flex-direction:column;gap:14px}
+  .setting-card{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 18px;border-radius:18px;cursor:pointer;
+    transition:transform .14s ease,border-color .2s ease;
+  }
+  .setting-card:active{transform:scale(.985)}
+  .setting-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+  .setting-icon{
+    width:38px;height:38px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.12));
+    border:1px solid rgba(255,255,255,.9);
+  }
+  .setting-icon svg{width:20px;height:20px;stroke:#1d4ed8;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .setting-info{min-width:0;flex:1}
+  .setting-name{font-size:15px;font-weight:800;color:#1a2233;line-height:1.3}
+  .setting-desc{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+  .setting-right{font-size:12px;font-weight:750;color:#1d4ed8;white-space:nowrap;flex-shrink:0}
+  .setting-arrow{font-size:14px;color:var(--dim);margin-left:2px}
+
+  .version-modal-card{
+    width:min(380px,88vw);
+    max-height:76vh;
+    display:flex;flex-direction:column;
+    padding:50px 20px 20px;
+  }
+  .version-modal-body{
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-right:2px;
+  }
+  .version-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:5px 12px;border-radius:999px;
+    font-size:12px;font-weight:800;color:#1d4ed8;
+    background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.14));
+    border:1px solid rgba(59,130,246,.3);
+    margin-bottom:14px;
+  }
+  .version-title{
+    text-align:left;font-size:16px;font-weight:850;color:#1a2233;
+    margin-bottom:6px;
+  }
+  .version-sub{
+    font-size:11.5px;color:var(--dim);font-weight:600;
+    margin-bottom:14px;
+  }
+  .changelog-item{
+    padding:12px 13px;border-radius:14px;
+    background:rgba(255,255,255,.58);
+    border:1px solid rgba(255,255,255,.86);
+    margin-bottom:10px;
+  }
+  .changelog-item:last-child{margin-bottom:0}
+  .changelog-ver{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12.5px;font-weight:800;color:#1a2233;
+    margin-bottom:6px;
+  }
+  .changelog-date{font-size:10.5px;color:var(--dim);font-weight:600}
+  .changelog-list{
+    list-style:none;
+    display:flex;flex-direction:column;gap:5px;
+  }
+  .changelog-list li{
+    position:relative;
+    padding-left:13px;
+    font-size:11.5px;color:#3a4658;line-height:1.5;font-weight:550;
+  }
+  .changelog-list li::before{
+    content:"";
+    position:absolute;left:0;top:7px;
+    width:5px;height:5px;border-radius:50%;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+  }
+
+  .toast{
+    position:fixed;left:50%;
+    bottom:calc(92px + env(safe-area-inset-bottom, 0px));
+    transform:translateX(-50%) translateY(10px);
+    background:rgba(26,34,51,.92);
+    color:#fff;font-size:12px;font-weight:600;
+    padding:10px 14px;border-radius:12px;
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:4000;
+    max-width:86vw;text-align:center;line-height:1.5;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== 深色模式覆盖 ===== */
+  body[data-mode="dark"]{
+    --text:#e6edf7; --muted:#9aa8bf; --dim:#7b8798;
+    background:linear-gradient(135deg,#0e1422 0%,#121a2b 35%,#0c1220 65%,#141223 100%);
+    color:var(--text);
+  }
+  body[data-mode="dark"][data-bg]{
+    background:linear-gradient(135deg,#0e1422 0%,#121a2b 35%,#0c1220 65%,#141223 100%);
+  }
+  body[data-mode="dark"]::before{
+    background:
+      radial-gradient(600px circle at 18% 25%,rgba(70,110,200,.20),transparent 60%),
+      radial-gradient(520px circle at 82% 35%,rgba(120,90,220,.16),transparent 60%),
+      radial-gradient(560px circle at 45% 85%,rgba(170,100,150,.12),transparent 60%),
+      radial-gradient(480px circle at 75% 75%,rgba(80,170,150,.10),transparent 60%);
+  }
+  body[data-mode="dark"] .glass{
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:4px 4px 12px rgba(255,255,255,.04) inset,-4px -4px 12px rgba(255,255,255,.02) inset,0 8px 24px rgba(0,0,0,.4);
+  }
+  body[data-mode="dark"] .glass::before{
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  }
+  body[data-mode="dark"] .card-title,
+  body[data-mode="dark"] .vendor-name,
+  body[data-mode="dark"] .chip-card .nm,
+  body[data-mode="dark"] .recent-name,
+  body[data-mode="dark"] .recent-intro h2,
+  body[data-mode="dark"] .setting-name,
+  body[data-mode="dark"] .official-name,
+  body[data-mode="dark"] .version-title,
+  body[data-mode="dark"] .appearance-label,
+  body[data-mode="dark"] .detail-name,
+  body[data-mode="dark"] .summary-item .v,
+  body[data-mode="dark"] .bg-title,
+  body[data-mode="dark"] .table-modal-title{
+    color:var(--text);
+  }
+  body[data-mode="dark"] .chip-btn{color:var(--muted)}
+  body[data-mode="dark"] .chip-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+  body[data-mode="dark"] .chip-btn.active,
+  body[data-mode="dark"] .metric-tabs button.active,
+  body[data-mode="dark"] .mode-btn.active{
+    background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(139,92,246,.2));
+    border-color:rgba(59,130,246,.5);
+    color:#bcd0ff;
+  }
+  body[data-mode="dark"] .search-box{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.14);
+    color:var(--text);
+  }
+  body[data-mode="dark"] .search-box:focus{
+    background:rgba(255,255,255,.09);
+    border-color:rgba(59,130,246,.6);
+  }
+  body[data-mode="dark"] .btn{
+    background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.05));
+    border-color:rgba(255,255,255,.16);
+    color:#9db8ff;
+    box-shadow:none;
+  }
+  body[data-mode="dark"] .control-group,
+  body[data-mode="dark"] .template-btn{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.14);
+    color:var(--muted);
+  }
+  body[data-mode="dark"] .metric-tabs button,
+  body[data-mode="dark"] .mode-btn{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.14);
+    color:var(--muted);
+  }
+  body[data-mode="dark"] .empty-state{
+    background:rgba(255,255,255,.04);
+    border-color:rgba(255,255,255,.14);
+    color:var(--dim);
+  }
+  body[data-mode="dark"] .vendor-header{
+    background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+    border-color:rgba(255,255,255,.14);
+    box-shadow:none;
+  }
+  body[data-mode="dark"] .vendor-panel.open .vendor-header{
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.07));
+    border-color:rgba(59,130,246,.45);
+  }
+  body[data-mode="dark"] .vendor-count{background:rgba(255,255,255,.1);color:#c3cfe3}
+  body[data-mode="dark"] .year-panel{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  body[data-mode="dark"] .year-header:active{background:rgba(255,255,255,.06)}
+  body[data-mode="dark"] .year-panel.open .year-header{background:rgba(255,255,255,.07)}
+  body[data-mode="dark"] .year-badge{background:rgba(59,130,246,.2);color:#9db8ff}
+  body[data-mode="dark"] .chip-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
+    border-color:rgba(255,255,255,.14);
+    box-shadow:none;
+  }
+  body[data-mode="dark"] .chip-card.sel{
+    background:linear-gradient(160deg,rgba(59,130,246,.28),rgba(139,92,246,.18));
+    border-color:rgba(59,130,246,.55);
+  }
+  body[data-mode="dark"] .chip-card.sel .nm{color:#bcd0ff}
+  body[data-mode="dark"] .rank-badge{background:rgba(59,130,246,.2);color:#9db8ff}
+  body[data-mode="dark"] .info-btn{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(255,255,255,.2);
+    color:#9db8ff;
+  }
+  body[data-mode="dark"] .table-wrap{
+    background:rgba(255,255,255,.05);
+    border-color:rgba(255,255,255,.12);
+  }
+  body[data-mode="dark"] thead th{
+    background:rgba(20,28,44,.96);
+    color:var(--muted);
+    border-bottom-color:rgba(255,255,255,.12);
+  }
+  body[data-mode="dark"] tbody td{
+    color:#c7d2e4;
+    border-bottom-color:rgba(255,255,255,.08);
+  }
+  body[data-mode="dark"] tbody tr:hover td{background:rgba(59,130,246,.12)}
+  body[data-mode="dark"] .table-wrap thead th:first-child,
+  body[data-mode="dark"] .table-wrap tbody td:first-child,
+  body[data-mode="dark"] .table-modal-content thead th:first-child,
+  body[data-mode="dark"] .table-modal-content tbody td:first-child{
+    background:rgba(18,25,40,.98);
+  }
+  body[data-mode="dark"] td.name-cell{color:var(--text)}
+  body[data-mode="dark"] td.win{color:#6fe0cd}
+  body[data-mode="dark"] .score-num{color:#9db8ff}
+  body[data-mode="dark"] .score-track{background:rgba(255,255,255,.1)}
+  body[data-mode="dark"] .sel-pill{
+    background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05));
+    border-color:rgba(255,255,255,.16);
+    color:var(--text);
+  }
+  body[data-mode="dark"] .summary-item,
+  body[data-mode="dark"] .detail-cell,
+  body[data-mode="dark"] .detail-full{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.12);
+  }
+  body[data-mode="dark"] .detail-cell .v,
+  body[data-mode="dark"] .detail-full .v{color:var(--text)}
+  body[data-mode="dark"] .floating-island{
+    background:linear-gradient(160deg,rgba(40,52,76,.75),rgba(28,36,54,.6));
+    border-color:rgba(255,255,255,.14);
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+  }
+  body[data-mode="dark"] .island-btn{color:#a8b6cd}
+  body[data-mode="dark"] .island-btn.active{
+    background:linear-gradient(135deg,rgba(59,130,246,.36),rgba(139,92,246,.26));
+    border-color:rgba(255,255,255,.18);
+    color:#bcd0ff;
+  }
+  body[data-mode="dark"] .bg-modal{background:rgba(8,12,22,.6)}
+  body[data-mode="dark"] .bg-modal-card{
+    background:linear-gradient(160deg,rgba(34,44,66,.97),rgba(24,32,50,.95));
+    border-color:rgba(255,255,255,.14);
+    box-shadow:0 18px 48px rgba(0,0,0,.55);
+  }
+  body[data-mode="dark"] .bg-close{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(255,255,255,.16);
+    color:#a8b6cd;
+  }
+  body[data-mode="dark"] .wechat-id-row{
+    background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.14);
+  }
+  body[data-mode="dark"] .wechat-id{color:var(--text)}
+  body[data-mode="dark"] .wechat-copy{
+    background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(139,92,246,.2));
+    border-color:rgba(59,130,246,.5);
+    color:#bcd0ff;
+  }
+  body[data-mode="dark"] .setting-icon{
+    background:linear-gradient(135deg,rgba(59,130,246,.28),rgba(139,92,246,.2));
+    border-color:rgba(255,255,255,.14);
+  }
+  body[data-mode="dark"] .setting-icon svg{stroke:#9db8ff}
+  body[data-mode="dark"] .setting-right{color:#9db8ff}
+  body[data-mode="dark"] .official-go{
+    background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(139,92,246,.2));
+    border-color:rgba(59,130,246,.5);
+    color:#bcd0ff;
+  }
+  body[data-mode="dark"] .changelog-item{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.1);
+  }
+  body[data-mode="dark"] .changelog-ver{color:var(--text)}
+  body[data-mode="dark"] .changelog-list li{color:#c3cfe3}
+  body[data-mode="dark"] .table-modal{background:rgba(8,12,22,.92)}
+  body[data-mode="dark"] .modal-btn{
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+    border-color:rgba(255,255,255,.16);
+    color:#9db8ff;
+  }
+  body[data-mode="dark"] .table-modal-content{
+    background:rgba(255,255,255,.04);
+    border-color:rgba(255,255,255,.12);
+  }
+  body[data-mode="dark"] .data-panel{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.12);
+  }
+  body[data-mode="dark"] .data-panel.official{
+    background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(255,255,255,.05));
+    border-color:rgba(59,130,246,.3);
+  }
+  body[data-mode="dark"] .data-panel.review{
+    background:linear-gradient(160deg,rgba(18,165,148,.16),rgba(255,255,255,.05));
+    border-color:rgba(18,165,148,.3);
+  }
+  body[data-mode="dark"] .data-panel.official .panel-title{color:#9db8ff}
+  body[data-mode="dark"] .data-panel.review .panel-title{color:#6fe0cd}
+  body[data-mode="dark"] .kv-val{color:#d5deee}
+  body[data-mode="dark"] .kv-val.good{color:#6fe0cd}
+  body[data-mode="dark"] .source-pill{background:rgba(18,165,148,.2);color:#6fe0cd}
+  body[data-mode="dark"] .verdict{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(18,165,148,.25);
+    color:#b9d6cf;
+  }
+  body[data-mode="dark"] .env-chip{background:rgba(255,255,255,.08);color:var(--muted)}
+  body[data-mode="dark"] .meta-tag{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(255,255,255,.14);
+    color:#c3cfe3;
+  }
+  body[data-mode="dark"] .linked-badge{background:rgba(59,130,246,.2);color:#9db8ff}
+  body[data-mode="dark"] .linked-badge.miss{background:rgba(255,255,255,.1);color:var(--muted)}
+  body[data-mode="dark"] .source-note{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.12);
+    color:var(--muted);
+  }
+  body[data-mode="dark"] .zoom-btn{
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+    border-color:rgba(255,255,255,.16);
+    color:#9db8ff;
+  }
+  body[data-mode="dark"] .appearance-section{border-top-color:rgba(255,255,255,.1)}
+  body[data-mode="dark"] .legend-item{color:var(--muted)}
+  body[data-mode="dark"] .recent-intro p,
+  body[data-mode="dark"] .setting-desc,
+  body[data-mode="dark"] .official-desc,
+  body[data-mode="dark"] .site-tip,
+  body[data-mode="dark"] .appearance-tip{color:var(--muted)}
+
   @media(max-width:760px){.recent-dual{grid-template-columns:1fr}}
   @media(max-width:640px){
     body{padding:16px 8px calc(116px + env(safe-area-inset-bottom, 0px))}
@@ -391,22 +846,21 @@
     .stat .n{font-size:18px}
     .vendor-top{display:none}
     .vendor-header{padding:11px 12px}
-    .floating-island{width:232px;padding:5px 12px;gap:10px}
-    .island-btn{width:58px;height:46px}
+    .floating-island{width:278px;padding:5px 8px;gap:6px}
+    .island-btn{width:54px;height:46px}
     .table-modal{padding:6px}
     .official-card{padding:14px 14px;gap:10px}
     .official-name{font-size:15px}
     .official-go{padding:5px 10px;font-size:11px}
+    .setting-card{padding:14px 14px;gap:10px}
+    .setting-name{font-size:14.5px}
+    .setting-icon{width:34px;height:34px}
+    .version-modal-card{padding:46px 16px 16px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <div class="badge">云间芯片</div>
-    <h1>移动处理器数据与对比</h1>
-  </header>
-
   <section id="view-recent" class="view-section active">
     <div class="recent-intro">
       <div>
@@ -439,6 +893,13 @@
       <button class="btn btn-danger" id="clearBtn">清空</button>
     </div>
 
+    <div class="template-row">
+      <span class="template-label">快速模板</span>
+      <button class="chip-btn template-btn" data-template="flagship">旗舰对比</button>
+      <button class="chip-btn template-btn" data-template="new2026">2026 新款</button>
+      <button class="chip-btn template-btn" data-template="qvm">骁龙 vs 天玑</button>
+    </div>
+
     <div class="card glass">
       <div class="card-title">指标图表 <small>选中后按数值排序对比；未选时预览当前筛选前 15 款</small></div>
       <div class="metric-tabs" id="metricTabs">
@@ -450,14 +911,22 @@
         <button data-metric="scatter">频率-功耗散点</button>
       </div>
       <div id="chartWrap"></div>
-      <div class="legend">
-        <span><i style="background:var(--q)"></i> 骁龙</span>
-        <span><i style="background:var(--m)"></i> 天玑</span>
-        <span><i style="background:var(--a)"></i> 苹果</span>
+      <div class="legend-row">
+        <div class="legend" id="legendBar">
+          <button class="legend-item" data-vendor="qualcomm"><i style="background:var(--q)"></i> 骁龙</button>
+          <button class="legend-item" data-vendor="mediatek"><i style="background:var(--m)"></i> 天玑</button>
+          <button class="legend-item" data-vendor="apple"><i style="background:var(--a)"></i> 苹果</button>
+        </div>
+        <button class="zoom-btn" id="openChartModalBtn">⤢ 放大 / 横屏查看</button>
       </div>
     </div>
 
     <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
+
+    <div class="card glass summary-card" id="summaryCard" style="display:none">
+      <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </div>
 
     <div class="card glass" id="compareCard" style="padding:0;overflow:hidden;display:none">
       <div class="table-toolbar"><button class="zoom-btn" id="openTableModalBtn">⤢ 放大 / 横屏查看</button></div>
@@ -558,6 +1027,83 @@
       点击任意卡片即可跳转至对应品牌的官方网站；若在应用内无法直接打开，会自动尝试在当前窗口跳转。
     </div>
   </section>
+
+  <section id="view-settings" class="view-section">
+    <div class="recent-intro">
+      <div>
+        <h2>设置 <span>外观与关于</span></h2>
+        <p>调整页面外观、查看版本信息与联系方式。</p>
+      </div>
+    </div>
+
+    <div class="settings-list">
+      <div class="setting-card glass" id="openSiteSettings">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
+          </div>
+          <div class="setting-info">
+            <div class="setting-name">访问网站</div>
+            <div class="setting-desc">打开在线版网页</div>
+          </div>
+        </div>
+        <span class="setting-arrow">›</span>
+      </div>
+
+      <div class="setting-card glass" id="openWechatSettings">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <svg viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5l1.5-1.5A7 7 0 1 1 19 12a7 7 0 0 1-7 7H9z"/></svg>
+          </div>
+          <div class="setting-info">
+            <div class="setting-name">添加作者微信</div>
+            <div class="setting-desc">反馈问题、交流芯片数据</div>
+          </div>
+        </div>
+        <span class="setting-arrow">›</span>
+      </div>
+
+      <div class="setting-card glass" id="openFeedbackSettings">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </div>
+          <div class="setting-info">
+            <div class="setting-name">数据纠错反馈</div>
+            <div class="setting-desc">发现参数有误可反馈给作者</div>
+          </div>
+        </div>
+        <span class="setting-arrow">›</span>
+      </div>
+
+      <div class="setting-card glass" id="openBgSettings">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-.5-2-2-2h-1a3 3 0 0 1 0-6h4a5 5 0 0 0 5-5c0-1.5-1.5-3-3-3"/></svg>
+          </div>
+          <div class="setting-info">
+            <div class="setting-name">外观与背景</div>
+            <div class="setting-desc">切换深色模式与背景主题</div>
+          </div>
+        </div>
+        <span class="setting-arrow">›</span>
+      </div>
+
+      <div class="setting-card glass" id="openVersionSettings">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg>
+          </div>
+          <div class="setting-info">
+            <div class="setting-name">版本</div>
+            <div class="setting-desc">查看版本号与更新内容</div>
+          </div>
+        </div>
+        <span class="setting-right" id="settingVersionText">1.0.0（正式版）</span>
+        <span class="setting-arrow">›</span>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="table-modal" id="tableModal">
@@ -570,6 +1116,16 @@
     </div>
   </div>
   <div class="table-modal-content" id="modalTableWrap"><table id="modalCompareTable"></table></div>
+</div>
+
+<div class="table-modal" id="chartModal">
+  <div class="table-modal-bar">
+    <div class="table-modal-title">图表 · 全屏 / 横屏</div>
+    <div class="table-modal-actions">
+      <button class="modal-btn danger" id="closeChartModal">✕ 关闭</button>
+    </div>
+  </div>
+  <div class="table-modal-content chart-modal-content" id="chartModalWrap"></div>
 </div>
 
 <nav class="floating-island" aria-label="底部导航">
@@ -585,23 +1141,81 @@
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
     <span>官网</span>
   </button>
+  <button class="island-btn" data-view="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <span>设置</span>
+  </button>
 </nav>
 
 <div class="bg-modal" id="bgModal">
-  <div class="bg-modal-card">
+  <div class="bg-modal-card appearance-modal-card">
     <button class="bg-close" id="bgClose">✕</button>
-    <div class="bg-title">更改背景</div>
-    <div class="bg-swatches">
-      <button class="bg-swatch" data-bg="red" style="--c:#ef4444"></button>
-      <button class="bg-swatch" data-bg="orange" style="--c:#f97316"></button>
-      <button class="bg-swatch" data-bg="yellow" style="--c:#eab308"></button>
-      <button class="bg-swatch" data-bg="green" style="--c:#22c55e"></button>
-      <button class="bg-swatch" data-bg="cyan" style="--c:#06b6d4"></button>
-      <button class="bg-swatch" data-bg="blue" style="--c:#3b82f6"></button>
-      <button class="bg-swatch" data-bg="purple" style="--c:#8b5cf6"></button>
+    <div class="bg-title">外观与背景</div>
+
+    <div class="appearance-section">
+      <div class="appearance-label">背景主题 <small>仅淡色模式生效</small></div>
+      <div class="bg-swatches">
+        <button class="bg-swatch" data-bg="red" style="--c:#ef4444"></button>
+        <button class="bg-swatch" data-bg="orange" style="--c:#f97316"></button>
+        <button class="bg-swatch" data-bg="yellow" style="--c:#eab308"></button>
+        <button class="bg-swatch" data-bg="green" style="--c:#22c55e"></button>
+        <button class="bg-swatch" data-bg="cyan" style="--c:#06b6d4"></button>
+        <button class="bg-swatch" data-bg="blue" style="--c:#3b82f6"></button>
+        <button class="bg-swatch" data-bg="purple" style="--c:#8b5cf6"></button>
+      </div>
+    </div>
+
+    <div class="appearance-section">
+      <div class="appearance-label">明暗模式</div>
+      <div class="mode-switch">
+        <button class="mode-btn" data-mode="light">淡色模式</button>
+        <button class="mode-btn" data-mode="dark">深色模式</button>
+      </div>
+      <div class="appearance-tip">改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。</div>
     </div>
   </div>
 </div>
+
+<div class="bg-modal" id="versionModal">
+  <div class="bg-modal-card version-modal-card">
+    <button class="bg-close" id="versionClose">✕</button>
+    <div class="version-modal-body" id="versionModalBody"></div>
+  </div>
+</div>
+
+<div class="bg-modal" id="wechatModal">
+  <div class="bg-modal-card wechat-modal-card">
+    <button class="bg-close" id="wechatClose">✕</button>
+    <div class="bg-title">添加作者微信</div>
+    <div class="wechat-body">
+      <div class="wechat-id-row">
+        <span class="wechat-id" id="wechatIdText">yujiayu7580</span>
+        <button class="wechat-copy" id="copyWechatBtn">复制</button>
+      </div>
+      <div class="wechat-tip" id="wechatTip">复制微信号后，在微信中搜索添加，备注「芯片」即可。</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-modal" id="siteModal">
+  <div class="bg-modal-card site-modal-card">
+    <button class="bg-close" id="siteClose">✕</button>
+    <div class="bg-title">访问网站</div>
+    <div class="site-body">
+      <a class="site-btn" id="siteBtn" href="https://we1meng.github.io/yunjianxinpian/" target="_blank" rel="noopener noreferrer">访问网站 →</a>
+      <div class="site-tip">如网址无法使用，请使用APP</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-modal" id="detailModal">
+  <div class="bg-modal-card detail-modal-card">
+    <button class="bg-close" id="detailClose">✕</button>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const VENDOR_COLORS={qualcomm:"#e5484d",mediatek:"#12a594",apple:"#7c5cff"};
@@ -609,6 +1223,26 @@ const VENDOR_NAMES={qualcomm:"骁龙",mediatek:"天玑",apple:"苹果"};
 const TIER_NAMES={flagship:"旗舰","upper-mid":"次旗舰",mid:"中端",entry:"入门"};
 const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
+
+const APP_VERSION="1.0.0（正式版）";
+const CHANGELOG=[
+  {
+    version:"1.0.0（正式版）",
+    date:"2026-12-30",
+    items:[
+      "收录近三个月芯片发布数据，展示官方规格与第三方实测汇总",
+      "支持按定位筛选、搜索、厂商与年份折叠选择处理器",
+      "支持最高主频、功耗 TDP、综合评分、GB6 单核/多核及频率-功耗散点图对比",
+      "支持芯片详情弹窗、自动对比结论与快速对比模板",
+      "支持分享对比链接，并记住上次选择与筛选条件",
+      "对比表格支持固定首列与表头排序",
+      "新增深色模式，与背景主题合并设置，切换时提醒背景暂不生效",
+      "图表支持点击查看详情、图例隐藏厂商、全屏横屏查看",
+      "提供品牌官网入口与数据纠错反馈",
+      "设置页内置「访问网站」「添加作者微信」，微信号支持一键复制"
+    ]
+  }
+];
 
 const DATA_BASE = "https://we1meng.github.io/yunjianxinpian";
 const CHIPS_URL = DATA_BASE + "/chips.json";
@@ -619,6 +1253,8 @@ let selected=new Set();
 let currentTier="all", currentSearch="", currentMetric="freq";
 let openVendor="qualcomm";
 let openYearByVendor={qualcomm:2026,mediatek:2026,apple:2026};
+let sortKey="score", sortDir="desc";
+const hiddenVendors=new Set();
 
 const tierFilter=document.getElementById("tierFilter");
 const searchInput=document.getElementById("searchInput");
@@ -634,7 +1270,16 @@ const metricTabs=document.getElementById("metricTabs");
 const statsBar=document.getElementById("statsBar");
 const vendorAccordion=document.getElementById("vendorAccordion");
 const tableModal=document.getElementById("tableModal");
+const chartModal=document.getElementById("chartModal");
+const chartModalWrap=document.getElementById("chartModalWrap");
 const dataStatus=document.getElementById("dataStatus");
+const siteModal=document.getElementById("siteModal");
+const detailModal=document.getElementById("detailModal");
+const detailBody=document.getElementById("detailBody");
+const summaryCard=document.getElementById("summaryCard");
+const summaryGrid=document.getElementById("summaryGrid");
+const legendBar=document.getElementById("legendBar");
+const toast=document.getElementById("toast");
 
 function escapeHtml(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -823,7 +1468,13 @@ function renderYearCards(v, year){
   grid.innerHTML=group.map(c=>{
     const isSel=selected.has(c.name);
     return `<div class="chip-card${isSel?" sel":""}" data-name="${escapeHtml(c.name)}">
-      <div class="row1"><span class="nm">${escapeHtml(c.name)}</span><span class="vd" style="color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;">${VENDOR_NAMES[c.v]}</span></div>
+      <div class="row1">
+        <span class="nm">${escapeHtml(c.name)}</span>
+        <span class="card-actions">
+          <button class="info-btn" data-info="${escapeHtml(c.name)}" aria-label="查看 ${escapeHtml(c.name)} 详情">i</button>
+          <span class="vd" style="color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;">${VENDOR_NAMES[c.v]}</span>
+        </span>
+      </div>
       <div class="meta"><span class="rank-badge">#${c.globalRank}</span>${c.score}分 · ${escapeHtml(c.p)} · ${c.f}GHz · ${c.tdp}W</div>
     </div>`;
   }).join("");
@@ -873,6 +1524,66 @@ function applyFilterAndRender(autoLocate=false){
   renderOpenVendorAndYear();
 }
 
+function updateBodyScrollLock(){
+  const anyOpen =
+    tableModal.classList.contains("show") ||
+    chartModal.classList.contains("show") ||
+    document.getElementById("bgModal").classList.contains("show") ||
+    document.getElementById("versionModal").classList.contains("show") ||
+    document.getElementById("wechatModal").classList.contains("show") ||
+    siteModal.classList.contains("show") ||
+    detailModal.classList.contains("show");
+  document.body.style.overflow = anyOpen ? "hidden" : "";
+}
+
+function showToast(msg, ms=2200){
+  toast.textContent=msg;
+  toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>toast.classList.remove("show"), ms);
+}
+
+function buildShareUrl(){
+  const url=new URL(location.href);
+  if(selected.size){
+    url.searchParams.set("sel", Array.from(selected).join("|"));
+  }else{
+    url.searchParams.delete("sel");
+  }
+  return url.toString();
+}
+function updateUrlSelection(){
+  try{
+    const url=new URL(location.href);
+    if(selected.size){
+      url.searchParams.set("sel", Array.from(selected).join("|"));
+    }else{
+      url.searchParams.delete("sel");
+    }
+    history.replaceState(null, "", url.toString());
+  }catch(e){}
+}
+function saveSelection(){
+  try{ localStorage.setItem("yunjian_selected", JSON.stringify(Array.from(selected))); }catch(e){}
+  updateUrlSelection();
+}
+function saveFilters(){
+  try{
+    localStorage.setItem("yunjian_filters", JSON.stringify({
+      tier:currentTier, search:currentSearch, metric:currentMetric
+    }));
+  }catch(e){}
+}
+
+function refreshAfterSelectionChange(){
+  renderSelectionBar();
+  renderTable();
+  renderChart();
+  renderSummary();
+  updateSelStat();
+  saveSelection();
+}
+
 function toggleSelect(name){
   if(selected.has(name)) selected.delete(name);
   else{
@@ -882,33 +1593,106 @@ function toggleSelect(name){
   document.querySelectorAll(".chip-card").forEach(card=>{
     if(card.dataset.name===name) card.classList.toggle("sel",selected.has(name));
   });
-  renderSelectionBar(); renderTable(); renderChart(); updateSelStat();
+  refreshAfterSelectionChange();
 }
 function updateSelStat(){const el=document.getElementById("statSel");if(el)el.textContent=selected.size}
+
 function renderSelectionBar(){
-  if(!selected.size){selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span>`;return}
+  if(!selected.size){
+    selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span>`;
+    return;
+  }
   const chips=Array.from(selected).map(n=>CHIPS.find(c=>c.name===n)).filter(Boolean).sort((a,b)=>b.score-a.score);
-  selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("");
+  selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("")+
+    `<button class="btn btn-ghost" id="copyShareBtn">复制分享链接</button>`;
   selectionBar.querySelectorAll(".x").forEach(x=>x.onclick=e=>{
     e.stopPropagation(); const name=x.dataset.name; selected.delete(name);
     document.querySelectorAll(".chip-card").forEach(card=>{if(card.dataset.name===name)card.classList.remove("sel")});
-    renderSelectionBar();renderTable();renderChart();updateSelStat();
+    refreshAfterSelectionChange();
   });
+  const shareBtn=document.getElementById("copyShareBtn");
+  if(shareBtn){
+    shareBtn.onclick=async ()=>{
+      const url=buildShareUrl();
+      try{
+        await navigator.clipboard.writeText(url);
+        showToast("分享链接已复制");
+      }catch(e){
+        const ta=document.createElement("textarea");
+        ta.value=url;
+        ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); showToast("分享链接已复制"); }
+        catch(_){ showToast("复制失败，请手动复制地址栏链接"); }
+        ta.remove();
+      }
+    };
+  }
+}
+
+function renderSummary(){
+  if(selected.size<2){ summaryCard.style.display="none"; return; }
+  summaryCard.style.display="block";
+  const chips=CHIPS.filter(c=>selected.has(c.name));
+  const pick=(getter, dir="high", noneVal=null)=>{
+    const arr=chips.filter(c=>getter(c)!=null && getter(c)!==noneVal);
+    if(!arr.length) return null;
+    arr.sort((a,b)=> dir==="high" ? getter(b)-getter(a) : getter(a)-getter(b));
+    return arr[0];
+  };
+  const maxS=pick(c=>c.s!=null?c.s:null,"high");
+  const maxM=pick(c=>c.m!=null?c.m:null,"high");
+  const maxF=pick(c=>c.f!=null?c.f:null,"high");
+  const minT=pick(c=>c.tdp!=null?c.tdp:null,"low");
+  const maxScore=pick(c=>c.score,"high");
+  const items=[];
+  if(maxScore) items.push(["综合评分第一", maxScore.name, maxScore.score+" 分"]);
+  if(maxS) items.push(["GB6 单核最强", maxS.name, maxS.s]);
+  if(maxM) items.push(["GB6 多核最强", maxM.name, maxM.m]);
+  if(maxF) items.push(["最高主频", maxF.name, maxF.f+" GHz"]);
+  if(minT) items.push(["最省电", minT.name, minT.tdp+" W"]);
+  summaryGrid.innerHTML=items.map(([k,n,v])=>
+    `<div class="summary-item"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(n)}</div><div class="val">${escapeHtml(String(v))}</div></div>`
+  ).join("");
 }
 
 const METRIC_META={freq:{label:"最高主频",unit:" GHz",better:"high"},tdp:{label:"功耗 TDP",unit:" W",better:"low"},score:{label:"综合评分",unit:"",better:"high"},s:{label:"GB6 单核",unit:"",better:"high"},m:{label:"GB6 多核",unit:"",better:"high"}};
 function metricVal(c,m){return m==="freq"?c.f:m==="tdp"?c.tdp:m==="score"?c.score:m==="s"?c.s:c.m}
 function fmtVal(v,m){return m==="freq"?Number(v).toFixed(2):m==="tdp"?Number(v).toFixed(1):v>=1000?(v/1000).toFixed(1)+"k":Math.round(v)}
 function truncate(s,n){return s.length>n?s.slice(0,n-1)+"…":s}
-function renderChart(){currentMetric==="scatter"?renderScatter():renderBarChart()}
+
+function chartColors(){
+  const dark=document.body.dataset.mode==="dark";
+  return dark ? {
+    label:"#c7d2e4", sub:"#9aa8bf", dim:"#7b8798", value:"#e6edf7",
+    track:"rgba(255,255,255,.08)", grid:"rgba(255,255,255,.08)", grid2:"rgba(255,255,255,.06)",
+    axis:"rgba(59,130,246,.4)", labelStroke:"#0e1422"
+  } : {
+    label:"#2a3548", sub:"#5a6a85", dim:"#8a97ad", value:"#1a2233",
+    track:"rgba(120,140,180,.12)", grid:"rgba(120,140,180,.12)", grid2:"rgba(120,140,180,.1)",
+    axis:"rgba(59,130,246,.35)", labelStroke:"#fff"
+  };
+}
+
+function renderChart(){
+  currentMetric==="scatter"?renderScatter():renderBarChart();
+  syncChartModal();
+}
+function syncChartModal(){
+  if(chartModal.classList.contains("show")){
+    chartModalWrap.innerHTML=chartWrap.innerHTML;
+  }
+}
 
 function renderBarChart(){
   const metric=currentMetric,meta=METRIC_META[metric],has=selected.size>0;
   let chips=has?CHIPS.filter(c=>selected.has(c.name)):filteredChips().slice(0,15);
+  chips=chips.filter(c=>!hiddenVendors.has(c.v));
   chips=chips.slice().sort((a,b)=>(metricVal(b,metric)||0)-(metricVal(a,metric)||0));
   const W=960,labelW=160,valueW=86,padL=10,padR=10,topPad=40,rowH=42;
   const barX=padL+labelW+10,barW=W-barX-valueW-padR,H=topPad+Math.max(chips.length,1)*rowH+14;
   const maxVal=Math.max(...chips.map(c=>metricVal(c,metric)||0),0.0001);
+  const col=chartColors();
   let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs>
     <linearGradient id="gq" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#e5484d"/></linearGradient>
     <linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#86e0d0"/><stop offset="100%" stop-color="#12a594"/></linearGradient>
@@ -916,14 +1700,14 @@ function renderBarChart(){
   </defs>`;
   const gm={qualcomm:"url(#gq)",mediatek:"url(#gm)",apple:"url(#ga)"};
   const title=has?`${meta.label} 对比 · 已选 ${chips.length} 款`:`${meta.label} 预览 · 当前筛选前 ${chips.length} 款`;
-  svg+=`<text x="${padL}" y="22" fill="#5a6a85" font-size="12" font-weight="700">${title}${meta.better==="low"?" · 越低越省电":""}</text>`;
-  if(!chips.length){svg+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8a97ad" font-size="13">没有可展示的处理器</text></svg>`;chartWrap.innerHTML=svg;return}
+  svg+=`<text x="${padL}" y="22" fill="${col.sub}" font-size="12" font-weight="700">${title}${meta.better==="low"?" · 越低越省电":""}</text>`;
+  if(!chips.length){svg+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="${col.dim}" font-size="13">没有可展示的处理器</text></svg>`;chartWrap.innerHTML=svg;return}
   chips.forEach((c,i)=>{
     const y=topPad+i*rowH,v=metricVal(c,metric)||0,w=Math.max(4,(v/maxVal)*barW);
-    svg+=`<text x="${padL+labelW}" y="${y+rowH/2+5}" text-anchor="end" fill="#2a3548" font-size="11.5" font-weight="700">${escapeHtml(truncate(c.name,12))}</text>`;
-    svg+=`<rect x="${barX}" y="${y+10}" width="${barW}" height="20" rx="6" fill="rgba(120,140,180,.12)"/>`;
-    svg+=`<rect x="${barX}" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6" fill="${gm[c.v]}"><title>${escapeHtml(c.name)} · ${meta.label} ${fmtVal(v,metric)}${meta.unit}</title></rect>`;
-    svg+=`<text x="${barX+barW+8}" y="${y+rowH/2+5}" fill="#1a2233" font-size="11.5" font-weight="800">${fmtVal(v,metric)}${meta.unit}</text>`;
+    svg+=`<text x="${padL+labelW}" y="${y+rowH/2+5}" text-anchor="end" fill="${col.label}" font-size="11.5" font-weight="700">${escapeHtml(truncate(c.name,12))}</text>`;
+    svg+=`<rect x="${barX}" y="${y+10}" width="${barW}" height="20" rx="6" fill="${col.track}"/>`;
+    svg+=`<rect x="${barX}" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6" fill="${gm[c.v]}" data-name="${escapeHtml(c.name)}" style="cursor:pointer"><title>${escapeHtml(c.name)} · ${meta.label} ${fmtVal(v,metric)}${meta.unit}</title></rect>`;
+    svg+=`<text x="${barX+barW+8}" y="${y+rowH/2+5}" fill="${col.value}" font-size="11.5" font-weight="800">${fmtVal(v,metric)}${meta.unit}</text>`;
   });
   svg+=`</svg>`; chartWrap.innerHTML=svg;
 }
@@ -932,22 +1716,77 @@ function renderScatter(){
   const W=960,H=480,pad={l:60,r:32,t:42,b:50},plotW=W-pad.l-pad.r,plotH=H-pad.t-pad.b;
   const xMin=1.5,xMax=10,yMin=0.5,yMax=5.5;
   const x=v=>pad.l+(v-xMin)/(xMax-xMin)*plotW, y=v=>pad.t+plotH-(v-yMin)/(yMax-yMin)*plotH;
+  const col=chartColors();
   let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
-  for(let i=0;i<=5;i++){const gv=yMin+(yMax-yMin)*i/5,yy=y(gv);svg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="rgba(120,140,180,.12)"/><text x="${pad.l-9}" y="${yy+4}" text-anchor="end" fill="#5a6a85" font-size="10.5">${gv.toFixed(1)}</text>`}
-  for(let i=0;i<=6;i++){const gv=xMin+(xMax-xMin)*i/6,xx=x(gv);svg+=`<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t+plotH}" stroke="rgba(120,140,180,.1)"/><text x="${xx}" y="${pad.t+plotH+18}" text-anchor="middle" fill="#5a6a85" font-size="10.5">${gv.toFixed(1)}</text>`}
+  for(let i=0;i<=5;i++){const gv=yMin+(yMax-yMin)*i/5,yy=y(gv);svg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="${col.grid}"/><text x="${pad.l-9}" y="${yy+4}" text-anchor="end" fill="${col.sub}" font-size="10.5">${gv.toFixed(1)}</text>`}
+  for(let i=0;i<=6;i++){const gv=xMin+(xMax-xMin)*i/6,xx=x(gv);svg+=`<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t+plotH}" stroke="${col.grid2}"/><text x="${xx}" y="${pad.t+plotH+18}" text-anchor="middle" fill="${col.sub}" font-size="10.5">${gv.toFixed(1)}</text>`}
   const qx=x(5),qy=y(3);
-  svg+=`<line x1="${qx}" y1="${pad.t}" x2="${qx}" y2="${pad.t+plotH}" stroke="rgba(59,130,246,.35)" stroke-dasharray="5 5"/><line x1="${pad.l}" y1="${qy}" x2="${W-pad.r}" y2="${qy}" stroke="rgba(59,130,246,.35)" stroke-dasharray="5 5"/>`;
-  svg+=`<text x="${pad.l+plotW/2}" y="${H-12}" text-anchor="middle" fill="#5a6a85" font-size="11.5" font-weight="700">功耗 TDP (W) →</text>`;
-  svg+=`<text x="16" y="${pad.t+plotH/2}" text-anchor="middle" fill="#5a6a85" font-size="11.5" font-weight="700" transform="rotate(-90 16 ${pad.t+plotH/2})">最高主频 (GHz) →</text>`;
-  CHIPS.forEach(c=>{if(c.tdp==null)return;const cx=x(c.tdp),cy=y(c.f);if(cx<pad.l-2||cx>W-pad.r+2||cy<pad.t-2||cy>pad.t+plotH+2)return;if(selected.has(c.name))return;svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="${VENDOR_COLORS[c.v]}" opacity="0.22"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`});
-  CHIPS.filter(c=>selected.has(c.name)&&c.tdp!=null).forEach(c=>{const cx=x(c.tdp),cy=y(c.f);svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${VENDOR_COLORS[c.v]}" stroke="#fff" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy-11).toFixed(1)}" text-anchor="middle" fill="#1a2233" font-size="10.5" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="3.4">${escapeHtml(c.name.replace("骁龙 ","").replace("天玑 ","").replace("苹果 ",""))}</text>`});
+  svg+=`<line x1="${qx}" y1="${pad.t}" x2="${qx}" y2="${pad.t+plotH}" stroke="${col.axis}" stroke-dasharray="5 5"/><line x1="${pad.l}" y1="${qy}" x2="${W-pad.r}" y2="${qy}" stroke="${col.axis}" stroke-dasharray="5 5"/>`;
+  svg+=`<text x="${pad.l+plotW/2}" y="${H-12}" text-anchor="middle" fill="${col.sub}" font-size="11.5" font-weight="700">功耗 TDP (W) →</text>`;
+  svg+=`<text x="16" y="${pad.t+plotH/2}" text-anchor="middle" fill="${col.sub}" font-size="11.5" font-weight="700" transform="rotate(-90 16 ${pad.t+plotH/2})">最高主频 (GHz) →</text>`;
+  CHIPS.forEach(c=>{
+    if(c.tdp==null)return;
+    if(hiddenVendors.has(c.v))return;
+    const cx=x(c.tdp),cy=y(c.f);
+    if(cx<pad.l-2||cx>W-pad.r+2||cy<pad.t-2||cy>pad.t+plotH+2)return;
+    if(selected.has(c.name))return;
+    svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="${VENDOR_COLORS[c.v]}" opacity="0.22" data-name="${escapeHtml(c.name)}" style="cursor:pointer"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`;
+  });
+  CHIPS.filter(c=>selected.has(c.name)&&c.tdp!=null&&!hiddenVendors.has(c.v)).forEach(c=>{
+    const cx=x(c.tdp),cy=y(c.f);
+    svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${VENDOR_COLORS[c.v]}" stroke="#fff" stroke-width="2" data-name="${escapeHtml(c.name)}" style="cursor:pointer"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`;
+    svg+=`<text x="${cx.toFixed(1)}" y="${(cy-11).toFixed(1)}" text-anchor="middle" fill="${col.value}" font-size="10.5" font-weight="800" paint-order="stroke" stroke="${col.labelStroke}" stroke-width="3.4">${escapeHtml(c.name.replace("骁龙 ","").replace("天玑 ","").replace("苹果 ",""))}</text>`;
+  });
   svg+=`</svg>`; chartWrap.innerHTML=svg;
 }
 
+const SORT_GETTERS={
+  name:c=>c.name,
+  v:c=>VENDOR_NAMES[c.v]||"",
+  tier:c=>({flagship:4,"upper-mid":3,mid:2,entry:1}[c.tier]||0),
+  year:c=>c.year||0,
+  p:c=>{const m=String(c.p||"").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):0},
+  cores:c=>c.cores||"",
+  gpu:c=>c.gpu||"",
+  f:c=>c.f||0,
+  tdp:c=>c.tdp!=null?c.tdp:999,
+  s:c=>c.s||0,
+  m:c=>c.m||0,
+  score:c=>c.score||0
+};
+const TABLE_COLS=[
+  {key:"name", label:"处理器"},
+  {key:"v", label:"厂商"},
+  {key:"tier", label:"定位"},
+  {key:"year", label:"年份"},
+  {key:"p", label:"制程"},
+  {key:"cores", label:"CPU 架构"},
+  {key:"gpu", label:"GPU"},
+  {key:"f", label:"最高主频"},
+  {key:"tdp", label:"功耗"},
+  {key:"s", label:"GB6 单核"},
+  {key:"m", label:"GB6 多核"},
+  {key:"score", label:"综合评分"}
+];
+function sortChips(list){
+  const get=SORT_GETTERS[sortKey]||SORT_GETTERS.score;
+  const dir=sortDir==="asc"?1:-1;
+  return list.slice().sort((a,b)=>{
+    const va=get(a),vb=get(b);
+    if(typeof va==="string"||typeof vb==="string"){
+      return String(va).localeCompare(String(vb),"zh-CN")*dir;
+    }
+    return (va-vb)*dir;
+  });
+}
 function buildTableHTML(){
-  const chips=CHIPS.filter(c=>selected.has(c.name));
+  const chips=sortChips(CHIPS.filter(c=>selected.has(c.name)));
   const maxF=Math.max(...chips.map(c=>c.f)),maxS=Math.max(...chips.map(c=>c.s||0)),maxM=Math.max(...chips.map(c=>c.m||0)),minT=Math.min(...chips.map(c=>c.tdp??99));
-  let html=`<thead><tr><th>处理器</th><th>厂商</th><th>定位</th><th>年份</th><th>制程</th><th>CPU 架构</th><th>GPU</th><th>最高主频</th><th>功耗</th><th>GB6 单核</th><th>GB6 多核</th><th>综合评分</th></tr></thead><tbody>`;
+  let html=`<thead><tr>`+TABLE_COLS.map(col=>{
+    const active=sortKey===col.key;
+    const arrow=active?(sortDir==="asc"?" ▲":" ▼"):"";
+    return `<th data-sort="${col.key}" class="${active?"sorted":""}">${col.label}${arrow}</th>`;
+  }).join("")+`</tr></thead><tbody>`;
   chips.forEach(c=>{
     html+=`<tr>
       <td class="name-cell">${escapeHtml(c.name)}</td>
@@ -966,18 +1805,22 @@ function buildTableHTML(){
 function renderTable(){
   if(!selected.size){emptyState.style.display="block";compareCard.style.display="none";if(tableModal.classList.contains("show"))closeModal();return}
   emptyState.style.display="none";compareCard.style.display="block";
-  const html=buildTableHTML(); compareTable.innerHTML=html; modalCompareTable.innerHTML=html;
+  const html=buildTableHTML();
+  compareTable.innerHTML=html;
+  modalCompareTable.innerHTML=html;
 }
 let modalFont=14;
 function openModal(){
   if(!selected.size)return;
   modalCompareTable.innerHTML=compareTable.innerHTML;
   modalFont=14; modalCompareTable.style.fontSize=modalFont+"px";
-  tableModal.classList.add("show"); document.body.style.overflow="hidden";
+  tableModal.classList.add("show");
+  updateBodyScrollLock();
   if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{});
 }
 function closeModal(){
-  tableModal.classList.remove("show"); document.body.style.overflow="";
+  tableModal.classList.remove("show");
+  updateBodyScrollLock();
   if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}
 }
 document.getElementById("openTableModalBtn").onclick=openModal;
@@ -985,7 +1828,24 @@ document.getElementById("closeTableModal").onclick=closeModal;
 document.getElementById("fontPlusBtn").onclick=()=>{modalFont=Math.min(22,modalFont+1);modalCompareTable.style.fontSize=modalFont+"px"};
 document.getElementById("fontMinusBtn").onclick=()=>{modalFont=Math.max(11,modalFont-1);modalCompareTable.style.fontSize=modalFont+"px"};
 
+function handleSortClick(e){
+  const th=e.target.closest("th[data-sort]");
+  if(!th)return;
+  const key=th.dataset.sort;
+  if(sortKey===key){
+    sortDir=sortDir==="desc"?"asc":"desc";
+  }else{
+    sortKey=key;
+    sortDir=(key==="tdp"||key==="p")?"asc":"desc";
+  }
+  renderTable();
+}
+compareTable.addEventListener("click", handleSortClick);
+modalCompareTable.addEventListener("click", handleSortClick);
+
 vendorAccordion.addEventListener("click",e=>{
+  const infoBtn=e.target.closest(".info-btn");
+  if(infoBtn){ openDetail(infoBtn.dataset.info); return; }
   const vh=e.target.closest(".vendor-header");
   if(vh){
     const v=vh.closest(".vendor-panel").dataset.vendor;
@@ -1009,32 +1869,166 @@ tierFilter.addEventListener("click",e=>{
   const btn=e.target.closest(".chip-btn");if(!btn)return;
   tierFilter.querySelectorAll(".chip-btn").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");currentTier=btn.dataset.tier;
+  saveFilters();
   applyFilterAndRender(false);
   if(!selected.size)renderChart();
 });
 searchInput.addEventListener("input",()=>{
   currentSearch=searchInput.value.trim();
+  saveFilters();
   applyFilterAndRender(true);
   if(!selected.size)renderChart();
 });
 metricTabs.addEventListener("click",e=>{
   const btn=e.target.closest("button");if(!btn)return;
   metricTabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");currentMetric=btn.dataset.metric;renderChart();
+  btn.classList.add("active");currentMetric=btn.dataset.metric;
+  saveFilters();
+  renderChart();
 });
 document.getElementById("selectVisibleBtn").onclick=()=>{
   const list=filteredChips();
   for(const c of list){if(selected.size>=MAX_SELECT)break;selected.add(c.name)}
   document.querySelectorAll(".chip-card").forEach(card=>{if(selected.has(card.dataset.name))card.classList.add("sel")});
-  renderSelectionBar();renderTable();renderChart();updateSelStat();
+  refreshAfterSelectionChange();
 };
 document.getElementById("clearBtn").onclick=()=>{
   selected.clear();
   document.querySelectorAll(".chip-card").forEach(card=>card.classList.remove("sel"));
-  renderSelectionBar();renderTable();renderChart();updateSelStat();
+  refreshAfterSelectionChange();
 };
 
-const VIEW_ORDER={recent:0,compare:1,official:2};
+document.querySelector(".template-row").addEventListener("click",e=>{
+  const btn=e.target.closest(".template-btn");
+  if(!btn)return;
+  applyTemplate(btn.dataset.template);
+});
+function applyTemplate(type){
+  const sorted=CHIPS.slice();
+  let picks=[];
+  if(type==="flagship"){
+    picks=sorted.filter(c=>c.tier==="flagship").slice(0,4);
+  }else if(type==="new2026"){
+    const years=CHIPS.map(c=>c.year||0);
+    const targetYear=years.includes(2026)?2026:Math.max(...years,0);
+    picks=sorted.filter(c=>c.year===targetYear).slice(0,4);
+  }else if(type==="qvm"){
+    const q=sorted.filter(c=>c.v==="qualcomm").slice(0,2);
+    const m=sorted.filter(c=>c.v==="mediatek").slice(0,2);
+    picks=[...q,...m];
+  }
+  selected.clear();
+  picks.forEach(c=>{ if(selected.size<MAX_SELECT) selected.add(c.name); });
+  document.querySelectorAll(".chip-card").forEach(card=>{
+    card.classList.toggle("sel", selected.has(card.dataset.name));
+  });
+  refreshAfterSelectionChange();
+  if(!picks.length) showToast("没有符合条件的处理器");
+}
+
+legendBar.addEventListener("click",e=>{
+  const btn=e.target.closest(".legend-item");
+  if(!btn)return;
+  const v=btn.dataset.vendor;
+  if(hiddenVendors.has(v)) hiddenVendors.delete(v); else hiddenVendors.add(v);
+  btn.classList.toggle("off", hiddenVendors.has(v));
+  renderChart();
+});
+
+function openChartModal(){
+  chartModalWrap.innerHTML=chartWrap.innerHTML;
+  chartModal.classList.add("show");
+  updateBodyScrollLock();
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{});
+}
+function closeChartModal(){
+  chartModal.classList.remove("show");
+  chartModalWrap.innerHTML="";
+  updateBodyScrollLock();
+  if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}
+}
+document.getElementById("openChartModalBtn").onclick=openChartModal;
+document.getElementById("closeChartModal").onclick=closeChartModal;
+
+[chartWrap, chartModalWrap].forEach(el=>{
+  el.addEventListener("click",e=>{
+    const t=e.target.closest("[data-name]");
+    if(!t)return;
+    openDetail(t.dataset.name);
+  });
+});
+
+/* ===== 芯片详情弹窗 ===== */
+function openDetail(name){
+  const c=CHIPS.find(x=>x.name===name);
+  if(!c)return;
+  if(chartModal.classList.contains("show")) closeChartModal();
+
+  const cells=[
+    ["厂商", VENDOR_NAMES[c.v]||c.v],
+    ["定位", TIER_NAMES[c.tier]||c.tier||"—"],
+    ["年份", c.year||"—"],
+    ["制程", c.p||"—"],
+    ["最高主频", c.f!=null?c.f+" GHz":"—"],
+    ["功耗 TDP", c.tdp!=null?c.tdp+" W":"—"],
+    ["GB6 单核", c.s||"—"],
+    ["GB6 多核", c.m||"—"],
+    ["综合评分", c.score],
+    ["全球排名", "#"+c.globalRank]
+  ];
+  let html=`<div class="detail-head"><span class="detail-name">${escapeHtml(c.name)}</span><span class="meta-tag vendor-${escapeHtml(c.v)}">${escapeHtml(VENDOR_NAMES[c.v]||c.v)}</span></div>`;
+  html+=`<div class="detail-grid">${cells.map(([k,v])=>`<div class="detail-cell"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div></div>`).join("")}</div>`;
+  if(c.cores) html+=`<div class="detail-full"><span class="k">CPU 架构</span><span class="v">${escapeHtml(c.cores)}</span></div>`;
+  if(c.gpu) html+=`<div class="detail-full"><span class="k">GPU</span><span class="v">${escapeHtml(c.gpu)}</span></div>`;
+
+  const offRows=Object.entries(c.official||{});
+  const revRows=Object.entries(c.review||{}).filter(([k])=>k!=="verdict");
+  if(offRows.length||revRows.length){
+    html+=`<div class="recent-dual">`;
+    if(offRows.length){
+      html+=`<div class="data-panel official"><div class="panel-title">厂家官方数据</div><div class="kv-list">${offRows.map(([k,v])=>`<div class="kv-row"><span class="kv-key">${escapeHtml(k)}</span><span class="kv-val">${escapeHtml(v)}</span></div>`).join("")}</div></div>`;
+    }
+    if(revRows.length){
+      html+=`<div class="data-panel review"><div class="panel-title">博主实测数据</div><div class="kv-list">${revRows.map(([k,v])=>`<div class="kv-row"><span class="kv-key">${escapeHtml(k)}</span><span class="kv-val">${escapeHtml(v)}</span></div>`).join("")}</div></div>`;
+    }
+    html+=`</div>`;
+  }
+  const src=Array.isArray(c.sources)?c.sources:[];
+  if(src.length){
+    html+=`<div class="review-sources">${src.map(s=>{
+      if(typeof s==="string") return `<span class="source-pill">${escapeHtml(s)}</span>`;
+      const nm=escapeHtml(s.name||s.title||"来源");
+      return s.url?`<a class="source-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${nm}</a>`:`<span class="source-pill">${nm}</span>`;
+    }).join("")}</div>`;
+  }
+  if(c.review&&c.review.verdict){
+    html+=`<div class="verdict">${escapeHtml(c.review.verdict)}</div>`;
+  }
+  html+=`<div class="detail-actions"><button class="btn btn-ghost" id="detailFeedbackBtn">数据有误？反馈纠错</button></div>`;
+
+  detailBody.innerHTML=html;
+  detailModal.classList.add("show");
+  updateBodyScrollLock();
+}
+function closeDetailModal(){
+  detailModal.classList.remove("show");
+  updateBodyScrollLock();
+}
+document.getElementById("detailClose").addEventListener("click",e=>{
+  e.stopPropagation();
+  closeDetailModal();
+});
+detailModal.addEventListener("click",e=>{
+  if(e.target===detailModal)closeDetailModal();
+});
+detailBody.addEventListener("click",e=>{
+  if(e.target.closest("#detailFeedbackBtn")){
+    closeDetailModal();
+    openWechatModal("复制微信号后，添加好友并备注「芯片纠错」，感谢反馈。");
+  }
+});
+
+const VIEW_ORDER={recent:0,compare:1,official:2,settings:3};
 function switchView(view, opts){
   const current=document.querySelector(".view-section.active");
   const next=document.getElementById("view-"+view);
@@ -1149,27 +2143,19 @@ if(window.visualViewport){
 window.addEventListener("pageshow",syncViewport);
 window.addEventListener("focus",syncViewport);
 
-/* ===== 长按弹窗 & 背景切换 ===== */
+/* ===== 外观与背景弹窗 ===== */
 const bgModal=document.getElementById("bgModal");
 const bgClose=document.getElementById("bgClose");
 const bgSwatches=document.querySelectorAll(".bg-swatch");
-
-let pressTimer=null;
-let pressStart=null;
-let longPressTriggered=false;
-let blockNextClick=false;
-let blockTimer=null;
+const modeBtns=document.querySelectorAll(".mode-btn");
 
 function openBgModal(){
-  if(bgModal.classList.contains("show"))return;
-  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
-  pressStart=null;
   bgModal.classList.add("show");
-  document.body.style.overflow="hidden";
+  updateBodyScrollLock();
 }
 function closeBgModal(){
   bgModal.classList.remove("show");
-  if(!tableModal.classList.contains("show")) document.body.style.overflow="";
+  updateBodyScrollLock();
 }
 bgClose.addEventListener("click",e=>{
   e.stopPropagation();
@@ -1179,83 +2165,178 @@ bgModal.addEventListener("click",e=>{
   if(e.target===bgModal)closeBgModal();
 });
 
-function applyBg(name){
+function applyBg(name, silent){
   if(name) document.body.dataset.bg=name;
   else document.body.removeAttribute("data-bg");
   try{ localStorage.setItem("yunjian_bg", name||""); }catch(e){}
   bgSwatches.forEach(s=>s.classList.toggle("active",s.dataset.bg===name));
+  if(!silent && document.body.dataset.mode==="dark"){
+    showToast("当前为深色模式，背景主题暂不生效；切回淡色后可见");
+  }
 }
 bgSwatches.forEach(sw=>{
   sw.addEventListener("click",e=>{
     e.stopPropagation();
     applyBg(sw.dataset.bg);
-    closeBgModal();
   });
 });
-try{
-  const saved=localStorage.getItem("yunjian_bg");
-  if(saved)applyBg(saved);
-}catch(e){}
 
-function isEditableTarget(target){
-  return !!(target && target.closest && target.closest("input,textarea,select,[contenteditable='true']"));
+function applyMode(mode, silent){
+  if(mode==="dark"){
+    document.body.dataset.mode="dark";
+  }else{
+    document.body.removeAttribute("data-mode");
+    mode="light";
+  }
+  try{ localStorage.setItem("yunjian_mode", mode); }catch(e){}
+  modeBtns.forEach(b=>b.classList.toggle("active", b.dataset.mode===mode));
+  if(!silent) renderChart();
 }
-function isIslandTarget(target){
-  return !!(target && target.closest && target.closest(".floating-island"));
-}
-function canStartLongPress(target){
-  if(isEditableTarget(target))return false;
-  if(isIslandTarget(target))return false;
-  if(target && target.closest && target.closest(".bg-modal"))return false;
-  if(target && target.closest && target.closest(".official-card"))return false;
-  if(bgModal.classList.contains("show"))return false;
-  if(tableModal.classList.contains("show"))return false;
-  return true;
-}
+modeBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const mode=btn.dataset.mode;
+    const prev=document.body.dataset.mode==="dark"?"dark":"light";
+    if(mode===prev)return;
+    applyMode(mode);
+    if(mode==="dark"){
+      const hasBg=!!document.body.dataset.bg;
+      showToast(hasBg?"已切换深色模式，之前的背景主题暂不生效；切回淡色可恢复":"已切换深色模式");
+    }else{
+      showToast("已切换淡色模式");
+    }
+  });
+});
 
-function armBlockNextClick(ms=220){
-  blockNextClick=true;
-  if(blockTimer)clearTimeout(blockTimer);
-  blockTimer=setTimeout(()=>{blockNextClick=false;blockTimer=null;},ms);
-}
-
-function clearPressState(){
-  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
-  pressStart=null;
-  longPressTriggered=false;
-}
-
-function doLongPressTrigger(){
-  if(bgModal.classList.contains("show"))return;
-  if(tableModal.classList.contains("show"))return;
-  longPressTriggered=true;
-  armBlockNextClick(260);
+/* ===== 设置页入口 ===== */
+document.getElementById("openBgSettings").addEventListener("click",()=>{
   openBgModal();
-  if(navigator.vibrate){try{navigator.vibrate(12)}catch(err){}}
+});
+
+/* ===== 访问网站弹窗 ===== */
+const SITE_URL = "https://we1meng.github.io/yunjianxinpian/";
+const siteClose=document.getElementById("siteClose");
+const siteBtn=document.getElementById("siteBtn");
+
+function openSiteModal(){
+  siteModal.classList.add("show");
+  updateBodyScrollLock();
+}
+function closeSiteModal(){
+  siteModal.classList.remove("show");
+  updateBodyScrollLock();
+}
+siteClose.addEventListener("click",e=>{
+  e.stopPropagation();
+  closeSiteModal();
+});
+siteModal.addEventListener("click",e=>{
+  if(e.target===siteModal)closeSiteModal();
+});
+document.getElementById("openSiteSettings").addEventListener("click",()=>{
+  openSiteModal();
+});
+siteBtn.addEventListener("click",e=>{
+  e.preventDefault();
+  openOfficialUrl(SITE_URL);
+});
+
+/* ===== 添加作者微信弹窗 ===== */
+const WECHAT_ID = "yujiayu7580";
+const wechatModal=document.getElementById("wechatModal");
+const wechatClose=document.getElementById("wechatClose");
+const wechatIdText=document.getElementById("wechatIdText");
+const wechatTip=document.getElementById("wechatTip");
+const copyWechatBtn=document.getElementById("copyWechatBtn");
+const WECHAT_DEFAULT_TIP="复制微信号后，在微信中搜索添加，备注「芯片」即可。";
+
+wechatIdText.textContent=WECHAT_ID;
+
+function openWechatModal(tip){
+  wechatTip.textContent = tip || WECHAT_DEFAULT_TIP;
+  wechatModal.classList.add("show");
+  updateBodyScrollLock();
+}
+function closeWechatModal(){
+  wechatModal.classList.remove("show");
+  updateBodyScrollLock();
+}
+wechatClose.addEventListener("click",e=>{
+  e.stopPropagation();
+  closeWechatModal();
+});
+wechatModal.addEventListener("click",e=>{
+  if(e.target===wechatModal)closeWechatModal();
+});
+document.getElementById("openWechatSettings").addEventListener("click",()=>{
+  openWechatModal();
+});
+document.getElementById("openFeedbackSettings").addEventListener("click",()=>{
+  openWechatModal("复制微信号后，添加好友并备注「芯片纠错」，感谢反馈。");
+});
+
+copyWechatBtn.addEventListener("click",async ()=>{
+  try{
+    await navigator.clipboard.writeText(WECHAT_ID);
+    copyWechatBtn.textContent="已复制";
+    setTimeout(()=>copyWechatBtn.textContent="复制",1400);
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=WECHAT_ID;
+    ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand("copy");
+      copyWechatBtn.textContent="已复制";
+      setTimeout(()=>copyWechatBtn.textContent="复制",1400);
+    }catch(_){}
+    ta.remove();
+  }
+});
+
+/* ===== 版本弹窗 ===== */
+const versionModal=document.getElementById("versionModal");
+const versionClose=document.getElementById("versionClose");
+const versionModalBody=document.getElementById("versionModalBody");
+const settingVersionText=document.getElementById("settingVersionText");
+
+function renderVersionContent(){
+  settingVersionText.textContent=APP_VERSION;
+  let html=`<div class="version-badge">当前版本 ${escapeHtml(APP_VERSION)}</div>`;
+  html+=`<div class="version-title">更新内容</div>`;
+  html+=`<div class="version-sub">正式版发布记录</div>`;
+  CHANGELOG.forEach(entry=>{
+    const items=(entry.items||[]).map(item=>`<li>${escapeHtml(item)}</li>`).join("");
+    html+=`<div class="changelog-item">
+      <div class="changelog-ver"><span>${escapeHtml(entry.version)}</span><span class="changelog-date">${escapeHtml(entry.date||"")}</span></div>
+      <ul class="changelog-list">${items}</ul>
+    </div>`;
+  });
+  versionModalBody.innerHTML=html;
 }
 
-document.addEventListener("contextmenu",e=>{
-  if(isEditableTarget(e.target))return;
-  if(isIslandTarget(e.target))return;
-  if(e.target.closest && e.target.closest(".official-card"))return;
-  e.preventDefault();
-  if(bgModal.classList.contains("show"))return;
-  if(tableModal.classList.contains("show"))return;
-  clearPressState();
-  doLongPressTrigger();
-},{capture:true});
-
-document.addEventListener("selectstart",e=>{
-  if(isEditableTarget(e.target))return;
-  e.preventDefault();
+function openVersionModal(){
+  renderVersionContent();
+  versionModal.classList.add("show");
+  updateBodyScrollLock();
+}
+function closeVersionModal(){
+  versionModal.classList.remove("show");
+  updateBodyScrollLock();
+}
+versionClose.addEventListener("click",e=>{
+  e.stopPropagation();
+  closeVersionModal();
 });
-document.addEventListener("dragstart",e=>{
-  if(isEditableTarget(e.target))return;
-  e.preventDefault();
+versionModal.addEventListener("click",e=>{
+  if(e.target===versionModal)closeVersionModal();
+});
+document.getElementById("openVersionSettings").addEventListener("click",()=>{
+  openVersionModal();
 });
 
-/* ===== 滑动切换 + 长按统一触摸状态 ===== */
-const SWIPE_ORDER=["recent","compare","official"];
+/* ===== 滑动切换页面 ===== */
+const SWIPE_ORDER=["recent","compare","official","settings"];
 const SWIPE_MIN=60;
 let swipeStartX=null, swipeStartY=null, swipeTracking=false;
 
@@ -1284,122 +2365,55 @@ function triggerSwipeByDx(dx){
 }
 
 document.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1){clearPressState();return;}
-  if(isIslandTarget(e.target))return;
+  if(e.touches.length!==1)return;
+  if(e.target.closest && e.target.closest("input,textarea,select"))return;
+  if(e.target.closest && e.target.closest(".floating-island"))return;
+  if(e.target.closest && e.target.closest(".bg-modal"))return;
+  if(e.target.closest && e.target.closest(".table-modal"))return;
   if(e.target.closest && e.target.closest(".official-card"))return;
-  if(!canStartLongPress(e.target))return;
+  if(e.target.closest && e.target.closest(".setting-card"))return;
+  if(e.target.closest && e.target.closest(".chip-card"))return;
   const t=e.touches[0];
   swipeStartX=t.clientX;
   swipeStartY=t.clientY;
   swipeTracking=!isInHorizontalScrollable(e.target);
-  longPressTriggered=false;
-  pressStart={x:t.clientX,y:t.clientY};
-  if(pressTimer)clearTimeout(pressTimer);
-  pressTimer=setTimeout(()=>{
-    pressTimer=null;
-    doLongPressTrigger();
-  },550);
-},{passive:true});
-
-document.addEventListener("touchmove",e=>{
-  if(e.touches.length!==1)return;
-  const t=e.touches[0];
-  if(pressStart){
-    if(Math.abs(t.clientX-pressStart.x)>12 || Math.abs(t.clientY-pressStart.y)>12){
-      clearPressState();
-    }
-  }
 },{passive:true});
 
 document.addEventListener("touchend",e=>{
-  const wasLong=longPressTriggered;
-  if(swipeTracking && swipeStartX!=null && e.changedTouches.length && !wasLong){
-    const t=e.changedTouches[0];
-    const dx=t.clientX-swipeStartX;
-    const dy=t.clientY-swipeStartY;
-    if(Math.abs(dx)>=SWIPE_MIN && Math.abs(dx)>=Math.abs(dy)*1.2){
-      clearPressState();
-      triggerSwipeByDx(dx);
-    }
+  if(!swipeTracking || swipeStartX==null || !e.changedTouches.length){
+    swipeTracking=false;
+    swipeStartX=null;swipeStartY=null;
+    return;
   }
-  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
-  pressStart=null;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-swipeStartX;
+  const dy=t.clientY-swipeStartY;
   swipeTracking=false;
   swipeStartX=null;swipeStartY=null;
-  if(wasLong || blockNextClick){
-    if(e.cancelable)e.preventDefault();
-    e.stopPropagation();
-    longPressTriggered=false;
-    armBlockNextClick(120);
-  }
-},{passive:false});
+  if(Math.abs(dx)<SWIPE_MIN)return;
+  if(Math.abs(dx)<Math.abs(dy)*1.2)return;
+  triggerSwipeByDx(dx);
+},{passive:true});
 
 document.addEventListener("touchcancel",()=>{
-  clearPressState();
   swipeTracking=false;
   swipeStartX=null;swipeStartY=null;
 },{passive:true});
 
-/* 桌面鼠标/触控笔长按 */
-document.addEventListener("pointerdown",e=>{
-  if(e.pointerType==="touch")return;
-  if(e.button!==undefined && e.button!==0)return;
-  if(isIslandTarget(e.target))return;
-  if(e.target.closest && e.target.closest(".official-card"))return;
-  if(!canStartLongPress(e.target))return;
-  longPressTriggered=false;
-  pressStart={x:e.clientX,y:e.clientY};
-  if(pressTimer)clearTimeout(pressTimer);
-  pressTimer=setTimeout(()=>{
-    pressTimer=null;
-    doLongPressTrigger();
-  },600);
-});
-document.addEventListener("pointermove",e=>{
-  if(e.pointerType==="touch")return;
-  if(!pressStart)return;
-  if(Math.abs(e.clientX-pressStart.x)>12 || Math.abs(e.clientY-pressStart.y)>12){
-    clearPressState();
-  }
-});
-document.addEventListener("pointerup",e=>{
-  if(e.pointerType==="touch")return;
-  if(isIslandTarget(e.target))return;
-  const wasLong=longPressTriggered;
-  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
-  pressStart=null;
-  if(wasLong || blockNextClick){
-    e.preventDefault();
-    armBlockNextClick(160);
-    longPressTriggered=false;
-  }
-});
-document.addEventListener("pointercancel",e=>{
-  if(e.pointerType==="touch")return;
-  clearPressState();
-});
-
-document.addEventListener("click",e=>{
-  if(blockNextClick){
-    e.preventDefault();
-    e.stopPropagation();
-    blockNextClick=false;
-    if(blockTimer){clearTimeout(blockTimer);blockTimer=null;}
-  }
-},{capture:true});
-
 /* ===== 后台/退出清理 ===== */
 function cleanupBackgroundTasks(){
-  clearPressState();
-  if(blockTimer){clearTimeout(blockTimer);blockTimer=null;}
-  blockNextClick=false;
   swipeTracking=false;
   swipeStartX=null;swipeStartY=null;
   closeBgModal();
+  closeVersionModal();
+  closeWechatModal();
+  closeSiteModal();
+  closeDetailModal();
+  closeChartModal();
   if(tableModal.classList.contains("show")){
     tableModal.classList.remove("show");
   }
-  document.body.style.overflow="";
+  updateBodyScrollLock();
   document.body.classList.remove("keyboard-open");
 }
 
@@ -1418,7 +2432,6 @@ window.addEventListener("pagehide",cleanupBackgroundTasks);
 window.addEventListener("beforeunload",cleanupBackgroundTasks);
 document.addEventListener("freeze",cleanupBackgroundTasks);
 window.addEventListener("blur",()=>{
-  clearPressState();
   swipeTracking=false;
   swipeStartX=null;swipeStartY=null;
 });
@@ -1427,6 +2440,55 @@ async function fetchJSON(url){
   const res=await fetch(`${url}?t=${Date.now()}`, {cache:"no-store"});
   if(!res.ok) throw new Error("HTTP "+res.status);
   return res.json();
+}
+
+function initPreferences(){
+  try{
+    const f=JSON.parse(localStorage.getItem("yunjian_filters")||"null");
+    if(f&&typeof f==="object"){
+      if(typeof f.tier==="string") currentTier=f.tier;
+      if(typeof f.search==="string") currentSearch=f.search;
+      if(typeof f.metric==="string") currentMetric=f.metric;
+    }
+  }catch(e){}
+  const validTiers=["all","flagship","upper-mid","mid","entry"];
+  if(!validTiers.includes(currentTier)) currentTier="all";
+  const validMetrics=["freq","tdp","score","s","m","scatter"];
+  if(!validMetrics.includes(currentMetric)) currentMetric="freq";
+
+  tierFilter.querySelectorAll(".chip-btn").forEach(b=>b.classList.toggle("active", b.dataset.tier===currentTier));
+  metricTabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active", b.dataset.metric===currentMetric));
+  searchInput.value=currentSearch;
+
+  let mode="light";
+  try{ mode=localStorage.getItem("yunjian_mode")||"light"; }catch(e){}
+  applyMode(mode, true);
+
+  try{
+    const saved=localStorage.getItem("yunjian_bg");
+    if(saved) applyBg(saved, true);
+  }catch(e){}
+}
+
+function restoreSelection(){
+  let list=[];
+  try{
+    const params=new URLSearchParams(location.search);
+    const selParam=params.get("sel");
+    if(selParam){
+      list=selParam.split("|");
+    }
+  }catch(e){}
+  if(!list.length){
+    try{
+      const arr=JSON.parse(localStorage.getItem("yunjian_selected")||"[]");
+      if(Array.isArray(arr)) list=arr;
+    }catch(e){}
+  }
+  selected=new Set(
+    list.filter(n=>CHIPS.some(c=>c.name===n)).slice(0,MAX_SELECT)
+  );
+  saveSelection();
 }
 
 async function loadData(){
@@ -1447,12 +2509,13 @@ async function loadData(){
       dataStatus.textContent = "数据加载失败，请联网后刷新";
     }
   }
+  initPreferences();
   renderRecentChips();
   renderStats();
+  restoreSelection();
   applyFilterAndRender(false);
-  renderSelectionBar();
-  renderTable();
-  renderChart();
+  refreshAfterSelectionChange();
+  renderVersionContent();
 }
 
 syncViewport();

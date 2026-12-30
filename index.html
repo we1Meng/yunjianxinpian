@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>云间芯片 · 移动处理器对比</title>
 <style>
   :root{
@@ -10,16 +10,27 @@
     --accent:#3b82f6; --accent2:#8b5cf6;
     --q:#e5484d; --m:#12a594; --a:#7c5cff;
     --radius:22px;
+    --island-bottom:18px;
+    --app-vh:100vh;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{
     font-family:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     background:linear-gradient(135deg,#eef4ff 0%,#f7f9ff 30%,#ffffff 55%,#f3f0ff 80%,#fff0f8 100%);
     background-attachment:fixed;
-    color:var(--text);min-height:100vh;padding:28px 12px 126px;line-height:1.55;
+    color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     transition:background .4s ease;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  input,textarea,select,[contenteditable="true"]{
+    -webkit-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
   }
   body::before{
     content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
@@ -259,8 +270,12 @@
   .data-status{font-size:11px;color:var(--dim);text-align:center;margin-top:6px}
 
   .floating-island{
-    position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
-    display:flex;align-items:center;justify-content:center;gap:24px;padding:6px 24px;border-radius:999px;z-index:999;
+    position:fixed;
+    left:0;right:0;
+    bottom:calc(var(--island-bottom, 18px) + env(safe-area-inset-bottom, 0px));
+    margin:0 auto;
+    width:264px;
+    display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;border-radius:999px;z-index:999;
     background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.16));
     backdrop-filter:blur(14px) saturate(180%);
     -webkit-backdrop-filter:blur(14px) saturate(180%);
@@ -269,6 +284,14 @@
       4px 4px 12px rgba(255,255,255,.5) inset,
       -4px -4px 12px rgba(255,255,255,.2) inset,
       0 10px 26px rgba(80,120,190,.2);
+    transform:none !important;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    isolation:isolate;
+  }
+  body.keyboard-open .floating-island{
+    opacity:0;
+    pointer-events:none;
   }
   .island-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -332,33 +355,35 @@
     box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5px var(--c);
   }
 
-  .longpress-tip{
-    position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
-    z-index:998;display:flex;align-items:center;gap:9px;
-    padding:9px 16px;border-radius:999px;
-    font-size:12px;font-weight:700;color:#3b5fa8;
-    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
-    backdrop-filter:blur(16px) saturate(180%);
-    -webkit-backdrop-filter:blur(16px) saturate(180%);
-    border:1px solid rgba(255,255,255,.95);
-    box-shadow:0 8px 26px rgba(80,120,190,.24);
-    animation:tipIn .4s cubic-bezier(.22,.61,.36,1);
-    pointer-events:none;
-    white-space:nowrap;
+  .official-list{display:flex;flex-direction:column;gap:14px}
+  .official-card{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 18px;border-radius:18px;text-decoration:none;color:inherit;
+    cursor:pointer;
+    transition:transform .14s ease,box-shadow .18s ease,border-color .2s ease;
   }
-  .longpress-tip .tip-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
-    animation:tipPulse 1.4s ease-in-out infinite;
+  .official-card:active{transform:scale(.985)}
+  .official-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+  .official-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 4px rgba(255,255,255,.65)}
+  .official-info{min-width:0;flex:1}
+  .official-name{font-size:16px;font-weight:800;color:#1a2233;line-height:1.3}
+  .official-desc{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+  .official-url{font-size:10.5px;color:var(--dim);margin-top:3px;font-weight:600;word-break:break-all}
+  .official-go{
+    font-size:11.5px;font-weight:750;color:#1d4ed8;
+    padding:6px 12px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.14));
+    border:1px solid rgba(59,130,246,.32);
+    white-space:nowrap;flex-shrink:0;
   }
-  @keyframes tipPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.55}}
-  .longpress-tip.out{animation:tipOut .35s ease forwards}
-  @keyframes tipIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-  @keyframes tipOut{to{opacity:0;transform:translateX(-50%) translateY(6px)}}
+  .official-note{
+    margin-top:14px;padding:12px 14px;border-radius:14px;
+    font-size:11.5px;color:var(--muted);line-height:1.55;font-weight:550;
+  }
 
   @media(max-width:760px){.recent-dual{grid-template-columns:1fr}}
   @media(max-width:640px){
-    body{padding:16px 8px 116px}
+    body{padding:16px 8px calc(116px + env(safe-area-inset-bottom, 0px))}
     .card{padding:13px}
     .controls{padding:8px;gap:6px}
     .chip-btn{padding:4px 8px;font-size:11px}
@@ -366,10 +391,12 @@
     .stat .n{font-size:18px}
     .vendor-top{display:none}
     .vendor-header{padding:11px 12px}
-    .floating-island{bottom:12px;padding:5px 18px;gap:20px}
+    .floating-island{width:232px;padding:5px 12px;gap:10px}
     .island-btn{width:58px;height:46px}
     .table-modal{padding:6px}
-    .longpress-tip{bottom:82px;font-size:11.5px;padding:8px 14px}
+    .official-card{padding:14px 14px;gap:10px}
+    .official-name{font-size:15px}
+    .official-go{padding:5px 10px;font-size:11px}
   }
 </style>
 </head>
@@ -480,6 +507,57 @@
       </div>
     </div>
   </section>
+
+  <section id="view-official" class="view-section">
+    <div class="recent-intro">
+      <div>
+        <h2>品牌官网入口 <span>点击卡片直达官网</span></h2>
+        <p>选择你想访问的品牌，跳转到对应的官方网站。</p>
+      </div>
+    </div>
+
+    <div class="official-list">
+      <a class="official-card glass" href="https://www.qualcomm.cn/snapdragon" data-official-url="https://www.qualcomm.cn/snapdragon" data-official-name="骁龙官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--q)"></span>
+          <div class="official-info">
+            <div class="official-name">骁龙官网</div>
+            <div class="official-desc">高通骁龙移动平台 · 官方中文站</div>
+            <div class="official-url">qualcomm.cn/snapdragon</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+
+      <a class="official-card glass" href="https://www.mediatek.com/zh-cn/" data-official-url="https://www.mediatek.com/zh-cn/" data-official-name="天玑官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--m)"></span>
+          <div class="official-info">
+            <div class="official-name">天玑官网</div>
+            <div class="official-desc">MediaTek 联发科 · 天玑系列官方站</div>
+            <div class="official-url">mediatek.com</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+
+      <a class="official-card glass" href="https://www.apple.com.cn/" data-official-url="https://www.apple.com.cn/" data-official-name="苹果官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--a)"></span>
+          <div class="official-info">
+            <div class="official-name">苹果官网</div>
+            <div class="official-desc">Apple 中国大陆 · 官方网站</div>
+            <div class="official-url">apple.com.cn</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+    </div>
+
+    <div class="official-note glass">
+      点击任意卡片即可跳转至对应品牌的官方网站；若在应用内无法直接打开，会自动尝试在当前窗口跳转。
+    </div>
+  </section>
 </div>
 
 <div class="table-modal" id="tableModal">
@@ -502,6 +580,10 @@
   <button class="island-btn" data-view="compare">
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
+  </button>
+  <button class="island-btn" data-view="official">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
+    <span>官网</span>
   </button>
 </nav>
 
@@ -952,8 +1034,8 @@ document.getElementById("clearBtn").onclick=()=>{
   renderSelectionBar();renderTable();renderChart();updateSelStat();
 };
 
-const VIEW_ORDER={recent:0,compare:1};
-function switchView(view){
+const VIEW_ORDER={recent:0,compare:1,official:2};
+function switchView(view, opts){
   const current=document.querySelector(".view-section.active");
   const next=document.getElementById("view-"+view);
   if(current===next)return;
@@ -964,12 +1046,20 @@ function switchView(view){
 
   document.querySelectorAll(".island-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
 
-  if(current){
-    current.classList.remove("active","slide-from-right","slide-from-left");
+  if(opts && opts.skipAnim){
+    if(current){
+      current.classList.remove("active","slide-from-right","slide-from-left");
+    }
+    next.classList.remove("slide-from-right","slide-from-left");
+    next.classList.add("active");
+  }else{
+    if(current){
+      current.classList.remove("active","slide-from-right","slide-from-left");
+    }
+    next.classList.remove("slide-from-right","slide-from-left");
+    void next.offsetWidth;
+    next.classList.add("active",dir==="right"?"slide-from-right":"slide-from-left");
   }
-  next.classList.remove("slide-from-right","slide-from-left");
-  void next.offsetWidth;
-  next.classList.add("active",dir==="right"?"slide-from-right":"slide-from-left");
 
   window.scrollTo({top:0,behavior:"auto"});
 
@@ -979,19 +1069,101 @@ function switchView(view){
 }
 document.querySelectorAll(".island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 
+/* ===== 官网卡片跳转 ===== */
+function openOfficialUrl(url){
+  if(!url)return;
+  let opened=false;
+  try{
+    const win=window.open(url,"_blank","noopener,noreferrer");
+    if(win){opened=true;}
+  }catch(e){}
+  if(!opened){
+    try{
+      const a=document.createElement("a");
+      a.href=url;
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      a.style.display="none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>a.remove(),100);
+      opened=true;
+    }catch(e){}
+  }
+  if(!opened){
+    window.location.href=url;
+  }
+}
+
+document.querySelectorAll(".official-card").forEach(card=>{
+  card.addEventListener("click",e=>{
+    const url=card.dataset.officialUrl||card.getAttribute("href");
+    if(!url)return;
+    e.preventDefault();
+    openOfficialUrl(url);
+  });
+});
+
+/* ===== 视口同步 & 生命周期清理 ===== */
+let lastIslandBottom=-1;
+let lastKeyboardOpen=false;
+let safeProbe=null;
+
+function getSafeBottom(){
+  if(!safeProbe){
+    safeProbe=document.createElement("div");
+    safeProbe.style.cssText="position:fixed;left:-9999px;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden;";
+    document.body.appendChild(safeProbe);
+  }
+  return parseFloat(getComputedStyle(safeProbe).height)||0;
+}
+
+function syncViewport(){
+  const vv=window.visualViewport;
+  const vh=vv?vv.height:window.innerHeight;
+  const offsetTop=vv?vv.offsetTop:0;
+  const vvBottom=offsetTop+vh;
+  const layoutH=Math.max(window.innerHeight,document.documentElement.clientHeight||0);
+  const safeBottom=getSafeBottom();
+  const bottomHidden=Math.max(0,layoutH-vvBottom);
+  const extra=bottomHidden>safeBottom?Math.min(bottomHidden-safeBottom,96):0;
+  const base=18+extra;
+  if(base!==lastIslandBottom){
+    lastIslandBottom=base;
+    document.documentElement.style.setProperty("--island-bottom",base+"px");
+  }
+  document.documentElement.style.setProperty("--app-vh",vh+"px");
+  const kb=!!(vv&&window.innerHeight-vh>150);
+  if(kb!==lastKeyboardOpen){
+    lastKeyboardOpen=kb;
+    document.body.classList.toggle("keyboard-open",kb);
+  }
+}
+
+window.addEventListener("resize",syncViewport,{passive:true});
+window.addEventListener("orientationchange",()=>{setTimeout(syncViewport,160)},{passive:true});
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",syncViewport,{passive:true});
+  window.visualViewport.addEventListener("scroll",syncViewport,{passive:true});
+}
+window.addEventListener("pageshow",syncViewport);
+window.addEventListener("focus",syncViewport);
+
 /* ===== 长按弹窗 & 背景切换 ===== */
 const bgModal=document.getElementById("bgModal");
 const bgClose=document.getElementById("bgClose");
 const bgSwatches=document.querySelectorAll(".bg-swatch");
 
-function removeLongpressTip(){
-  const tip=document.querySelector(".longpress-tip");
-  if(tip)tip.remove();
-}
+let pressTimer=null;
+let pressStart=null;
+let longPressTriggered=false;
+let blockNextClick=false;
+let blockTimer=null;
 
 function openBgModal(){
   if(bgModal.classList.contains("show"))return;
-  removeLongpressTip();
+  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+  pressStart=null;
   bgModal.classList.add("show");
   document.body.style.overflow="hidden";
 }
@@ -1025,71 +1197,65 @@ try{
   if(saved)applyBg(saved);
 }catch(e){}
 
-let pressTimer=null, pressStart=null, longPressTriggered=false, blockNextClick=false;
-
-function startPress(e){
-  if(e.button!==undefined && e.button!==0)return;
-  if(e.target.closest("input,textarea,select"))return;
-  if(e.target.closest(".bg-modal"))return;
-  if(bgModal.classList.contains("show"))return;
-  longPressTriggered=false;
-  pressStart={x:e.clientX,y:e.clientY};
-  clearTimeout(pressTimer);
-  pressTimer=setTimeout(()=>{
-    longPressTriggered=true;
-    openBgModal();
-    if(navigator.vibrate){try{navigator.vibrate(10)}catch(err){}}
-  },600);
+function isEditableTarget(target){
+  return !!(target && target.closest && target.closest("input,textarea,select,[contenteditable='true']"));
 }
-function cancelPress(){
+function isIslandTarget(target){
+  return !!(target && target.closest && target.closest(".floating-island"));
+}
+function canStartLongPress(target){
+  if(isEditableTarget(target))return false;
+  if(isIslandTarget(target))return false;
+  if(target && target.closest && target.closest(".bg-modal"))return false;
+  if(target && target.closest && target.closest(".official-card"))return false;
+  if(bgModal.classList.contains("show"))return false;
+  if(tableModal.classList.contains("show"))return false;
+  return true;
+}
+
+function armBlockNextClick(ms=220){
+  blockNextClick=true;
+  if(blockTimer)clearTimeout(blockTimer);
+  blockTimer=setTimeout(()=>{blockNextClick=false;blockTimer=null;},ms);
+}
+
+function clearPressState(){
   if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
   pressStart=null;
-  if(longPressTriggered){
-    blockNextClick=true;
-    setTimeout(()=>{blockNextClick=false;longPressTriggered=false;},50);
-  }
+  longPressTriggered=false;
 }
-document.addEventListener("pointerdown",startPress);
-document.addEventListener("pointermove",e=>{
-  if(!pressStart)return;
-  if(Math.abs(e.clientX-pressStart.x)>10||Math.abs(e.clientY-pressStart.y)>10)cancelPress();
-});
-document.addEventListener("pointerup",cancelPress);
-document.addEventListener("pointercancel",cancelPress);
 
-document.addEventListener("click",e=>{
-  if(blockNextClick){
-    e.preventDefault();
-    e.stopPropagation();
-    blockNextClick=false;
-    longPressTriggered=false;
-  }
-},true);
-/* ===== 长按弹窗 & 背景切换 end ===== */
-
-/* ===== 长按提示 ===== */
-function showLongpressTip(){
-  try{
-    if(localStorage.getItem("yunjian_tip_shown"))return;
-  }catch(e){}
-  if(document.querySelector(".longpress-tip"))return;
+function doLongPressTrigger(){
   if(bgModal.classList.contains("show"))return;
-  const tip=document.createElement("div");
-  tip.className="longpress-tip";
-  tip.innerHTML=`<span class="tip-dot"></span>长按屏幕任意位置，可更换背景`;
-  document.body.appendChild(tip);
-  try{ localStorage.setItem("yunjian_tip_shown","1"); }catch(e){}
-  setTimeout(()=>{
-    if(tip.parentNode){
-      tip.classList.add("out");
-      setTimeout(()=>tip.remove(),380);
-    }
-  },4500);
+  if(tableModal.classList.contains("show"))return;
+  longPressTriggered=true;
+  armBlockNextClick(260);
+  openBgModal();
+  if(navigator.vibrate){try{navigator.vibrate(12)}catch(err){}}
 }
-/* ===== 长按提示 end ===== */
 
-/* ===== 滑动切换页面 ===== */
-const SWIPE_ORDER=["recent","compare"];
+document.addEventListener("contextmenu",e=>{
+  if(isEditableTarget(e.target))return;
+  if(isIslandTarget(e.target))return;
+  if(e.target.closest && e.target.closest(".official-card"))return;
+  e.preventDefault();
+  if(bgModal.classList.contains("show"))return;
+  if(tableModal.classList.contains("show"))return;
+  clearPressState();
+  doLongPressTrigger();
+},{capture:true});
+
+document.addEventListener("selectstart",e=>{
+  if(isEditableTarget(e.target))return;
+  e.preventDefault();
+});
+document.addEventListener("dragstart",e=>{
+  if(isEditableTarget(e.target))return;
+  e.preventDefault();
+});
+
+/* ===== 滑动切换 + 长按统一触摸状态 ===== */
+const SWIPE_ORDER=["recent","compare","official"];
 const SWIPE_MIN=60;
 let swipeStartX=null, swipeStartY=null, swipeTracking=false;
 
@@ -1104,27 +1270,7 @@ function isInHorizontalScrollable(el){
   return false;
 }
 
-document.addEventListener("touchstart", e=>{
-  if(e.touches.length!==1)return;
-  if(bgModal.classList.contains("show"))return;
-  if(e.target.closest("input,textarea,select"))return;
-  if(e.target.closest(".bg-modal"))return;
-  const t=e.touches[0];
-  swipeStartX=t.clientX;
-  swipeStartY=t.clientY;
-  swipeTracking=!isInHorizontalScrollable(e.target);
-},{passive:true});
-
-document.addEventListener("touchend", e=>{
-  if(!swipeTracking||swipeStartX==null){swipeTracking=false;return;}
-  swipeTracking=false;
-  const t=e.changedTouches[0];
-  const dx=t.clientX-swipeStartX;
-  const dy=t.clientY-swipeStartY;
-  swipeStartX=null; swipeStartY=null;
-  if(Math.abs(dx)<SWIPE_MIN)return;
-  if(Math.abs(dx)<Math.abs(dy)*1.2)return;
-  cancelPress();
+function triggerSwipeByDx(dx){
   const current=document.querySelector(".view-section.active");
   if(!current)return;
   const curId=current.id.replace("view-","");
@@ -1135,8 +1281,147 @@ document.addEventListener("touchend", e=>{
   }else if(dx>0 && idx>0){
     switchView(SWIPE_ORDER[idx-1]);
   }
+}
+
+document.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1){clearPressState();return;}
+  if(isIslandTarget(e.target))return;
+  if(e.target.closest && e.target.closest(".official-card"))return;
+  if(!canStartLongPress(e.target))return;
+  const t=e.touches[0];
+  swipeStartX=t.clientX;
+  swipeStartY=t.clientY;
+  swipeTracking=!isInHorizontalScrollable(e.target);
+  longPressTriggered=false;
+  pressStart={x:t.clientX,y:t.clientY};
+  if(pressTimer)clearTimeout(pressTimer);
+  pressTimer=setTimeout(()=>{
+    pressTimer=null;
+    doLongPressTrigger();
+  },550);
 },{passive:true});
-/* ===== 滑动切换页面 end ===== */
+
+document.addEventListener("touchmove",e=>{
+  if(e.touches.length!==1)return;
+  const t=e.touches[0];
+  if(pressStart){
+    if(Math.abs(t.clientX-pressStart.x)>12 || Math.abs(t.clientY-pressStart.y)>12){
+      clearPressState();
+    }
+  }
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+  const wasLong=longPressTriggered;
+  if(swipeTracking && swipeStartX!=null && e.changedTouches.length && !wasLong){
+    const t=e.changedTouches[0];
+    const dx=t.clientX-swipeStartX;
+    const dy=t.clientY-swipeStartY;
+    if(Math.abs(dx)>=SWIPE_MIN && Math.abs(dx)>=Math.abs(dy)*1.2){
+      clearPressState();
+      triggerSwipeByDx(dx);
+    }
+  }
+  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+  pressStart=null;
+  swipeTracking=false;
+  swipeStartX=null;swipeStartY=null;
+  if(wasLong || blockNextClick){
+    if(e.cancelable)e.preventDefault();
+    e.stopPropagation();
+    longPressTriggered=false;
+    armBlockNextClick(120);
+  }
+},{passive:false});
+
+document.addEventListener("touchcancel",()=>{
+  clearPressState();
+  swipeTracking=false;
+  swipeStartX=null;swipeStartY=null;
+},{passive:true});
+
+/* 桌面鼠标/触控笔长按 */
+document.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch")return;
+  if(e.button!==undefined && e.button!==0)return;
+  if(isIslandTarget(e.target))return;
+  if(e.target.closest && e.target.closest(".official-card"))return;
+  if(!canStartLongPress(e.target))return;
+  longPressTriggered=false;
+  pressStart={x:e.clientX,y:e.clientY};
+  if(pressTimer)clearTimeout(pressTimer);
+  pressTimer=setTimeout(()=>{
+    pressTimer=null;
+    doLongPressTrigger();
+  },600);
+});
+document.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  if(!pressStart)return;
+  if(Math.abs(e.clientX-pressStart.x)>12 || Math.abs(e.clientY-pressStart.y)>12){
+    clearPressState();
+  }
+});
+document.addEventListener("pointerup",e=>{
+  if(e.pointerType==="touch")return;
+  if(isIslandTarget(e.target))return;
+  const wasLong=longPressTriggered;
+  if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+  pressStart=null;
+  if(wasLong || blockNextClick){
+    e.preventDefault();
+    armBlockNextClick(160);
+    longPressTriggered=false;
+  }
+});
+document.addEventListener("pointercancel",e=>{
+  if(e.pointerType==="touch")return;
+  clearPressState();
+});
+
+document.addEventListener("click",e=>{
+  if(blockNextClick){
+    e.preventDefault();
+    e.stopPropagation();
+    blockNextClick=false;
+    if(blockTimer){clearTimeout(blockTimer);blockTimer=null;}
+  }
+},{capture:true});
+
+/* ===== 后台/退出清理 ===== */
+function cleanupBackgroundTasks(){
+  clearPressState();
+  if(blockTimer){clearTimeout(blockTimer);blockTimer=null;}
+  blockNextClick=false;
+  swipeTracking=false;
+  swipeStartX=null;swipeStartY=null;
+  closeBgModal();
+  if(tableModal.classList.contains("show")){
+    tableModal.classList.remove("show");
+  }
+  document.body.style.overflow="";
+  document.body.classList.remove("keyboard-open");
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    cleanupBackgroundTasks();
+  }else{
+    syncViewport();
+    const active=document.querySelector(".view-section.active");
+    if(active && active.id==="view-compare"){
+      requestAnimationFrame(()=>{renderChart()});
+    }
+  }
+});
+window.addEventListener("pagehide",cleanupBackgroundTasks);
+window.addEventListener("beforeunload",cleanupBackgroundTasks);
+document.addEventListener("freeze",cleanupBackgroundTasks);
+window.addEventListener("blur",()=>{
+  clearPressState();
+  swipeTracking=false;
+  swipeStartX=null;swipeStartY=null;
+});
 
 async function fetchJSON(url){
   const res=await fetch(`${url}?t=${Date.now()}`, {cache:"no-store"});
@@ -1170,8 +1455,8 @@ async function loadData(){
   renderChart();
 }
 
+syncViewport();
 loadData();
-setTimeout(showLongpressTip, 900);
 </script>
 </body>
 </html>

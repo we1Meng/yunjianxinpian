@@ -109,12 +109,19 @@
   .card-title::before{content:"";width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#3b82f6,#8b5cf6)}
   .card-title small{font-weight:500;color:var(--dim);font-size:11px}
 
+  .chart-mode-tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+  .chart-mode-tabs button{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.58);color:#5a6a85;font-size:11.5px;padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:650}
+  .chart-mode-tabs button.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.14));border-color:rgba(59,130,246,.36);color:#1d4ed8;font-weight:800}
   .metric-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .metric-tabs button{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.58);color:#5a6a85;font-size:11.5px;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600}
   .metric-tabs button.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.14));border-color:rgba(59,130,246,.36);color:#1d4ed8;font-weight:750}
 
-  #chartWrap{width:100%;overflow:hidden;border-radius:12px;min-height:180px;contain:layout paint}
-  #chartWrap svg{display:block;width:100%;height:auto}
+  #chartWrap{width:100%;overflow:auto;border-radius:12px;min-height:180px;-webkit-overflow-scrolling:touch}
+  #chartWrap svg{display:block;width:100%;height:auto;max-width:none;transition:width .16s ease}
+  .chart-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .chart-zoom-btn{width:30px;height:28px;border:1px solid rgba(120,140,180,.22);border-radius:8px;background:rgba(255,255,255,.68);color:#315da8;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+  .chart-zoom-btn.reset{width:auto;padding:0 8px;font-size:10.5px}
+  .chart-mode-note{font-size:10.5px;color:var(--dim);margin:-4px 0 10px;line-height:1.45}
   .legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;justify-content:space-between}
   .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);font-weight:600}
   .legend-item{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;padding:2px 4px;border-radius:6px;transition:opacity .15s}
@@ -247,8 +254,8 @@
   .table-modal-content table{font-size:14px;min-width:1000px}
   .table-modal-content thead th{padding:12px 13px}
   .table-modal-content tbody td{padding:11px 13px}
-  .chart-modal-content{display:flex;align-items:center;justify-content:center;padding:12px}
-  .chart-modal-content svg{width:100%;height:auto;max-height:100%}
+  .chart-modal-content{display:block;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+  .chart-modal-content svg{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0 auto;transition:width .16s ease}
 
   .recent-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .recent-intro h2{font-size:17px;font-weight:800;color:#1a2233;display:flex;align-items:center;gap:7px}
@@ -889,8 +896,6 @@
       </div>
       <div class="search-wrap"><input class="search-box" id="searchInput" type="text" placeholder="搜索：9500S / 9600M / 8e5v / 855 …" autocomplete="off"></div>
       <span class="search-hint" id="searchCount"></span>
-      <button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button>
-      <button class="btn btn-danger" id="clearBtn">清空</button>
     </div>
 
     <div class="template-row">
@@ -902,13 +907,17 @@
 
     <div class="card glass">
       <div class="card-title">指标图表 <small>选中后按数值排序对比；未选时预览当前筛选前 15 款</small></div>
+      <div class="chart-mode-tabs" id="chartModeTabs" aria-label="图表类型">
+        <button type="button" data-chart-mode="bar" class="active">柱状图</button>
+        <button type="button" data-chart-mode="radar">六维雷达图</button>
+      </div>
+      <div class="chart-mode-note" id="chartModeNote">柱状图最多对比 8 款处理器。</div>
       <div class="metric-tabs" id="metricTabs">
         <button data-metric="freq" class="active">最高主频</button>
         <button data-metric="tdp">功耗 TDP</button>
         <button data-metric="score">综合评分</button>
         <button data-metric="s">GB6 单核</button>
         <button data-metric="m">GB6 多核</button>
-        <button data-metric="scatter">频率-功耗散点</button>
       </div>
       <div id="chartWrap"></div>
       <div class="legend-row">
@@ -917,11 +926,16 @@
           <button class="legend-item" data-vendor="mediatek"><i style="background:var(--m)"></i> 天玑</button>
           <button class="legend-item" data-vendor="apple"><i style="background:var(--a)"></i> 苹果</button>
         </div>
-        <button class="zoom-btn" id="openChartModalBtn">⤢ 放大 / 横屏查看</button>
+        <div class="chart-tools" aria-label="图表缩放">
+          <button class="chart-zoom-btn" data-chart-zoom="out" title="缩小" aria-label="缩小">−</button>
+          <button class="chart-zoom-btn" data-chart-zoom="in" title="放大" aria-label="放大">＋</button>
+          <button class="chart-zoom-btn reset" data-chart-zoom="reset">重置</button>
+          <button class="zoom-btn" id="openChartModalBtn">⤢ 放大 / 横屏查看</button>
+        </div>
       </div>
     </div>
 
-    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
+    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span><button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button></div>
 
     <div class="card glass summary-card" id="summaryCard" style="display:none">
       <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
@@ -1050,19 +1064,6 @@
         <span class="setting-arrow">›</span>
       </div>
 
-      <div class="setting-card glass" id="openWechatSettings">
-        <div class="setting-left">
-          <div class="setting-icon">
-            <svg viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5l1.5-1.5A7 7 0 1 1 19 12a7 7 0 0 1-7 7H9z"/></svg>
-          </div>
-          <div class="setting-info">
-            <div class="setting-name">添加作者微信</div>
-            <div class="setting-desc">反馈问题、交流芯片数据</div>
-          </div>
-        </div>
-        <span class="setting-arrow">›</span>
-      </div>
-
       <div class="setting-card glass" id="openFeedbackSettings">
         <div class="setting-left">
           <div class="setting-icon">
@@ -1122,6 +1123,9 @@
   <div class="table-modal-bar">
     <div class="table-modal-title">图表 · 全屏 / 横屏</div>
     <div class="table-modal-actions">
+      <button class="modal-btn" data-chart-zoom="out">−</button>
+      <button class="modal-btn" data-chart-zoom="in">＋</button>
+      <button class="modal-btn" data-chart-zoom="reset">重置</button>
       <button class="modal-btn danger" id="closeChartModal">✕ 关闭</button>
     </div>
   </div>
@@ -1223,6 +1227,7 @@ const VENDOR_NAMES={qualcomm:"骁龙",mediatek:"天玑",apple:"苹果"};
 const TIER_NAMES={flagship:"旗舰","upper-mid":"次旗舰",mid:"中端",entry:"入门"};
 const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
+const MAX_RADAR_SELECT=3;
 
 const APP_VERSION="1.0.0（正式版）";
 const CHANGELOG=[
@@ -1232,14 +1237,14 @@ const CHANGELOG=[
     items:[
       "收录近三个月芯片发布数据，展示官方规格与第三方实测汇总",
       "支持按定位筛选、搜索、厂商与年份折叠选择处理器",
-      "支持最高主频、功耗 TDP、综合评分、GB6 单核/多核及频率-功耗散点图对比",
+      "支持柱状图与六维雷达图切换，提供多项性能指标对比",
       "支持芯片详情弹窗、自动对比结论与快速对比模板",
-      "支持分享对比链接，并记住上次选择与筛选条件",
+      "记住上次选择与筛选条件",
       "对比表格支持固定首列与表头排序",
       "新增深色模式，与背景主题合并设置，切换时提醒背景暂不生效",
-      "图表支持点击查看详情、图例隐藏厂商、全屏横屏查看",
+      "图表支持点击查看详情、图例隐藏厂商、缩放及全屏横屏查看",
       "提供品牌官网入口与数据纠错反馈",
-      "设置页内置「访问网站」「添加作者微信」，微信号支持一键复制"
+      "设置页提供访问网站与数据纠错反馈"
     ]
   }
 ];
@@ -1251,6 +1256,7 @@ let RECENT_CHIPS = [];
 let CHIPS = [];
 let selected=new Set();
 let currentTier="all", currentSearch="", currentMetric="freq";
+let chartMode="bar", chartZoom=1;
 let openVendor="qualcomm";
 let openYearByVendor={qualcomm:2026,mediatek:2026,apple:2026};
 let sortKey="score", sortDir="desc";
@@ -1267,6 +1273,8 @@ const compareTable=document.getElementById("compareTable");
 const modalCompareTable=document.getElementById("modalCompareTable");
 const chartWrap=document.getElementById("chartWrap");
 const metricTabs=document.getElementById("metricTabs");
+const chartModeTabs=document.getElementById("chartModeTabs");
+const chartModeNote=document.getElementById("chartModeNote");
 const statsBar=document.getElementById("statsBar");
 const vendorAccordion=document.getElementById("vendorAccordion");
 const tableModal=document.getElementById("tableModal");
@@ -1587,7 +1595,11 @@ function refreshAfterSelectionChange(){
 function toggleSelect(name){
   if(selected.has(name)) selected.delete(name);
   else{
-    if(selected.size>=MAX_SELECT){alert(`最多同时对比 ${MAX_SELECT} 款处理器`);return}
+    const limit=chartMode==="radar"?MAX_RADAR_SELECT:MAX_SELECT;
+    if(selected.size>=limit){
+      showToast(chartMode==="radar"?`六维雷达图最多选择 ${MAX_RADAR_SELECT} 款`:`最多同时对比 ${MAX_SELECT} 款处理器`);
+      return;
+    }
     selected.add(name);
   }
   document.querySelectorAll(".chip-card").forEach(card=>{
@@ -1597,37 +1609,38 @@ function toggleSelect(name){
 }
 function updateSelStat(){const el=document.getElementById("statSel");if(el)el.textContent=selected.size}
 
+function bindSelectionActions(){
+  const selectBtn=document.getElementById("selectVisibleBtn");
+  const clearBtn=document.getElementById("clearBtn");
+  if(selectBtn) selectBtn.onclick=()=>{
+    const list=filteredChips();
+    const limit=chartMode==="radar"?MAX_RADAR_SELECT:MAX_SELECT;
+    for(const c of list){if(selected.size>=limit)break;selected.add(c.name)}
+    document.querySelectorAll(".chip-card").forEach(card=>{if(selected.has(card.dataset.name))card.classList.add("sel")});
+    refreshAfterSelectionChange();
+  };
+  if(clearBtn) clearBtn.onclick=()=>{
+    selected.clear();
+    document.querySelectorAll(".chip-card").forEach(card=>card.classList.remove("sel"));
+    refreshAfterSelectionChange();
+  };
+}
+
 function renderSelectionBar(){
   if(!selected.size){
-    selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span>`;
+    selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span><button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button>`;
+    bindSelectionActions();
     return;
   }
   const chips=Array.from(selected).map(n=>CHIPS.find(c=>c.name===n)).filter(Boolean).sort((a,b)=>b.score-a.score);
   selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("")+
-    `<button class="btn btn-ghost" id="copyShareBtn">复制分享链接</button>`;
+    `<button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button>`;
+  bindSelectionActions();
   selectionBar.querySelectorAll(".x").forEach(x=>x.onclick=e=>{
     e.stopPropagation(); const name=x.dataset.name; selected.delete(name);
     document.querySelectorAll(".chip-card").forEach(card=>{if(card.dataset.name===name)card.classList.remove("sel")});
     refreshAfterSelectionChange();
   });
-  const shareBtn=document.getElementById("copyShareBtn");
-  if(shareBtn){
-    shareBtn.onclick=async ()=>{
-      const url=buildShareUrl();
-      try{
-        await navigator.clipboard.writeText(url);
-        showToast("分享链接已复制");
-      }catch(e){
-        const ta=document.createElement("textarea");
-        ta.value=url;
-        ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;";
-        document.body.appendChild(ta); ta.select();
-        try{ document.execCommand("copy"); showToast("分享链接已复制"); }
-        catch(_){ showToast("复制失败，请手动复制地址栏链接"); }
-        ta.remove();
-      }
-    };
-  }
 }
 
 function renderSummary(){
@@ -1675,15 +1688,29 @@ function chartColors(){
 }
 
 function renderChart(){
-  currentMetric==="scatter"?renderScatter():renderBarChart();
+  if(chartMode==="radar") renderRadarChart();
+  else renderBarChart();
   syncChartModal();
+  applyChartZoom();
 }
 function syncChartModal(){
   if(chartModal.classList.contains("show")){
     chartModalWrap.innerHTML=chartWrap.innerHTML;
+    applyChartZoom();
   }
 }
-
+function applyChartZoom(){
+  [chartWrap,chartModalWrap].forEach(wrap=>{
+    const svg=wrap.querySelector("svg");
+    if(svg) svg.style.width=`${Math.round(chartZoom*100)}%`;
+  });
+}
+function changeChartZoom(action){
+  if(action==="in") chartZoom=Math.min(1.8,Math.round((chartZoom+0.1)*10)/10);
+  else if(action==="out") chartZoom=Math.max(0.7,Math.round((chartZoom-0.1)*10)/10);
+  else chartZoom=1;
+  applyChartZoom();
+}
 function renderBarChart(){
   const metric=currentMetric,meta=METRIC_META[metric],has=selected.size>0;
   let chips=has?CHIPS.filter(c=>selected.has(c.name)):filteredChips().slice(0,15);
@@ -1711,33 +1738,72 @@ function renderBarChart(){
   });
   svg+=`</svg>`; chartWrap.innerHTML=svg;
 }
-
-function renderScatter(){
-  const W=960,H=480,pad={l:60,r:32,t:42,b:50},plotW=W-pad.l-pad.r,plotH=H-pad.t-pad.b;
-  const xMin=1.5,xMax=10,yMin=0.5,yMax=5.5;
-  const x=v=>pad.l+(v-xMin)/(xMax-xMin)*plotW, y=v=>pad.t+plotH-(v-yMin)/(yMax-yMin)*plotH;
+function radarDimensions(c){
+  const processMatch=String(c.p||"").match(/\d+(?:\.\d+)?/);
+  const nm=processMatch?Number(processMatch[0]):NaN;
+  const clamp=v=>Math.max(0,Math.min(100,v));
+  return [
+    c.s!=null?clamp(Number(c.s)/4500*100):null,
+    c.m!=null?clamp(Number(c.m)/13000*100):null,
+    c.f!=null?clamp(Number(c.f)/5*100):null,
+    Number.isFinite(nm)?clamp((45-nm)/43*100):null,
+    c.tdp!=null?clamp((10-Number(c.tdp))/8*100):null,
+    c.score!=null?clamp(Number(c.score)):null
+  ];
+}
+function renderRadarChart(){
+  const W=620,H=470,cx=310,cy=226,R=145;
+  const axes=["CPU 单核","CPU 多核","最高主频","制程工艺","TDP 控制","综合评分"];
+  const colors=["#3b82f6","#10a981","#f08b36"];
   const col=chartColors();
+  const chips=Array.from(selected).map(name=>CHIPS.find(c=>c.name===name)).filter(c=>c&&!hiddenVendors.has(c.v));
+  if(!chips.length){
+    chartWrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><text x="${cx}" y="${cy}" text-anchor="middle" fill="${col.sub}" font-size="15">请选择 1–3 款处理器查看六维对比</text></svg>`;
+    return;
+  }
   let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
-  for(let i=0;i<=5;i++){const gv=yMin+(yMax-yMin)*i/5,yy=y(gv);svg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="${col.grid}"/><text x="${pad.l-9}" y="${yy+4}" text-anchor="end" fill="${col.sub}" font-size="10.5">${gv.toFixed(1)}</text>`}
-  for(let i=0;i<=6;i++){const gv=xMin+(xMax-xMin)*i/6,xx=x(gv);svg+=`<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t+plotH}" stroke="${col.grid2}"/><text x="${xx}" y="${pad.t+plotH+18}" text-anchor="middle" fill="${col.sub}" font-size="10.5">${gv.toFixed(1)}</text>`}
-  const qx=x(5),qy=y(3);
-  svg+=`<line x1="${qx}" y1="${pad.t}" x2="${qx}" y2="${pad.t+plotH}" stroke="${col.axis}" stroke-dasharray="5 5"/><line x1="${pad.l}" y1="${qy}" x2="${W-pad.r}" y2="${qy}" stroke="${col.axis}" stroke-dasharray="5 5"/>`;
-  svg+=`<text x="${pad.l+plotW/2}" y="${H-12}" text-anchor="middle" fill="${col.sub}" font-size="11.5" font-weight="700">功耗 TDP (W) →</text>`;
-  svg+=`<text x="16" y="${pad.t+plotH/2}" text-anchor="middle" fill="${col.sub}" font-size="11.5" font-weight="700" transform="rotate(-90 16 ${pad.t+plotH/2})">最高主频 (GHz) →</text>`;
-  CHIPS.forEach(c=>{
-    if(c.tdp==null)return;
-    if(hiddenVendors.has(c.v))return;
-    const cx=x(c.tdp),cy=y(c.f);
-    if(cx<pad.l-2||cx>W-pad.r+2||cy<pad.t-2||cy>pad.t+plotH+2)return;
-    if(selected.has(c.name))return;
-    svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="${VENDOR_COLORS[c.v]}" opacity="0.22" data-name="${escapeHtml(c.name)}" style="cursor:pointer"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`;
+  for(const level of [25,50,75,100]){
+    const pts=axes.map((_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `${(cx+Math.cos(a)*R*level/100).toFixed(1)},${(cy+Math.sin(a)*R*level/100).toFixed(1)}`}).join(" ");
+    svg+=`<polygon points="${pts}" fill="none" stroke="${col.grid}" stroke-width="1"/>`;
+  }
+  axes.forEach((label,i)=>{
+    const a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
+    svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col.grid2}"/>`;
+    const lx=cx+Math.cos(a)*(R+31),ly=cy+Math.sin(a)*(R+31)+4;
+    svg+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${col.label}" font-size="12" font-weight="700">${label}</text>`;
   });
-  CHIPS.filter(c=>selected.has(c.name)&&c.tdp!=null&&!hiddenVendors.has(c.v)).forEach(c=>{
-    const cx=x(c.tdp),cy=y(c.f);
-    svg+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${VENDOR_COLORS[c.v]}" stroke="#fff" stroke-width="2" data-name="${escapeHtml(c.name)}" style="cursor:pointer"><title>${escapeHtml(c.name)} · ${c.f}GHz · ${c.tdp}W</title></circle>`;
-    svg+=`<text x="${cx.toFixed(1)}" y="${(cy-11).toFixed(1)}" text-anchor="middle" fill="${col.value}" font-size="10.5" font-weight="800" paint-order="stroke" stroke="${col.labelStroke}" stroke-width="3.4">${escapeHtml(c.name.replace("骁龙 ","").replace("天玑 ","").replace("苹果 ",""))}</text>`;
+  [25,50,75,100].forEach(v=>svg+=`<text x="${cx+5}" y="${cy-R*v/100+4}" fill="${col.dim}" font-size="9">${v}</text>`);
+  chips.forEach((chip,index)=>{
+    const vals=radarDimensions(chip),color=colors[index%colors.length];
+    let segments=[],current=[];
+    vals.forEach((v,i)=>{
+      if(v==null){if(current.length)segments.push(current);current=[];return;}
+      const a=-Math.PI/2+i*Math.PI/3;
+      current.push([cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100,i,v]);
+    });
+    if(current.length)segments.push(current);
+    const allPresent=vals.every(v=>v!=null);
+    if(allPresent){
+      const pts=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `${(cx+Math.cos(a)*R*v/100).toFixed(1)},${(cy+Math.sin(a)*R*v/100).toFixed(1)}`}).join(" ");
+      svg+=`<polygon points="${pts}" fill="${color}" fill-opacity=".13" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    }else{
+      segments.forEach(seg=>{
+        if(seg.length>1)svg+=`<polyline points="${seg.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`;
+      });
+    }
+    vals.forEach((v,i)=>{
+      if(v==null)return;
+      const a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*R*v/100,y=cy+Math.sin(a)*R*v/100;
+      svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${color}" stroke="#fff" stroke-width="1.5" data-name="${escapeHtml(chip.name)}" style="cursor:pointer"><title>${escapeHtml(chip.name)} · ${axes[i]}：${Math.round(v)} 分</title></circle>`;
+    });
   });
-  svg+=`</svg>`; chartWrap.innerHTML=svg;
+  const legendStart=Math.max(16,310-chips.length*92);
+  chips.forEach((chip,i)=>{
+    const x=legendStart+i*184,color=colors[i%colors.length];
+    svg+=`<circle cx="${x}" cy="430" r="5" fill="${color}"/><text x="${x+10}" y="434" fill="${col.label}" font-size="11" font-weight="700">${escapeHtml(truncate(chip.name,19))}</text>`;
+  });
+  svg+=`<text x="310" y="458" text-anchor="middle" fill="${col.dim}" font-size="9.5">百分制参考分；缺失维度不绘制。制程 / TDP 数值越低，得分越高。</text></svg>`;
+  chartWrap.innerHTML=svg;
 }
 
 const SORT_GETTERS={
@@ -1879,6 +1945,25 @@ searchInput.addEventListener("input",()=>{
   applyFilterAndRender(true);
   if(!selected.size)renderChart();
 });
+chartModeTabs.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-chart-mode]");if(!btn)return;
+  const next=btn.dataset.chartMode;
+  if(next==="radar" && selected.size>MAX_RADAR_SELECT){
+    showToast(`六维雷达图最多选择 ${MAX_RADAR_SELECT} 款，请先取消多余芯片`);
+    return;
+  }
+  chartMode=next;
+  chartModeTabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+  metricTabs.style.display=chartMode==="bar"?"flex":"none";
+  chartModeNote.textContent=chartMode==="radar"
+    ?"六维雷达图最多对比 3 款；按现有数据计算百分制参考分，缺失数据不补值。"
+    :"柱状图最多对比 8 款处理器。";
+  renderChart();
+});
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-chart-zoom]");if(!btn)return;
+  changeChartZoom(btn.dataset.chartZoom);
+});
 metricTabs.addEventListener("click",e=>{
   const btn=e.target.closest("button");if(!btn)return;
   metricTabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
@@ -1886,18 +1971,6 @@ metricTabs.addEventListener("click",e=>{
   saveFilters();
   renderChart();
 });
-document.getElementById("selectVisibleBtn").onclick=()=>{
-  const list=filteredChips();
-  for(const c of list){if(selected.size>=MAX_SELECT)break;selected.add(c.name)}
-  document.querySelectorAll(".chip-card").forEach(card=>{if(selected.has(card.dataset.name))card.classList.add("sel")});
-  refreshAfterSelectionChange();
-};
-document.getElementById("clearBtn").onclick=()=>{
-  selected.clear();
-  document.querySelectorAll(".chip-card").forEach(card=>card.classList.remove("sel"));
-  refreshAfterSelectionChange();
-};
-
 document.querySelector(".template-row").addEventListener("click",e=>{
   const btn=e.target.closest(".template-btn");
   if(!btn)return;
@@ -1918,7 +1991,8 @@ function applyTemplate(type){
     picks=[...q,...m];
   }
   selected.clear();
-  picks.forEach(c=>{ if(selected.size<MAX_SELECT) selected.add(c.name); });
+  const limit=chartMode==="radar"?MAX_RADAR_SELECT:MAX_SELECT;
+  picks.forEach(c=>{ if(selected.size<limit) selected.add(c.name); });
   document.querySelectorAll(".chip-card").forEach(card=>{
     card.classList.toggle("sel", selected.has(card.dataset.name));
   });
@@ -1938,6 +2012,7 @@ legendBar.addEventListener("click",e=>{
 function openChartModal(){
   chartModalWrap.innerHTML=chartWrap.innerHTML;
   chartModal.classList.add("show");
+  applyChartZoom();
   updateBodyScrollLock();
   if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{});
 }
@@ -2267,9 +2342,6 @@ wechatClose.addEventListener("click",e=>{
 wechatModal.addEventListener("click",e=>{
   if(e.target===wechatModal)closeWechatModal();
 });
-document.getElementById("openWechatSettings").addEventListener("click",()=>{
-  openWechatModal();
-});
 document.getElementById("openFeedbackSettings").addEventListener("click",()=>{
   openWechatModal("复制微信号后，添加好友并备注「芯片纠错」，感谢反馈。");
 });
@@ -2453,7 +2525,7 @@ function initPreferences(){
   }catch(e){}
   const validTiers=["all","flagship","upper-mid","mid","entry"];
   if(!validTiers.includes(currentTier)) currentTier="all";
-  const validMetrics=["freq","tdp","score","s","m","scatter"];
+  const validMetrics=["freq","tdp","score","s","m"];
   if(!validMetrics.includes(currentMetric)) currentMetric="freq";
 
   tierFilter.querySelectorAll(".chip-btn").forEach(b=>b.classList.toggle("active", b.dataset.tier===currentTier));

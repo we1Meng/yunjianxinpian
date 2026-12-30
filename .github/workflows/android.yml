@@ -34,9 +34,11 @@ jobs:
           npm init -y
           npm install @capacitor/core@6.2.1 @capacitor/android@6.2.1
           npm install --save-dev @capacitor/cli@6.2.1
+
           mkdir -p www
           cp index.html www/index.html
           cp chips.json www/chips.json
+
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.chipcompare.app",
@@ -49,67 +51,75 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
       - name: Create custom Android MainActivity
         run: |
           mkdir -p android/app/src/main/java/com/chipcompare/app
+
           cat > android/app/src/main/java/com/chipcompare/app/MainActivity.java <<'EOF'
           package com.chipcompare.app;
 
           import android.os.Bundle;
+          import android.content.SharedPreferences;
           import android.graphics.Color;
           import android.graphics.Typeface;
           import android.graphics.drawable.GradientDrawable;
           import android.view.Gravity;
-          import android.view.View;
           import android.view.Window;
           import android.view.WindowManager;
           import android.widget.LinearLayout;
           import android.widget.TextView;
           import android.webkit.WebView;
           import android.app.Dialog;
+
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
 
-              private boolean wasInBackground = false;
+              private static final String VERSION = "V1.0.0";
+              private static final String PREF_NAME = "version_dialog";
+              private static final String KEY_VERSION = "shown_version";
 
               @Override
-              public void onStop() {
-                  super.onStop();
-                  if (getBridge() != null) {
-                      WebView webView = getBridge().getWebView();
-                      webView.onPause();
-                      webView.pauseTimers();
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  SharedPreferences prefs =
+                      getSharedPreferences(PREF_NAME, MODE_PRIVATE);
+
+                  String shownVersion =
+                      prefs.getString(KEY_VERSION, "");
+
+                  if (!VERSION.equals(shownVersion)) {
+                      showVersionDialog();
                   }
-                  wasInBackground = true;
               }
 
               @Override
               public void onStart() {
                   super.onStart();
 
-                  if (wasInBackground) {
-                      wasInBackground = false;
-
-                      if (getBridge() != null) {
-                          WebView webView = getBridge().getWebView();
-                          webView.resumeTimers();
-                          webView.onResume();
-                          webView.reload();
-                      }
-
-                      showVersionDialog();
+                  if (getBridge() != null) {
+                      WebView webView = getBridge().getWebView();
+                      webView.resumeTimers();
+                      webView.onResume();
                   }
               }
 
               @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  showVersionDialog();
+              public void onStop() {
+                  if (getBridge() != null) {
+                      WebView webView = getBridge().getWebView();
+                      webView.onPause();
+                      webView.pauseTimers();
+                  }
+
+                  super.onStop();
               }
 
               private int dp(float value) {
-                  return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+                  return (int) (value *
+                      getResources().getDisplayMetrics().density + 0.5f);
               }
 
               private GradientDrawable shape(int color, int radius) {
@@ -136,11 +146,13 @@ jobs:
                   card.addView(title);
 
                   TextView version = new TextView(this);
-                  version.setText("当前版本：V1.0.0");
+                  version.setText("当前版本：" + VERSION);
                   version.setTextSize(14);
                   version.setTextColor(Color.rgb(43, 125, 103));
                   version.setPadding(dp(12), dp(9), dp(12), dp(9));
-                  version.setBackground(shape(Color.rgb(226, 239, 230), 10));
+                  version.setBackground(
+                      shape(Color.rgb(226, 239, 230), 10)
+                  );
 
                   LinearLayout.LayoutParams versionParams =
                       new LinearLayout.LayoutParams(-2, -2);
@@ -174,7 +186,9 @@ jobs:
                   button.setGravity(Gravity.CENTER);
                   button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
                   button.setPadding(dp(25), dp(12), dp(25), dp(12));
-                  button.setBackground(shape(Color.rgb(48, 145, 117), 24));
+                  button.setBackground(
+                      shape(Color.rgb(48, 145, 117), 24)
+                  );
 
                   LinearLayout.LayoutParams buttonParams =
                       new LinearLayout.LayoutParams(-1, -2);
@@ -184,16 +198,34 @@ jobs:
                   dialog.setContentView(card);
                   dialog.setCancelable(false);
 
-                  button.setOnClickListener(v -> dialog.dismiss());
+                  button.setOnClickListener(v -> {
+                      getSharedPreferences(PREF_NAME, MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_VERSION, VERSION)
+                          .apply();
+
+                      dialog.dismiss();
+                  });
 
                   Window window = dialog.getWindow();
                   if (window != null) {
-                      window.setBackgroundDrawableResource(android.R.color.transparent);
-                      window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-                      WindowManager.LayoutParams params = window.getAttributes();
-                      params.width = getResources().getDisplayMetrics().widthPixels
+                      window.setBackgroundDrawableResource(
+                          android.R.color.transparent
+                      );
+                      window.addFlags(
+                          WindowManager.LayoutParams.FLAG_DIM_BEHIND
+                      );
+
+                      WindowManager.LayoutParams params =
+                          window.getAttributes();
+
+                      params.width =
+                          getResources().getDisplayMetrics().widthPixels
                           - dp(48);
-                      params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+
+                      params.height =
+                          WindowManager.LayoutParams.WRAP_CONTENT;
+
                       params.dimAmount = 0.55f;
                       window.setAttributes(params);
                   }
@@ -202,15 +234,14 @@ jobs:
 
                   if (dialog.getWindow() != null) {
                       dialog.getWindow().setLayout(
-                          getResources().getDisplayMetrics().widthPixels - dp(48),
+                          getResources().getDisplayMetrics().widthPixels
+                          - dp(48),
                           WindowManager.LayoutParams.WRAP_CONTENT
                       );
                   }
               }
           }
           EOF
-
-                      
 
       - name: Build APK
         run: |

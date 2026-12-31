@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -80,6 +81,7 @@ jobs:
               private boolean bridgeInstalled = false;
               private boolean webViewPrepared = false;
               private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
               private final Runnable bridgeRetry = new Runnable() {
                   @Override public void run() {
                       if (isFinishing() || isDestroyed()) return;
@@ -87,12 +89,13 @@ jobs:
                       if (!bridgeInstalled) mainHandler.postDelayed(this, 150L);
                   }
               };
+
               private final Runnable revealFallback = new Runnable() {
                   @Override public void run() {
                       if (contentRevealed || isFinishing() || isDestroyed()) return;
                       WebView webView = getAppWebView();
                       if (webView == null) {
-                          mainHandler.postDelayed(this, 250L);
+                          mainHandler.postDelayed(this, 100L);
                           return;
                       }
                       revealContent();
@@ -101,14 +104,21 @@ jobs:
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
-                  getWindow().setBackgroundDrawable(new StartupSplashDrawable(getResources().getDisplayMetrics().density));
+                  getWindow().setBackgroundDrawable(
+                      new StartupSplashDrawable(getResources().getDisplayMetrics().density)
+                  );
                   super.onCreate(savedInstanceState);
+
                   mainHandler.post(bridgeRetry);
-                  mainHandler.postDelayed(revealFallback, 8000L);
+
+                  // 冷启动开屏计时：2 秒
+                  mainHandler.postDelayed(revealFallback, 2000L);
               }
 
               private static final class StartupSplashDrawable extends Drawable {
-                  private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
+                  private final Paint paint = new Paint(
+                      Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG
+                  );
                   private int alpha = 0;
                   private float scale = 0.90f;
                   private final float density;
@@ -117,55 +127,110 @@ jobs:
                       this.density = density;
                       paint.setColor(Color.WHITE);
                       paint.setTextAlign(Paint.Align.CENTER);
-                      paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                      paint.setTypeface(
+                          Typeface.create("sans-serif-medium", Typeface.BOLD)
+                      );
                       paint.setTextSize(23f * density);
+
                       ValueAnimator entrance = ValueAnimator.ofFloat(0f, 1f);
-                      entrance.setDuration(760L);
+                      entrance.setDuration(1500L);
                       entrance.setInterpolator(new DecelerateInterpolator());
+
                       entrance.addUpdateListener(animator -> {
                           float progress = (Float) animator.getAnimatedValue();
                           alpha = Math.round(progress * 255f);
                           scale = 0.90f + 0.10f * progress;
                           invalidateSelf();
                       });
+
                       entrance.start();
                   }
 
                   @Override public void draw(Canvas canvas) {
                       canvas.drawColor(Color.BLACK);
+
                       Rect bounds = getBounds();
                       float cx = bounds.exactCenterX();
                       float cy = bounds.exactCenterY();
+
                       paint.setAlpha(alpha);
+
                       canvas.save();
                       canvas.scale(scale, scale, cx, cy);
-                      float w = 25f * density, h = 25f * density, radius = 5f * density;
+
+                      float w = 25f * density;
+                      float h = 25f * density;
+                      float radius = 5f * density;
+
                       Paint.Style oldStyle = paint.getStyle();
                       float oldWidth = paint.getStrokeWidth();
+
                       paint.setStyle(Paint.Style.STROKE);
                       paint.setStrokeWidth(1.8f * density);
-                      canvas.drawRoundRect(cx-w/2f, cy-42f*density, cx+w/2f, cy-42f*density+h, radius, radius, paint);
-                      for (int n=-1; n<=1; n++) {
-                          float x = cx + n*7f*density;
-                          canvas.drawLine(x, cy-47f*density, x, cy-42f*density, paint);
-                          canvas.drawLine(x, cy-17f*density, x, cy-12f*density, paint);
+
+                      canvas.drawRoundRect(
+                          cx - w / 2f,
+                          cy - 42f * density,
+                          cx + w / 2f,
+                          cy - 42f * density + h,
+                          radius,
+                          radius,
+                          paint
+                      );
+
+                      for (int n = -1; n <= 1; n++) {
+                          float x = cx + n * 7f * density;
+                          canvas.drawLine(
+                              x, cy - 47f * density,
+                              x, cy - 42f * density,
+                              paint
+                          );
+                          canvas.drawLine(
+                              x, cy - 17f * density,
+                              x, cy - 12f * density,
+                              paint
+                          );
                       }
+
                       paint.setStyle(Paint.Style.FILL);
-                      canvas.drawCircle(cx, cy-29.5f*density, 2.2f*density, paint);
+                      canvas.drawCircle(
+                          cx,
+                          cy - 29.5f * density,
+                          2.2f * density,
+                          paint
+                      );
+
                       paint.setStyle(oldStyle);
                       paint.setStrokeWidth(oldWidth);
                       paint.setTextAlign(Paint.Align.CENTER);
-                      paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-                      paint.setTextSize(23f*density);
+                      paint.setTypeface(
+                          Typeface.create("sans-serif-medium", Typeface.BOLD)
+                      );
+                      paint.setTextSize(23f * density);
+
                       Paint.FontMetrics metrics = paint.getFontMetrics();
-                      float baseline = cy + 17f*density - (metrics.ascent + metrics.descent)/2f;
+                      float baseline = cy + 17f * density
+                          - (metrics.ascent + metrics.descent) / 2f;
+
                       canvas.drawText("云间芯片", cx, baseline, paint);
                       canvas.restore();
                   }
 
-                  @Override public void setAlpha(int value) { alpha = value; invalidateSelf(); }
-                  @Override public void setColorFilter(android.graphics.ColorFilter filter) { paint.setColorFilter(filter); invalidateSelf(); }
-                  @Override public int getOpacity() { return android.graphics.PixelFormat.OPAQUE; }
+                  @Override public void setAlpha(int value) {
+                      alpha = value;
+                      invalidateSelf();
+                  }
+
+                  @Override public void setColorFilter(
+                      android.graphics.ColorFilter filter
+                  ) {
+                      paint.setColorFilter(filter);
+                      invalidateSelf();
+                  }
+
+                  @Override public int getOpacity() {
+                      return android.graphics.PixelFormat.OPAQUE;
+                  }
               }
 
               private WebView getAppWebView() {
@@ -176,40 +241,61 @@ jobs:
               private void installDeviceInfoBridge() {
                   WebView webView = getAppWebView();
                   if (webView == null) return;
+
                   if (!webViewPrepared && !contentRevealed) {
                       webViewPrepared = true;
                       webView.setBackgroundColor(Color.TRANSPARENT);
                       webView.setAlpha(0f);
                   }
+
                   if (!bridgeInstalled) {
-                      webView.addJavascriptInterface(new DeviceInfoBridge(this), "AndroidDeviceInfo");
+                      webView.addJavascriptInterface(
+                          new DeviceInfoBridge(this),
+                          "AndroidDeviceInfo"
+                      );
                       bridgeInstalled = true;
+
+                      // 通知网页端：原生设备信息桥接已就绪
+                      webView.post(() -> webView.evaluateJavascript(
+                          "if(window.onAndroidDeviceInfoReady){window.onAndroidDeviceInfoReady();}",
+                          null
+                      ));
                   }
               }
 
               private void revealContent() {
                   mainHandler.post(() -> {
                       if (contentRevealed || isFinishing() || isDestroyed()) return;
+
                       WebView webView = getAppWebView();
                       if (webView == null) {
-                          mainHandler.postDelayed(this::revealContent, 150L);
+                          mainHandler.postDelayed(this::revealContent, 100L);
                           return;
                       }
+
                       if (!webViewPrepared) {
                           webViewPrepared = true;
                           webView.setBackgroundColor(Color.TRANSPARENT);
                           webView.setAlpha(0f);
                       }
+
                       contentRevealed = true;
+
                       mainHandler.removeCallbacks(revealFallback);
                       mainHandler.removeCallbacks(bridgeRetry);
-                      webView.animate().alpha(1f).setDuration(360L).start();
+
+                      webView.animate()
+                          .alpha(1f)
+                          .setDuration(300L)
+                          .start();
                   });
               }
 
               @Override public void onStart() {
                   super.onStart();
+
                   mainHandler.post(bridgeRetry);
+
                   WebView webView = getAppWebView();
                   if (webView != null) {
                       webView.resumeTimers();
@@ -234,10 +320,21 @@ jobs:
 
               public static class DeviceInfoBridge {
                   private final MainActivity activity;
-                  DeviceInfoBridge(MainActivity activity) { this.activity = activity; }
-                  @JavascriptInterface public void onAppReady() { activity.revealContent(); }
-                  @JavascriptInterface public String getSocModel() {
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return Build.SOC_MODEL == null ? "" : Build.SOC_MODEL;
+
+                  DeviceInfoBridge(MainActivity activity) {
+                      this.activity = activity;
+                  }
+
+                  @JavascriptInterface
+                  public void onAppReady() {
+                      // 不提前结束开屏，由 2 秒计时统一控制
+                  }
+
+                  @JavascriptInterface
+                  public String getSocModel() {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                          return Build.SOC_MODEL == null ? "" : Build.SOC_MODEL;
+                      }
                       return "";
                   }
               }

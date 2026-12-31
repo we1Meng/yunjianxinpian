@@ -332,10 +332,26 @@ jobs:
 
                   @JavascriptInterface
                   public String getSocModel() {
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                          return Build.SOC_MODEL == null ? "" : Build.SOC_MODEL;
+                      StringBuilder result = new StringBuilder();
+
+                      String[] values = {
+                          Build.SOC_MODEL,
+                          Build.HARDWARE,
+                          Build.BOARD,
+                          Build.DEVICE,
+                          Build.PRODUCT
+                      };
+
+                      for (String value : values) {
+                          if (value != null && !value.trim().isEmpty()) {
+                              if (result.length() > 0) {
+                                  result.append("|");
+                              }
+                              result.append(value.trim());
+                          }
                       }
-                      return "";
+
+                      return result.toString();
                   }
               }
           }

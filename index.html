@@ -336,7 +336,7 @@
   }
   .island-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .island-btn span{font-size:9.5px;font-weight:750;letter-spacing:.2px;line-height:1.2}
-  .island-btn.active{color:#1d4ed8}
+  .island-btn.active{color:#1d4ed8;background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.24)}
   .island-btn:active{transform:scale(.96)}
   body[data-mode="dark"] .island-btn{color:#b8c5da}
   body[data-mode="dark"] .island-btn.active{color:#93c5fd}
@@ -551,6 +551,35 @@
   .archive-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
   .archive-controls input,.archive-controls select{width:100%;min-width:0;border:1px solid rgba(130,150,190,.28);border-radius:11px;padding:10px;background:rgba(255,255,255,.72);color:var(--text);font-size:12px}
   .archive-results{display:flex;flex-direction:column;gap:12px}
+
+  /* 历代档案：现代化底部选择面板 */
+  .archive-controls{grid-template-columns:1fr 1fr;align-items:stretch}
+  .archive-picker-trigger{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:58px;padding:9px 36px 9px 12px;border:1px solid rgba(120,145,190,.2);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(239,245,255,.72));color:var(--text);text-align:left;box-shadow:0 3px 12px rgba(55,80,130,.06)}
+  .archive-picker-trigger:active{transform:scale(.985)}
+  .picker-caption{font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.3px}
+  .archive-picker-trigger strong{font-size:13px;font-weight:800;color:var(--text)}
+  .picker-chevron{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:19px;color:#7290bd}
+  .archive-controls select[hidden]{display:none!important}
+  .archive-picker-backdrop{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(13,24,43,.34);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+  .archive-picker-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+  .archive-picker-sheet{width:min(480px,100%);max-height:min(72vh,620px);display:flex;flex-direction:column;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));border:1px solid rgba(255,255,255,.72);border-radius:25px;background:linear-gradient(160deg,rgba(250,252,255,.98),rgba(235,242,253,.97));box-shadow:0 18px 60px rgba(15,35,70,.24);transform:translateY(22px);transition:transform .24s cubic-bezier(.2,.75,.25,1);overflow:hidden}
+  .archive-picker-backdrop.show .archive-picker-sheet{transform:translateY(0)}
+  .archive-picker-handle{width:38px;height:4px;border-radius:99px;background:rgba(105,125,160,.3);margin:0 auto 13px}
+  .archive-picker-head{display:flex;align-items:center;justify-content:space-between;padding:0 1px 12px;border-bottom:1px solid rgba(130,150,190,.18)}
+  .archive-picker-head h3{font-size:18px;font-weight:850;margin-top:2px;color:#1b2940}
+  .archive-picker-head button{width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,140,175,.12);color:#60718d;font-size:15px}
+  .archive-picker-options{overflow:auto;overscroll-behavior:contain;padding:10px 0 2px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;-webkit-overflow-scrolling:touch}
+  .archive-picker-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:10px 12px;border:1px solid rgba(125,148,188,.18);border-radius:13px;background:rgba(255,255,255,.72);color:#34445f;text-align:left;font-size:13px;font-weight:750}
+  .archive-picker-option.active{border-color:rgba(59,130,246,.5);background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.12));color:#1d4ed8}
+  .archive-picker-option .option-check{font-size:14px;color:#2563eb}
+  body[data-mode="dark"] .archive-picker-sheet{background:linear-gradient(160deg,rgba(35,48,70,.99),rgba(25,36,55,.99));border-color:rgba(255,255,255,.12)}
+  body[data-mode="dark"] .archive-picker-head h3{color:#eef4ff}
+  body[data-mode="dark"] .archive-picker-option{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#d6e0f0}
+  body[data-mode="dark"] .archive-picker-option.active{background:rgba(59,130,246,.22);color:#a9c9ff;border-color:rgba(100,160,255,.5)}
+  body[data-mode="dark"] .archive-picker-trigger{background:linear-gradient(145deg,rgba(43,58,82,.95),rgba(32,45,67,.95));border-color:rgba(255,255,255,.1)}
+  body[data-mode="dark"] .archive-picker-trigger strong{color:#e4edfb}
+  @media(max-width:360px){.archive-picker-options{grid-template-columns:1fr}.archive-picker-sheet{max-height:78vh}}
+
   .archive-group{padding:13px;border-radius:15px}
   .archive-group-title{font-size:13px;font-weight:850;margin-bottom:9px}
   .archive-chip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid rgba(130,150,190,.18);border-radius:10px;padding:9px 10px;margin-top:6px;background:rgba(255,255,255,.48);color:var(--text);font-size:12px}
@@ -919,7 +948,8 @@
     transition:opacity .22s ease,transform .22s ease,background .22s ease,box-shadow .22s ease;
   }
   .floating-island .island-btn{touch-action:manipulation;position:relative;z-index:2}
-  body.island-hidden .floating-island{
+  body.island-hidden .floating-island,
+  body.island-modal-open .floating-island{
     opacity:0;
     transform:translate3d(0,16px,0) scale(.88)!important;
     pointer-events:none;
@@ -975,8 +1005,13 @@
     background:linear-gradient(145deg,rgba(57,72,100,.68),rgba(30,42,64,.5))!important;
     border-color:rgba(255,255,255,.24)!important;
     box-shadow:0 12px 34px rgba(0,0,0,.3),inset 1px 1px 2px rgba(255,255,255,.24)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(190%)!important;
+    backdrop-filter:blur(24px) saturate(190%)!important;
   }
-  .view-section.island-swipe-preview{display:block!important}
+  body[data-performance="standard"].liquid-glass-high .floating-island{isolation:isolate;}
+  body[data-performance="balanced"] .floating-island,
+  body[data-performance="smooth"] .floating-island{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+
   @media(prefers-reduced-motion:reduce){
     body.island-hidden .floating-island{transition:none}
   }
@@ -1123,8 +1158,10 @@
         <button class="archive-mode-btn" data-archive-mode="year">按年份查看</button>
       </div>
       <div class="archive-controls">
-        <select id="archiveBrandSelect" aria-label="选择品牌"><option value="all">全部品牌</option></select>
-        <select id="archiveYearSelect" aria-label="选择年份"><option value="all">全部年份</option></select>
+        <button type="button" class="archive-picker-trigger" id="archiveBrandTrigger" data-picker="brand"><span class="picker-caption">芯片品牌</span><strong id="archiveBrandValue">全部品牌</strong><span class="picker-chevron">⌄</span></button>
+        <button type="button" class="archive-picker-trigger" id="archiveYearTrigger" data-picker="year"><span class="picker-caption">发布年份</span><strong id="archiveYearValue">全部年份</strong><span class="picker-chevron">⌄</span></button>
+        <select id="archiveBrandSelect" aria-label="选择品牌" hidden><option value="all">全部品牌</option></select>
+        <select id="archiveYearSelect" aria-label="选择年份" hidden><option value="all">全部年份</option></select>
         <input id="archiveSearch" type="search" placeholder="搜索芯片型号" autocomplete="off">
       </div>
       <div class="archive-results" id="archiveResults"><div class="empty-state">正在加载芯片档案…</div></div>
@@ -1190,7 +1227,7 @@
             <div class="setting-desc">查看版本号与更新内容</div>
           </div>
         </div>
-        <span class="setting-right" id="settingVersionText">1.0.0（正式版）</span>
+        <span class="setting-right" id="settingVersionText">1.3.1（正式版）</span>
         <span class="setting-arrow">›</span>
       </div>
     </div>
@@ -1334,6 +1371,14 @@
   </div>
 </div>
 
+<div class="archive-picker-backdrop" id="archivePickerBackdrop" aria-hidden="true">
+  <section class="archive-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="archivePickerTitle">
+    <div class="archive-picker-handle"></div>
+    <div class="archive-picker-head"><div><span class="picker-caption">历代芯片档案</span><h3 id="archivePickerTitle">选择品牌</h3></div><button type="button" id="archivePickerClose" aria-label="关闭">✕</button></div>
+    <div class="archive-picker-options" id="archivePickerOptions"></div>
+  </section>
+</div>
+
 <div class="bg-modal" id="versionModal">
   <div class="bg-modal-card version-modal-card">
     <button class="bg-close" id="versionClose">✕</button>
@@ -1384,8 +1429,19 @@ const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
 const MAX_RADAR_SELECT=3;
 
-const APP_VERSION="1.3.0（正式版）";
+const APP_VERSION="1.3.1（正式版）";
 const CHANGELOG=[
+  {
+    version:"1.3.1（正式版）",
+    date:"2026-12-31",
+    items:[
+      "优化底部浮岛拖动操作：手指拖到对应模块后松开，即可切换到该模块",
+      "恢复高画质完整液态玻璃效果；均衡与流畅模式继续完全关闭液态玻璃",
+      "调整页面纵向滑动时浮岛隐藏、手指抬起立即重新显示的逻辑",
+      "打开置顶弹窗时自动隐藏浮岛，关闭弹窗后恢复显示",
+      "重新设计历代芯片档案的品牌与年份选择面板，保留原有筛选功能"
+    ]
+  },
   {
     version:"1.3.0（正式版）",
     date:"2026-12-31",
@@ -1742,8 +1798,10 @@ function updateBodyScrollLock(){
     document.getElementById("versionModal").classList.contains("show") ||
     document.getElementById("wechatModal").classList.contains("show") ||
     siteModal.classList.contains("show") ||
-    detailModal.classList.contains("show");
+    detailModal.classList.contains("show") ||
+    document.getElementById("archivePickerBackdrop")?.classList.contains("show");
   document.body.style.overflow = anyOpen ? "hidden" : "";
+  document.body.classList.toggle("island-modal-open",anyOpen);
 }
 
 function showToast(msg, ms=2200){
@@ -2322,6 +2380,7 @@ function initArchiveFilters(){
   brand.innerHTML='<option value="all">全部品牌</option>'+VENDORS.map(v=>`<option value="${v}">${escapeHtml(VENDOR_NAMES[v]||v)}</option>`).join("");
   const years=[...new Set(CHIPS.map(c=>Number(c.year)).filter(Number.isFinite))].sort((a,b)=>b-a);
   year.innerHTML='<option value="all">全部年份</option>'+years.map(y=>`<option value="${y}">${y} 年</option>`).join("");
+  if(typeof syncArchivePickerLabels==="function")syncArchivePickerLabels();
 }
 function renderArchive(){
   const out=document.getElementById("archiveResults");if(!out)return;
@@ -2355,6 +2414,43 @@ document.querySelectorAll(".archive-mode-btn").forEach(b=>b.addEventListener("cl
 document.getElementById("archiveBrandSelect").addEventListener("change",renderArchive);
 document.getElementById("archiveYearSelect").addEventListener("change",renderArchive);
 document.getElementById("archiveSearch").addEventListener("input",renderArchive);
+
+/* 自定义品牌/年份选择面板，避免调用老式系统原生下拉弹窗。 */
+const archivePickerBackdrop=document.getElementById("archivePickerBackdrop");
+const archivePickerTitle=document.getElementById("archivePickerTitle");
+const archivePickerOptions=document.getElementById("archivePickerOptions");
+let activeArchivePicker="brand";
+function syncArchivePickerLabels(){
+  const brand=document.getElementById("archiveBrandSelect"),year=document.getElementById("archiveYearSelect");
+  document.getElementById("archiveBrandValue").textContent=brand.selectedOptions[0]?.textContent||"全部品牌";
+  document.getElementById("archiveYearValue").textContent=year.selectedOptions[0]?.textContent||"全部年份";
+}
+function openArchivePicker(kind){
+  activeArchivePicker=kind;
+  const select=document.getElementById(kind==="brand"?"archiveBrandSelect":"archiveYearSelect");
+  archivePickerTitle.textContent=kind==="brand"?"选择芯片品牌":"选择发布年份";
+  archivePickerOptions.innerHTML=[...select.options].map(opt=>`<button type="button" class="archive-picker-option${opt.selected?" active":""}" data-picker-value="${escapeHtml(opt.value)}"><span>${escapeHtml(opt.textContent)}</span>${opt.selected?'<span class="option-check">✓</span>':''}</button>`).join("");
+  archivePickerBackdrop.classList.add("show");
+  archivePickerBackdrop.setAttribute("aria-hidden","false");
+  updateBodyScrollLock();
+}
+function closeArchivePicker(){
+  archivePickerBackdrop.classList.remove("show");
+  archivePickerBackdrop.setAttribute("aria-hidden","true");
+  updateBodyScrollLock();
+}
+document.getElementById("archiveBrandTrigger").addEventListener("click",()=>openArchivePicker("brand"));
+document.getElementById("archiveYearTrigger").addEventListener("click",()=>openArchivePicker("year"));
+document.getElementById("archivePickerClose").addEventListener("click",closeArchivePicker);
+archivePickerBackdrop.addEventListener("click",e=>{if(e.target===archivePickerBackdrop)closeArchivePicker();});
+archivePickerOptions.addEventListener("click",e=>{
+  const option=e.target.closest("[data-picker-value]");if(!option)return;
+  const select=document.getElementById(activeArchivePicker==="brand"?"archiveBrandSelect":"archiveYearSelect");
+  select.value=option.dataset.pickerValue;
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+  syncArchivePickerLabels();
+  closeArchivePicker();
+});
 document.getElementById("archiveResults").addEventListener("click",e=>{const b=e.target.closest("[data-archive-chip]");if(b)openDetail(b.dataset.archiveChip)});
 detailBody.addEventListener("click",e=>{
   const term=e.target.closest("[data-term]");if(!term)return;
@@ -2729,163 +2825,87 @@ document.getElementById("openVersionSettings").addEventListener("click",()=>{
   openVersionModal();
 });
 
-/* ===== 滑动切换页面 ===== */
+/* ===== 浮岛拖动切换：拖到哪个入口上方，松手就进入哪个模块 ===== */
 const SWIPE_ORDER=["recent","compare","encyclopedia","settings"];
 const island=document.querySelector(".floating-island");
 let islandDrag=null;
 let suppressIslandClickUntil=0;
-
 function currentViewIndex(){
   const active=document.querySelector(".view-section.active");
-  return active?SWIPE_ORDER.indexOf(active.id.replace("view-","")):0;
+  const idx=active?SWIPE_ORDER.indexOf(active.id.replace("view-","")):0;
+  return idx<0?0:idx;
 }
 function setIslandActiveView(view){
-  document.querySelectorAll(".island-btn").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.view===view);
-  });
+  document.querySelectorAll(".island-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
 }
-function clearIslandPreview(){
-  document.querySelectorAll(".view-section.island-swipe-preview").forEach(el=>{
-    el.classList.remove("island-swipe-preview");
-    el.style.left="";
-    el.style.top="";
-    el.style.position="";
-    el.style.width="";
-    el.style.zIndex="";
-    el.style.transform="";
-    el.style.transition="";
-  });
-  document.querySelectorAll(".view-section.active").forEach(el=>{
-    el.style.transform="";
-    el.style.transition="";
-  });
-}
-function prepareIslandPreview(direction){
-  const idx=currentViewIndex();
-  const targetIdx=idx+(direction<0?1:-1);
-  if(targetIdx<0||targetIdx>=SWIPE_ORDER.length)return null;
-  const current=document.querySelector(".view-section.active");
-  const next=document.getElementById("view-"+SWIPE_ORDER[targetIdx]);
-  if(!current||!next)return null;
-  next.classList.add("island-swipe-preview");
-  next.style.position="absolute";
-  next.style.top="0";
-  next.style.left=direction<0?"100%":"-100%";
-  next.style.width="100%";
-  next.style.zIndex="2";
-  next.style.transform="translate3d(0,0,0)";
-  next.style.transition="none";
-  current.style.transition="none";
-  current.style.transform="translate3d(0,0,0)";
-  return {current,next,target:SWIPE_ORDER[targetIdx],direction};
+function getIslandTargetAtX(clientX){
+  const buttons=[...document.querySelectorAll(".island-btn")];
+  if(!buttons.length)return null;
+  let nearest=buttons[0],distance=Infinity;
+  for(const btn of buttons){
+    const r=btn.getBoundingClientRect();
+    const center=r.left+r.width/2;
+    const d=Math.abs(clientX-center);
+    if(d<distance){distance=d;nearest=btn;}
+  }
+  return nearest.dataset.view||null;
 }
 function finishIslandDrag(commit){
   if(!islandDrag)return;
-  const drag=islandDrag;
-  islandDrag=null;
-  if(drag.axis!=="x"||!drag.preview){
-    setIslandActiveView(SWIPE_ORDER[currentViewIndex()]);
-    clearIslandPreview();
-    return;
-  }
-  const {current,next,target,direction}=drag.preview;
-  const width=Math.max(1,window.innerWidth);
-  const destination=commit?direction*width:0;
-  current.style.transition="transform .22s cubic-bezier(.22,.61,.36,1)";
-  next.style.transition="transform .22s cubic-bezier(.22,.61,.36,1)";
-  current.style.transform=`translate3d(${destination}px,0,0)`;
-  next.style.transform=`translate3d(${destination}px,0,0)`;
-  if(commit){
-    suppressIslandClickUntil=Date.now()+450;
-    window.setTimeout(()=>{
-      clearIslandPreview();
-      switchView(target,{skipAnim:true});
-    },230);
-  }else{
-    setIslandActiveView(SWIPE_ORDER[currentViewIndex()]);
-    window.setTimeout(clearIslandPreview,230);
-  }
+  const drag=islandDrag;islandDrag=null;
+  if(drag.moved)suppressIslandClickUntil=Date.now()+500;
+  const target=commit?drag.target:SWIPE_ORDER[currentViewIndex()];
+  setIslandActiveView(target);
+  if(commit&&target&&target!==SWIPE_ORDER[currentViewIndex()])switchView(target);
 }
-
 if(island){
   island.addEventListener("click",e=>{
-    if(Date.now()<suppressIslandClickUntil){
-      e.preventDefault();
-      e.stopImmediatePropagation();
-    }
+    if(Date.now()<suppressIslandClickUntil){e.preventDefault();e.stopImmediatePropagation();}
   },true);
-
   island.addEventListener("touchstart",e=>{
     if(e.touches.length!==1)return;
-    if(e.target.closest("button")===null)return;
     const t=e.touches[0];
-    islandDrag={startX:t.clientX,startY:t.clientY,lastX:t.clientX,lastTime:Date.now(),axis:null,preview:null,moved:false};
+    islandDrag={startX:t.clientX,startY:t.clientY,lastX:t.clientX,axis:null,target:getIslandTargetAtX(t.clientX),moved:false};
   },{passive:true});
-
   island.addEventListener("touchmove",e=>{
     if(!islandDrag||e.touches.length!==1)return;
-    const t=e.touches[0];
-    const dx=t.clientX-islandDrag.startX;
-    const dy=t.clientY-islandDrag.startY;
+    const t=e.touches[0],dx=t.clientX-islandDrag.startX,dy=t.clientY-islandDrag.startY;
     if(!islandDrag.axis){
-      if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
-      islandDrag.axis=Math.abs(dx)>Math.abs(dy)*1.15?"x":"y";
+      if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
+      islandDrag.axis=Math.abs(dx)>Math.abs(dy)*1.12?"x":"y";
     }
     if(islandDrag.axis!=="x")return;
     e.preventDefault();
     islandDrag.moved=true;
-    const direction=dx<0?-1:1;
-    if(!islandDrag.preview){
-      islandDrag.preview=prepareIslandPreview(direction);
-      if(!islandDrag.preview)return;
-    }
-    if(direction!==islandDrag.preview.direction){
-      clearIslandPreview();
-      islandDrag.preview=prepareIslandPreview(direction);
-      if(!islandDrag.preview)return;
-    }
-    const idx=currentViewIndex();
-    const targetIdx=idx+(direction<0?1:-1);
-    const canMove=targetIdx>=0&&targetIdx<SWIPE_ORDER.length;
-    const actualDx=canMove?Math.max(-window.innerWidth,Math.min(window.innerWidth,dx)):dx*.22;
-    const {current,next}=islandDrag.preview;
-    current.style.transform=`translate3d(${actualDx}px,0,0)`;
-    next.style.transform=`translate3d(${actualDx}px,0,0)`;
-    setIslandActiveView(Math.abs(actualDx)>24?islandDrag.preview.target:SWIPE_ORDER[idx]);
+    islandDrag.target=getIslandTargetAtX(t.clientX)||islandDrag.target;
+    if(islandDrag.target)setIslandActiveView(islandDrag.target);
     islandDrag.lastX=t.clientX;
-    islandDrag.lastTime=Date.now();
   },{passive:false});
-
-  island.addEventListener("touchend",e=>{
-    if(!islandDrag)return;
-    const drag=islandDrag;
-    const t=e.changedTouches&&e.changedTouches[0];
-    const dx=t?t.clientX-drag.startX:0;
-    const elapsed=Math.max(1,Date.now()-drag.lastTime);
-    const velocity=t?(t.clientX-drag.lastX)/elapsed:0;
-    const idx=currentViewIndex();
-    const direction=dx<0?-1:1;
-    const targetIdx=idx+(direction<0?1:-1);
-    const allowed=targetIdx>=0&&targetIdx<SWIPE_ORDER.length;
-    const shouldCommit=drag.axis==="x"&&allowed&&(
-      Math.abs(dx)>=Math.max(64,window.innerWidth*.16)||Math.abs(velocity)>.45
-    );
-    if(drag.moved)suppressIslandClickUntil=Date.now()+450;
-    finishIslandDrag(shouldCommit);
-  },{passive:true});
-
+  island.addEventListener("touchend",()=>finishIslandDrag(!!(islandDrag&&islandDrag.axis==="x"&&islandDrag.moved)),{passive:true});
   island.addEventListener("touchcancel",()=>finishIslandDrag(false),{passive:true});
 }
 
-/* 页面纵向滚动时隐藏浮岛，停止滚动后平滑出现。 */
-let islandRevealTimer=0;
-window.addEventListener("scroll",()=>{
-  document.body.classList.add("island-hidden");
-  window.clearTimeout(islandRevealTimer);
-  islandRevealTimer=window.setTimeout(()=>{
-    document.body.classList.remove("island-hidden");
-  },420);
-},{passive:true});
+/* 页面纵向手势：手指滑动期间隐藏，抬起即恢复；不等待惯性滚动结束。 */
+let pageTouch=null;
+document.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1||e.target.closest(".floating-island")||e.target.closest(".archive-picker-sheet"))return;
+  const t=e.touches[0];pageTouch={x:t.clientX,y:t.clientY,vertical:false};
+},{passive:true,capture:true});
+document.addEventListener("touchmove",e=>{
+  if(!pageTouch||e.touches.length!==1)return;
+  const t=e.touches[0],dx=t.clientX-pageTouch.x,dy=t.clientY-pageTouch.y;
+  if(!pageTouch.vertical&&Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)*1.12){
+    pageTouch.vertical=true;
+    document.body.classList.add("island-hidden");
+  }
+},{passive:true,capture:true});
+function finishPageTouch(){
+  if(!pageTouch)return;
+  const wasVertical=pageTouch.vertical;pageTouch=null;
+  if(wasVertical&&!document.body.classList.contains("island-modal-open"))document.body.classList.remove("island-hidden");
+}
+document.addEventListener("touchend",finishPageTouch,{passive:true,capture:true});
+document.addEventListener("touchcancel",finishPageTouch,{passive:true,capture:true});
 
 /* ===== 后台/退出清理 ===== */
 function cleanupBackgroundTasks(){
@@ -2896,6 +2916,7 @@ function cleanupBackgroundTasks(){
   closeSiteModal();
   closeDetailModal();
   closeChartModal();
+  if(typeof closeArchivePicker==="function")closeArchivePicker();
   if(tableModal.classList.contains("show")){
     tableModal.classList.remove("show");
   }

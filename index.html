@@ -14,12 +14,12 @@
     --app-vh:100vh;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-y:none}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{
     font-family:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     background:linear-gradient(135deg,#eef4ff 0%,#f7f9ff 30%,#ffffff 55%,#f3f0ff 80%,#fff0f8 100%);
     background-attachment:fixed;
-    color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;overscroll-behavior-y:none;
+    color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     transition:background .4s ease,color .25s ease;
     -webkit-tap-highlight-color:transparent;
@@ -913,19 +913,19 @@
 
   /* ===== 导航手势与分档材质 ===== */
   .floating-island{
-    touch-action:pan-y;
+    touch-action:auto;
     -webkit-user-select:none;
     user-select:none;
     transition:opacity .22s ease,transform .22s ease,background .22s ease,box-shadow .22s ease;
   }
-  .floating-island .island-btn{touch-action:pan-y;position:relative;z-index:2}
+  .floating-island .island-btn{touch-action:manipulation;position:relative;z-index:2}
   body.island-hidden .floating-island{
     opacity:0;
     transform:translate3d(0,16px,0) scale(.88)!important;
     pointer-events:none;
   }
   body.liquid-glass-high .floating-island{
-    background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(220,232,255,.18))!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(220,232,255,.16)),radial-gradient(120% 150% at 12% 0%,rgba(255,255,255,.58),transparent 58%),linear-gradient(160deg,rgba(190,215,255,.16),rgba(255,255,255,.08))!important;
     border:1px solid rgba(255,255,255,.72)!important;
     box-shadow:0 12px 34px rgba(56,83,130,.22),inset 1px 1px 2px rgba(255,255,255,.9),inset -1px -1px 2px rgba(255,255,255,.2)!important;
     -webkit-backdrop-filter:blur(24px) saturate(190%)!important;
@@ -960,6 +960,10 @@
     box-shadow:0 2px 7px rgba(35,55,90,.08)!important;
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
+  }
+  body[data-performance="balanced"] .floating-island::before,
+  body[data-performance="smooth"] .floating-island::before{
+    content:none!important;display:none!important;animation:none!important;
   }
   body[data-mode="dark"][data-performance="balanced"] .floating-island{
     background:#263247!important;border-color:#3b4a63!important;box-shadow:0 5px 14px rgba(0,0,0,.22)!important;

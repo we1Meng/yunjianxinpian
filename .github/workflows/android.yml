@@ -226,7 +226,7 @@ jobs:
                   super.onStop();
               }
 
-              @Override protected void onDestroy() {
+              @Override public void onDestroy() {
                   mainHandler.removeCallbacks(bridgeRetry);
                   mainHandler.removeCallbacks(revealFallback);
                   super.onDestroy();

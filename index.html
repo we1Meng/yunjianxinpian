@@ -306,40 +306,48 @@
 
   .data-status{font-size:11px;color:var(--dim);text-align:center;margin-top:6px}
 
+  /* Liquid Glass 底部导航：玻璃材质由 glassy-liquid 负责，外层只控制位置与尺寸 */
   .floating-island{
     position:fixed;
     left:0;right:0;
     bottom:calc(var(--island-bottom, 18px) + env(safe-area-inset-bottom, 0px));
     margin:0 auto;
-    width:316px;
-    display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;border-radius:999px;z-index:999;
-    background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.16));
-    backdrop-filter:blur(14px) saturate(180%);
-    -webkit-backdrop-filter:blur(14px) saturate(180%);
-    border:1px solid rgba(255,255,255,.7);
-    box-shadow:
-      4px 4px 12px rgba(255,255,255,.5) inset,
-      -4px -4px 12px rgba(255,255,255,.2) inset,
-      0 10px 26px rgba(80,120,190,.2);
+    width:316px;max-width:calc(100vw - 28px);
+    min-height:62px;
+    display:flex;align-items:center;justify-content:space-around;gap:2px;
+    padding:5px 8px;border-radius:999px;z-index:999;
+    background:transparent;border:0;box-shadow:none;
     transform:none !important;
     -webkit-backface-visibility:hidden;
     backface-visibility:hidden;
     isolation:isolate;
+    overflow:visible;
+  }
+  .liquid-glass-fallback .floating-island{
+    background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.16));
+    backdrop-filter:blur(14px) saturate(180%);
+    -webkit-backdrop-filter:blur(14px) saturate(180%);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:4px 4px 12px rgba(255,255,255,.5) inset,-4px -4px 12px rgba(255,255,255,.2) inset,0 10px 26px rgba(80,120,190,.2);
   }
   body.keyboard-open .floating-island{
     opacity:0;
     pointer-events:none;
   }
   .island-btn{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    width:56px;height:50px;border-radius:999px;border:1px solid transparent;
+    display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    width:64px;height:50px;border-radius:999px;border:1px solid transparent;
     background:transparent;color:#4a5a75;cursor:pointer;
-    transition:all .18s ease;-webkit-tap-highlight-color:transparent;
+    transition:color .18s ease;-webkit-tap-highlight-color:transparent;
+    text-decoration:none;outline:none;
   }
-  .island-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .island-btn span{font-size:9.5px;font-weight:750;letter-spacing:.2px}
-  .island-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.24),rgba(139,92,246,.16));border-color:rgba(255,255,255,.85);color:#1d4ed8;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 4px 14px rgba(59,130,246,.22)}
-  .island-btn:active{transform:scale(.94)}
+  .island-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .island-btn span{font-size:9.5px;font-weight:750;letter-spacing:.2px;line-height:1.2}
+  .island-btn.active{color:#1d4ed8}
+  .liquid-glass-fallback .island-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.24),rgba(139,92,246,.16));border-color:rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 4px 14px rgba(59,130,246,.22)}
+  .island-btn:active{transform:scale(.96)}
+  body[data-mode="dark"] .island-btn{color:#b8c5da}
+  body[data-mode="dark"] .island-btn.active{color:#93c5fd}
 
   .bg-modal{
     position:fixed;inset:0;z-index:3000;display:none;
@@ -557,10 +565,6 @@
   .archive-chip small{color:var(--dim);font-size:10px;white-space:nowrap}
   .term-link{border:0;background:none;padding:0;color:#2563eb;text-decoration:underline;text-decoration-style:dotted;font:inherit;font-weight:750;cursor:pointer}
   .new-badge{display:inline-flex;align-items:center;border-radius:5px;padding:1px 5px;margin-left:5px;background:#fff0e8;color:#e05220;font-size:9px;font-weight:900;letter-spacing:.3px;vertical-align:middle}
-  .representative-phones{padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8)}
-  .representative-phones h3{font-size:13px;font-weight:850;margin-bottom:8px}
-  .phone-name-list{display:flex;flex-wrap:wrap;gap:7px}
-  .phone-name-item{font-size:11.5px;font-weight:700;color:var(--text);padding:6px 9px;border-radius:9px;background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.14)}
   .back-top{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:998;width:42px;height:42px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(40,60,100,.18);color:#2563eb;font-size:20px;font-weight:900;display:none;align-items:center;justify-content:center}
   .back-top.show{display:flex}
   .back-top:active{transform:scale(.94)}
@@ -915,6 +919,16 @@
   .version-modal-card{padding:46px 16px 16px}
   }
 </style>
+<script type="module">
+try{
+  await import("https://cdn.jsdelivr.net/npm/glassy-liquid@0.1.0/dist/glassy-liquid.min.js");
+  document.documentElement.classList.add("liquid-glass-ready");
+  window.dispatchEvent(new Event("liquidglassready"));
+}catch(error){
+  document.documentElement.classList.add("liquid-glass-fallback");
+  console.warn("Liquid Glass library unavailable; using the built-in glass fallback.",error);
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -1207,24 +1221,24 @@
   <div class="table-modal-content chart-modal-content" id="chartModalWrap"></div>
 </div>
 
-<nav class="floating-island" aria-label="底部导航">
-  <button class="island-btn active" data-view="recent">
+<glass-tab-bar class="floating-island" aria-label="底部导航" value="recent" radius="capsule" material="regular" refraction="15" bezel="18" blur="8" dispersion="0" specular="1.3" light-angle="-135" interactive>
+  <glass-tab class="island-btn active" value="recent" data-view="recent">
     <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
     <span>芯片</span>
-  </button>
-  <button class="island-btn" data-view="compare">
+  </glass-tab>
+  <glass-tab class="island-btn" value="compare" data-view="compare">
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
-  </button>
-  <button class="island-btn" data-view="encyclopedia">
+  </glass-tab>
+  <glass-tab class="island-btn" value="encyclopedia" data-view="encyclopedia">
     <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>
     <span>芯片百科</span>
-  </button>
-  <button class="island-btn" data-view="settings">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </glass-tab>
+  <glass-tab class="island-btn" value="settings" data-view="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a2 2 0 0 0 .3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     <span>设置</span>
-  </button>
-</nav>
+  </glass-tab>
+</glass-tab-bar>
 
 <div class="bg-modal" id="bgModal">
   <div class="bg-modal-card appearance-modal-card">
@@ -1262,7 +1276,7 @@
         <button class="performance-btn" data-performance="balanced">均衡</button>
         <button class="performance-btn" data-performance="smooth">流畅</button>
       </div>
-      <div class="appearance-tip" id="performanceTip">自动模式会根据设备能力选择合适的视觉效果；也可以手动调整。</div>
+      <div class="appearance-tip" id="performanceTip">自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。</div>
     </div>
   </div>
 </div>
@@ -1325,7 +1339,6 @@ const CHANGELOG=[
     items:[
       "新增芯片百科，提供 CPU、GPU、NPU、ISP、基带、缓存及制程工艺等名词解释",
       "新增历代芯片档案，支持按品牌或年份浏览 chips.json 中已收录的芯片",
-      "芯片详情页新增代表机型展示，手机品牌和型号直接维护在对应芯片数据中",
       "新增芯片 NEW 标识，依据 added_date 字段显示 30 天",
       "新增一键回到顶部、纯白壁纸，并改善页面边界滚动体验",
       "调整底部浮岛入口，品牌官方网站移动至设置页面底部",
@@ -2187,9 +2200,6 @@ function openDetail(name){
   if(c.isp) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="isp">ISP</button></span><span class="v">${escapeHtml(c.isp)}</span></div>`;
   if(c.baseband||c.modem) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="baseband">基带</button></span><span class="v">${escapeHtml(c.baseband||c.modem)}</span></div>`;
   if(c.cache) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="cache">缓存</button></span><span class="v">${escapeHtml(c.cache)}</span></div>`;
-  const phones=Array.isArray(c.phones)?c.phones:[];
-  html+=`<div class="representative-phones"><h3>代表机型</h3>${phones.length?`<div class="phone-name-list">${phones.map(ph=>{const brand=typeof ph==="string"?"":(ph.brand||"");const model=typeof ph==="string"?ph:(ph.name||ph.model||"");return `<span class="phone-name-item">${escapeHtml([brand,model].filter(Boolean).join(" · "))}</span>`}).join("")}</div>`:`<div class="empty-state">暂未收录代表机型</div>`}</div>`;
-
   const offRows=Object.entries(c.official||{});
   const revRows=Object.entries(c.review||{}).filter(([k])=>k!=="verdict");
   if(offRows.length||revRows.length){
@@ -2311,6 +2321,8 @@ function switchView(view, opts){
   const dir=toIdx>=fromIdx?"right":"left";
 
   document.querySelectorAll(".island-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  const island=document.querySelector(".floating-island");
+  if(island && island.value!==view) island.value=view;
 
   if(opts && opts.skipAnim){
     if(current){
@@ -2485,22 +2497,75 @@ modeBtns.forEach(btn=>{
 /* ===== 性能模式 ===== */
 const performanceButtons=document.querySelectorAll(".performance-btn");
 const performanceTip=document.getElementById("performanceTip");
+function normalizeSocToken(value){
+  return String(value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+function getNativeSocInfo(){
+  try{
+    const bridge=window.AndroidDeviceInfo;
+    if(!bridge || typeof bridge.getSocModel!=="function") return {soc:""};
+    return {soc:String(bridge.getSocModel()||"").trim()};
+  }catch(error){return {soc:""};}
+}
+function findDeviceChip(){
+  const nativeInfo=getNativeSocInfo();
+  const normalized=normalizeSocToken(nativeInfo.soc);
+  if(!normalized || !Array.isArray(CHIPS) || !CHIPS.length) return {chip:null,raw:nativeInfo.soc};
+  const chip=CHIPS.find(item=>Array.isArray(item.socModels) && item.socModels.some(model=>{
+    const known=normalizeSocToken(model);
+    return known && (known===normalized || normalized.startsWith(known));
+  }));
+  return {chip:chip||null,raw:nativeInfo.soc};
+}
 function detectPerformanceMode(){
-  const cores=navigator.hardwareConcurrency||4;
-  const memory=navigator.deviceMemory||4;
-  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return (cores<=4 || memory<=3 || reduced)?"balanced":"standard";
+  const result=findDeviceChip();
+  const year=Number(result.chip&&result.chip.year)||0;
+  if(year>=2025) return "standard";
+  if(year>=2023) return "balanced";
+  return "smooth";
+}
+function applyLiquidGlassMode(effective){
+  const island=document.querySelector(".floating-island");
+  if(!island) return;
+  const profiles={
+    standard:{engine:"backdrop",refraction:"15",bezel:"18",blur:"7",dispersion:"0",specular:"1.3",interactive:true},
+    balanced:{engine:"backdrop",refraction:"8",bezel:"14",blur:"11",dispersion:"0",specular:"1.05",interactive:false},
+    smooth:{engine:"css",refraction:"0",bezel:"10",blur:"8",dispersion:"0",specular:"0.8",interactive:false}
+  };
+  const profile=profiles[effective]||profiles.smooth;
+  Object.entries(profile).forEach(([key,value])=>{
+    if(key==="interactive"){
+      if(value) island.setAttribute(key,""); else island.removeAttribute(key);
+    }else island.setAttribute(key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),String(value));
+  });
+}
+function getPerformanceDescription(chosen,effective){
+  if(chosen==="auto"){
+    const result=findDeviceChip();
+    if(result.chip){
+      const tier=effective==="standard"?"第一档（最强效果）":effective==="balanced"?"第二档（均衡效果）":"第三档（轻量效果）";
+      return `自动模式：识别到 ${result.chip.name}（${result.chip.year} 年），已应用${tier}。`;
+    }
+    return "自动模式：未能识别当前设备的芯片型号，已采用第三档轻量效果。网页浏览器可能无法提供 SoC 型号，请在 APP 中使用自动识别。";
+  }
+  const labels={standard:"标准模式：第一档，完整液态折射与动态高光。",balanced:"均衡模式：第二档，降低折射强度与交互动态。",smooth:"流畅模式：第三档，使用轻量 CSS 玻璃效果。"};
+  return labels[chosen]||labels.smooth;
 }
 function applyPerformanceMode(mode, silent=false){
   const chosen=mode||"auto";
   const effective=chosen==="auto"?detectPerformanceMode():chosen;
   document.body.dataset.performance=effective;
+  applyLiquidGlassMode(effective);
   performanceButtons.forEach(btn=>btn.classList.toggle("active",btn.dataset.performance===chosen));
-  const labels={auto:"自动模式：已根据设备能力应用合适的视觉效果。",standard:"标准模式：保留完整视觉效果。",balanced:"均衡模式：降低动画与模糊效果开销。",smooth:"流畅模式：关闭动态背景并简化动画与阴影。"};
-  if(performanceTip)performanceTip.textContent=labels[chosen]||labels.auto;
+  const description=getPerformanceDescription(chosen,effective);
+  if(performanceTip)performanceTip.textContent=description;
   try{localStorage.setItem("yunjian_performance",chosen)}catch(e){}
-  if(!silent && typeof showToast==="function")showToast(labels[chosen]||labels.auto);
+  if(!silent && typeof showToast==="function")showToast(description);
 }
+window.addEventListener("liquidglassready",()=>{
+  const saved=(()=>{try{return localStorage.getItem("yunjian_performance")||"auto"}catch(e){return "auto"}})();
+  if(Array.isArray(CHIPS)&&CHIPS.length) applyPerformanceMode(saved,true);
+});
 performanceButtons.forEach(btn=>btn.addEventListener("click",()=>applyPerformanceMode(btn.dataset.performance)));
 
 /* ===== 设置页入口 ===== */

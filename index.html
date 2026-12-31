@@ -565,49 +565,10 @@
   .settings-official{margin-top:24px}
   .settings-official h3{font-size:15px;font-weight:850;margin:0 0 10px 2px}
   .settings-official .official-list{gap:10px}
-  .ency-tabs,.archive-mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-  .ency-tab,.archive-mode-btn{border:1px solid rgba(130,150,190,.25);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.58);color:var(--muted);font-size:12px;font-weight:750}
-  .ency-tab.active,.archive-mode-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.16));color:#1d4ed8;border-color:rgba(59,130,246,.35)}
-  .glossary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .glossary-card{padding:13px;border-radius:15px;text-align:left;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.48);color:var(--text);scroll-margin-top:16px}
-  .glossary-card h3{font-size:13px;font-weight:850;margin-bottom:5px}
-  .glossary-card p{font-size:11.5px;line-height:1.55;color:var(--muted)}
-  .archive-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;align-items:stretch}
-  .archive-controls input,.archive-controls select{width:100%;min-width:0;border:1px solid rgba(130,150,190,.28);border-radius:11px;padding:10px;background:rgba(255,255,255,.72);color:var(--text);font-size:12px}
-  .archive-results{display:flex;flex-direction:column;gap:12px}
 
   /* 历代档案：现代化底部选择面板 */
-  .archive-picker-trigger{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:58px;padding:9px 36px 9px 12px;border:1px solid rgba(120,145,190,.2);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(239,245,255,.72));color:var(--text);text-align:left;box-shadow:0 3px 12px rgba(55,80,130,.06)}
-  .archive-picker-trigger:active{transform:scale(.985)}
   .picker-caption{font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.3px}
-  .archive-picker-trigger strong{font-size:13px;font-weight:800;color:var(--text)}
   .picker-chevron{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:19px;color:#7290bd}
-  .archive-controls select[hidden]{display:none!important}
-  .archive-picker-backdrop{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(13,24,43,.34);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
-  .archive-picker-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
-  .archive-picker-sheet{width:min(480px,100%);max-height:min(72vh,620px);display:flex;flex-direction:column;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));border:1px solid rgba(255,255,255,.72);border-radius:25px;background:linear-gradient(160deg,rgba(250,252,255,.98),rgba(235,242,253,.97));box-shadow:0 18px 60px rgba(15,35,70,.24);transform:translateY(22px);transition:transform .24s cubic-bezier(.2,.75,.25,1);overflow:hidden}
-  .archive-picker-backdrop.show .archive-picker-sheet{transform:translateY(0)}
-  .archive-picker-handle{width:38px;height:4px;border-radius:99px;background:rgba(105,125,160,.3);margin:0 auto 13px}
-  .archive-picker-head{display:flex;align-items:center;justify-content:space-between;padding:0 1px 12px;border-bottom:1px solid rgba(130,150,190,.18)}
-  .archive-picker-head h3{font-size:18px;font-weight:850;margin-top:2px;color:#1b2940}
-  .archive-picker-head button{width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,140,175,.12);color:#60718d;font-size:15px}
-  .archive-picker-options{overflow:auto;overscroll-behavior:contain;padding:10px 0 2px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;-webkit-overflow-scrolling:touch}
-  .archive-picker-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:10px 12px;border:1px solid rgba(125,148,188,.18);border-radius:13px;background:rgba(255,255,255,.72);color:#34445f;text-align:left;font-size:13px;font-weight:750}
-  .archive-picker-option.active{border-color:rgba(59,130,246,.5);background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.12));color:#1d4ed8}
-  .archive-picker-option .option-check{font-size:14px;color:#2563eb}
-  body[data-mode="dark"] .archive-picker-sheet{background:linear-gradient(160deg,rgba(35,48,70,.99),rgba(25,36,55,.99));border-color:rgba(255,255,255,.12)}
-  body[data-mode="dark"] .archive-picker-head h3{color:#eef4ff}
-  body[data-mode="dark"] .archive-picker-option{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#d6e0f0}
-  body[data-mode="dark"] .archive-picker-option.active{background:rgba(59,130,246,.22);color:#a9c9ff;border-color:rgba(100,160,255,.5)}
-  body[data-mode="dark"] .archive-picker-trigger{background:linear-gradient(145deg,rgba(43,58,82,.95),rgba(32,45,67,.95));border-color:rgba(255,255,255,.1)}
-  body[data-mode="dark"] .archive-picker-trigger strong{color:#e4edfb}
-  @media(max-width:360px){.archive-picker-options{grid-template-columns:1fr}.archive-picker-sheet{max-height:78vh}}
-
-  .archive-group{padding:13px;border-radius:15px}
-  .archive-group-title{font-size:13px;font-weight:850;margin-bottom:9px}
-  .archive-chip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid rgba(130,150,190,.18);border-radius:10px;padding:9px 10px;margin-top:6px;background:rgba(255,255,255,.48);color:var(--text);font-size:12px}
-  .archive-chip small{color:var(--dim);font-size:10px;white-space:nowrap}
-  .term-link{border:0;background:none;padding:0;color:#2563eb;text-decoration:underline;text-decoration-style:dotted;font:inherit;font-weight:750;cursor:pointer}
   .new-badge{display:inline-flex;align-items:center;border-radius:5px;padding:1px 5px;margin-left:5px;background:#fff0e8;color:#e05220;font-size:9px;font-weight:900;letter-spacing:.3px;vertical-align:middle}
   .back-top{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:998;width:42px;height:42px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(40,60,100,.18);color:#2563eb;font-size:20px;font-weight:900;display:none;align-items:center;justify-content:center}
   .back-top.show{display:flex}
@@ -952,8 +913,6 @@
     .vendor-top{display:none}
     .vendor-header{padding:11px 12px}
     .floating-island{width:278px;padding:5px 8px;gap:6px}
-    .glossary-grid{grid-template-columns:1fr}
-    .archive-controls{grid-template-columns:1fr}
     .back-top{right:10px}
     .island-btn{width:54px;height:46px}
     .table-modal{padding:6px}
@@ -1102,22 +1061,15 @@
   body[data-performance="smooth"] .floating-island-plain .island-btn.active{
     background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.18);
   }
-  /* 1.3.3：芯片百科讲解卡片的主题对比度 */
-  body:not([data-mode="dark"]) .glossary-card{
     background:rgba(255,255,255,.62);
     border:1px solid rgba(92,116,158,.30);
     box-shadow:0 3px 12px rgba(50,75,120,.045);
   }
-  body:not([data-mode="dark"]) .glossary-card h3{color:#1b2940}
-  body:not([data-mode="dark"]) .glossary-card p{color:#53647d}
-  body[data-mode="dark"] .glossary-card{
     background:rgba(23,32,49,.82);
     border:1px solid rgba(125,151,190,.24);
     box-shadow:0 3px 12px rgba(0,0,0,.14);
     color:#e2eaf7;
   }
-  body[data-mode="dark"] .glossary-card h3{color:#e4ecfa}
-  body[data-mode="dark"] .glossary-card p{color:#b6c3d8}
 
   @media(prefers-reduced-motion:reduce){.floating-island{transition:none}}
 
@@ -1135,17 +1087,12 @@
     --dark-control-active-text:#c5dcff;
   }
 
-  /* 百科顶部标签、历代档案筛选方式：统一深色底，不再沿用浅色白底。 */
-  body[data-mode="dark"] .ency-tab,
-  body[data-mode="dark"] .archive-mode-btn{
     color:var(--dark-control-muted)!important;
     background:linear-gradient(145deg,rgba(37,51,73,.94),rgba(27,40,60,.94))!important;
     border:1px solid var(--dark-control-border)!important;
     box-shadow:inset 0 1px 0 rgba(210,226,250,.045),0 2px 7px rgba(0,0,0,.16)!important;
     text-shadow:none!important;
   }
-  body[data-mode="dark"] .ency-tab.active,
-  body[data-mode="dark"] .archive-mode-btn.active{
     color:var(--dark-control-active-text)!important;
     background:linear-gradient(135deg,rgba(43,91,157,.58),rgba(70,63,132,.46))!important;
     border-color:var(--dark-control-active-border)!important;
@@ -1153,9 +1100,6 @@
   }
 
   /* 其他常用操作按钮统一深色控件语言；保留原有功能和尺寸。 */
-  body[data-mode="dark"] .archive-picker-trigger,
-  body[data-mode="dark"] .archive-picker-option,
-  body[data-mode="dark"] .archive-chip,
   body[data-mode="dark"] .chip-btn,
   body[data-mode="dark"] .mode-btn,
   body[data-mode="dark"] .template-btn,
@@ -1170,9 +1114,6 @@
     border-color:var(--dark-control-border)!important;
     box-shadow:inset 0 1px 0 rgba(210,226,250,.04),0 2px 7px rgba(0,0,0,.14)!important;
   }
-  body[data-mode="dark"] .archive-picker-trigger strong,
-  body[data-mode="dark"] .archive-chip small{color:var(--dark-control-muted)!important}
-  body[data-mode="dark"] .archive-picker-option.active,
   body[data-mode="dark"] .chip-btn.active,
   body[data-mode="dark"] .mode-btn.active,
   body[data-mode="dark"] .template-btn.active{
@@ -1180,21 +1121,11 @@
     background:linear-gradient(135deg,rgba(43,91,157,.58),rgba(70,63,132,.46))!important;
     border-color:var(--dark-control-active-border)!important;
   }
-  body[data-mode="dark"] .ency-tab:focus-visible,
-  body[data-mode="dark"] .archive-mode-btn:focus-visible,
-  body[data-mode="dark"] .archive-picker-trigger:focus-visible,
-  body[data-mode="dark"] .archive-picker-option:focus-visible,
-  body[data-mode="dark"] .archive-chip:focus-visible,
   body[data-mode="dark"] .chip-btn:focus-visible,
   body[data-mode="dark"] .mode-btn:focus-visible,
   body[data-mode="dark"] .template-btn:focus-visible{
     outline:2px solid rgba(120,174,255,.72)!important;outline-offset:2px;
   }
-  body[data-mode="dark"] .ency-tab:active,
-  body[data-mode="dark"] .archive-mode-btn:active,
-  body[data-mode="dark"] .archive-picker-trigger:active,
-  body[data-mode="dark"] .archive-picker-option:active,
-  body[data-mode="dark"] .archive-chip:active,
   body[data-mode="dark"] .chip-btn:active,
   body[data-mode="dark"] .mode-btn:active,
   body[data-mode="dark"] .template-btn:active{filter:brightness(1.12)}
@@ -1289,6 +1220,67 @@
   body[data-mode="dark"] .search-clear:active{background:rgba(148,163,184,.28)}
   /* 不干预真实 lens 的松手行为：由 glassy-liquid 组件自行管理按压状态。 */
 
+
+  /* ===== 1.4.0 全面体验升级：层级、弹窗、材质与响应式 ===== */
+  .recent-intro{margin:4px 2px 16px;align-items:flex-end}
+  .recent-intro h2{font-size:clamp(20px,5vw,25px);letter-spacing:-.65px;font-weight:900}
+  .recent-intro h2 span{font-size:10px;letter-spacing:0;font-weight:700}
+  .recent-intro p{max-width:620px;line-height:1.6}
+  .recent-card{border-radius:20px;padding:16px;margin-bottom:13px;box-shadow:0 8px 24px rgba(55,85,140,.09),inset 0 1px rgba(255,255,255,.72)}
+  .recent-name{font-size:17px;font-weight:900;letter-spacing:-.35px}
+  .recent-head{margin-bottom:12px}
+  .data-panel{border-radius:15px;padding:12px}
+  .panel-title{font-size:11px;letter-spacing:.15px}
+  .kv-row{padding:6px 0}
+  .kv-key{font-size:10px}.kv-val{font-size:11.5px;font-weight:750}
+  .controls{border-radius:17px;box-shadow:0 7px 22px rgba(55,85,140,.07)}
+  .search-box{min-height:42px;border-radius:13px;font-size:13px}
+  .search-box:focus{box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .selection-bar{padding:10px 11px;border:1px solid rgba(120,145,190,.18);border-radius:15px;background:rgba(255,255,255,.34);gap:7px}
+  .selection-heading{width:100%;font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.3px}
+  .sel-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:10px;font-weight:750}
+  .sel-pill .x{width:19px;height:19px;display:inline-grid;place-items:center;border:0;border-radius:50%;background:rgba(80,105,145,.13);color:inherit;font-size:14px;line-height:1;cursor:pointer}
+  .my-device-card{padding:15px;border-radius:18px}
+  .stats{grid-template-columns:1fr;gap:0;margin:0 0 14px}
+  .stat{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-radius:15px}
+  .stat .n{font-size:22px}.stat .l{margin:0;font-size:11px}
+  .setting-card{min-height:132px;border-radius:17px;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.25));border-color:rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(70,95,145,.07),inset 0 1px rgba(255,255,255,.65)}
+  .setting-icon{border-radius:12px}
+  .setting-name{font-size:13.5px}
+  .setting-desc{font-size:10px}
+  /* Conventional dialogs share one bottom-sheet motion and safe-area behavior. */
+  .bg-modal{align-items:flex-end;justify-content:center;padding:0 10px max(0px,env(safe-area-inset-bottom,0px));background:rgba(8,16,30,.38);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .bg-modal.show{animation:sheetBackdropIn .2s ease both}
+  .bg-modal-card{width:min(560px,100%);max-width:560px;max-height:min(84dvh,760px);overflow:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;padding:48px 18px max(20px,env(safe-area-inset-bottom,0px));animation:sheetRise .28s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes sheetRise{from{opacity:.7;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+  @keyframes sheetBackdropIn{from{opacity:0}to{opacity:1}}
+  .appearance-modal-card{width:min(560px,100%)}
+  .version-modal-card{width:min(560px,100%);max-height:min(86dvh,780px);padding:48px 18px max(18px,env(safe-area-inset-bottom,0px))}
+  .version-modal-body{max-height:calc(86dvh - 70px)}
+  .detail-modal-card{width:min(620px,100%);max-height:min(88dvh,820px);padding:48px 16px max(18px,env(safe-area-inset-bottom,0px))}
+  .detail-body{max-height:calc(88dvh - 68px);gap:10px}
+  .wechat-modal-card,.site-modal-card{width:min(560px,100%)}
+  .bg-close{left:auto;right:14px;top:13px;width:32px;height:32px;background:rgba(120,140,175,.13);border-color:rgba(120,140,175,.14)}
+  body[data-mode="dark"] .bg-modal-card{background:linear-gradient(155deg,#202d43,#151f31);border:1px solid rgba(190,210,245,.12);box-shadow:0 -12px 42px rgba(0,0,0,.32)}
+  body[data-mode="dark"] .bg-title{color:#edf3ff}
+  body[data-mode="dark"] .detail-name,body[data-mode="dark"] .detail-cell .v{color:#edf3ff}
+  body[data-mode="dark"] .detail-cell,body[data-mode="dark"] .detail-full{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+  body[data-mode="dark"] .wechat-id-row{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+  body[data-mode="dark"] .wechat-id{color:#edf3ff}
+  /* Liquid-glass material: restrained layered chromatic reflections, not a white overlay. */
+  body[data-performance="standard"] .floating-island-glass{border-color:rgba(175,202,245,.3)!important;box-shadow:0 16px 42px rgba(36,65,115,.18),inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 1px rgba(80,120,190,.12)!important}
+  body[data-performance="standard"] .floating-island-glass::before{background:linear-gradient(118deg,transparent 12%,rgba(255,255,255,.2) 25%,rgba(170,205,255,.08) 32%,transparent 45%),radial-gradient(80% 120% at 8% 110%,rgba(80,160,255,.14),transparent 66%),radial-gradient(60% 100% at 96% 0%,rgba(185,140,255,.12),transparent 65%);mix-blend-mode:screen;opacity:.82}
+  body[data-performance="standard"] .floating-island-glass::after{background:linear-gradient(165deg,rgba(255,255,255,.07),transparent 34%,rgba(85,145,230,.045) 76%,rgba(255,255,255,.025));border-color:rgba(205,225,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(90,135,205,.16)}
+  body[data-mode="dark"][data-performance="standard"] .floating-island-glass{border-color:rgba(150,178,220,.2)!important;box-shadow:0 16px 40px rgba(0,0,0,.34),inset 0 1px 1px rgba(205,220,245,.14)!important}
+  body[data-mode="dark"][data-performance="standard"] .floating-island-glass::before{background:linear-gradient(118deg,transparent 12%,rgba(180,205,245,.07) 25%,rgba(100,145,220,.055) 33%,transparent 45%),radial-gradient(80% 120% at 8% 110%,rgba(50,105,190,.1),transparent 66%),radial-gradient(60% 100% at 96% 0%,rgba(125,90,195,.07),transparent 65%);opacity:.72}
+  body[data-performance="balanced"] .floating-island-plain,body[data-performance="smooth"] .floating-island-plain{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body[data-performance="balanced"] .floating-island-plain{transition:opacity .14s ease,transform .14s ease}
+  body[data-performance="smooth"] .floating-island-plain{transition:none}
+  .floating-island .island-btn{transition:color .18s ease,opacity .18s ease}
+  body.island-hidden .floating-island{transform:translate3d(0,14px,0) scale(.94)!important}
+  @media(max-width:640px){.recent-card{padding:13px;border-radius:17px}.recent-name{font-size:16px}.setting-card{min-height:126px}.bg-modal{padding-left:0;padding-right:0}.bg-modal-card{border-radius:25px 25px 0 0}.detail-grid{gap:6px}.detail-cell{padding:9px}}
+  @media(max-width:360px){.settings-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.setting-card{padding:11px;min-height:120px}.setting-desc{font-size:9.5px}}
+
 </style>
 <script type="module">
 try{
@@ -1307,7 +1299,7 @@ try{
     <div class="recent-intro">
       <div>
         <h2>近三个月芯片发布数据 <span>官方 vs 博主实测</span></h2>
-        <p>按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。</p>
+        <p>仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。</p>
       </div>
     </div>
     <div class="source-note">
@@ -1318,18 +1310,19 @@ try{
   </section>
 
   <section id="view-compare" class="view-section">
-    <div class="stats" id="statsBar"></div>
-    <div class="my-device-card glass" id="myDeviceCard">
-      <div class="my-device-head"><div class="my-device-title">▣ 我的手机芯片</div><span class="my-device-status" id="myDeviceStatus">正在检测设备…</span></div>
-      <div id="myDeviceName" style="font-size:16px;font-weight:850;letter-spacing:-.2px">尚未识别</div>
-      <div class="my-device-actions">
-        <button type="button" class="btn btn-ghost" id="myDeviceViewBtn">查看我的芯片</button>
-        <button type="button" class="btn" id="myDeviceAddBtn">加入对比</button>
-      </div>
-      <button type="button" class="my-device-select-trigger" id="openManualChipPicker"><span><b>⌕</b><span>无法识别？手动选择芯片</span></span><strong>选择芯片　›</strong></button>
-    </div>
+    
+    
 
     <div class="controls glass">
+      <div class="search-wrap"><input class="search-box" id="searchInput" type="text" placeholder="搜索芯片名称、品牌、系列、型号或年份…" autocomplete="off"><button type="button" class="search-clear" id="searchClear" aria-label="清空搜索内容" title="清空搜索内容" hidden>×</button></div>
+
+    <div class="template-row">
+      <span class="template-label">快速模板</span>
+      <button class="chip-btn template-btn" data-template="flagship">旗舰对比</button>
+      <button class="chip-btn template-btn" data-template="new2026">2026 新款</button>
+      <button class="chip-btn template-btn" data-template="qvm">骁龙 vs 天玑</button>
+    </div>
+      <span class="search-hint" id="searchCount"></span>
       <div class="control-group" id="tierFilter">
         <span>定位</span>
         <button class="chip-btn active" data-tier="all">全部</button>
@@ -1338,18 +1331,9 @@ try{
         <button class="chip-btn" data-tier="mid">中端</button>
         <button class="chip-btn" data-tier="entry">入门</button>
       </div>
-      <div class="search-wrap"><input class="search-box" id="searchInput" type="text" placeholder="搜索：9500S / 9600M / 8e5v / 855 …" autocomplete="off"><button type="button" class="search-clear" id="searchClear" aria-label="清空搜索内容" title="清空搜索内容" hidden>×</button></div>
-      <span class="search-hint" id="searchCount"></span>
     </div>
 
-    <div class="template-row">
-      <span class="template-label">快速模板</span>
-      <button class="chip-btn template-btn" data-template="flagship">旗舰对比</button>
-      <button class="chip-btn template-btn" data-template="new2026">2026 新款</button>
-      <button class="chip-btn template-btn" data-template="qvm">骁龙 vs 天玑</button>
-    </div>
-
-    <div class="card glass">
+<div class="card glass">
       <div class="card-title">指标图表 <small>选中后按数值排序对比；未选时预览当前筛选前 15 款</small></div>
       <div class="chart-mode-tabs" id="chartModeTabs" aria-label="图表类型">
         <button type="button" data-chart-mode="bar" class="active">柱状图</button>
@@ -1379,22 +1363,8 @@ try{
       </div>
     </div>
 
-    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
-    <div class="compare-actions"><button type="button" class="share-compare-btn" id="shareCompareBtn" hidden>▧ 生成对比分享图片</button></div>
-
-    <div class="card glass summary-card" id="summaryCard" style="display:none">
-      <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
-      <div class="summary-grid" id="summaryGrid"></div>
-    </div>
-
-    <div class="card glass" id="compareCard" style="padding:0;overflow:hidden;display:none">
-      <div class="table-toolbar"><button class="zoom-btn" id="openTableModalBtn">⤢ 放大 / 横屏查看</button></div>
-      <div class="table-wrap" style="border:none;background:transparent"><table id="compareTable"></table></div>
-    </div>
-    <div class="empty-state" id="emptyState">请选择至少一款处理器，柱状图和对比表会同步更新。</div>
-
-    <div class="card glass">
-      <div class="card-title">处理器列表 <small id="listCount">按厂商 → 年份分组，评分从高到低</small></div>
+<div class="card glass">
+      <div class="card-title">所有芯片 <small id="listCount">按厂商 → 年份分组，评分从高到低</small></div>
       <div class="vendor-accordion" id="vendorAccordion">
         <div class="vendor-panel" data-vendor="qualcomm">
           <div class="vendor-header">
@@ -1434,32 +1404,40 @@ try{
         </div>
       </div>
     </div>
-  </section>
 
-  <section id="view-encyclopedia" class="view-section">
-    <div class="recent-intro"><div><h2>芯片百科 <span>名词解释 · 历代档案</span></h2><p>看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。</p></div></div>
-    <div class="ency-tabs">
-      <button class="ency-tab active" data-ency-tab="glossary">名词解释</button>
-      <button class="ency-tab" data-ency-tab="archive">历代芯片档案</button>
-    </div>
-    <div id="encyGlossaryPanel">
-      <div class="glossary-grid" id="glossaryGrid"></div>
-    </div>
-    <div id="encyArchivePanel" style="display:none">
-      <div class="archive-mode-tabs">
-        <button class="archive-mode-btn active" data-archive-mode="brand">按品牌查看</button>
-        <button class="archive-mode-btn" data-archive-mode="year">按年份查看</button>
+<div class="my-device-card glass" id="myDeviceCard">
+      <div class="my-device-head"><div class="my-device-title">▣ 我的手机芯片</div><span class="my-device-status" id="myDeviceStatus">正在检测设备…</span></div>
+      <div id="myDeviceName" style="font-size:16px;font-weight:850;letter-spacing:-.2px">尚未识别</div>
+      <div class="my-device-actions">
+        <button type="button" class="btn btn-ghost" id="myDeviceViewBtn">查看我的芯片</button>
+        <button type="button" class="btn" id="myDeviceAddBtn">加入对比</button>
       </div>
-      <div class="archive-controls">
-        <button type="button" class="archive-picker-trigger" id="archiveBrandTrigger" data-picker="brand"><span class="picker-caption">芯片品牌</span><strong id="archiveBrandValue">全部品牌</strong><span class="picker-chevron">⌄</span></button>
-        <button type="button" class="archive-picker-trigger" id="archiveYearTrigger" data-picker="year"><span class="picker-caption">发布年份</span><strong id="archiveYearValue">全部年份</strong><span class="picker-chevron">⌄</span></button>
-        <select id="archiveBrandSelect" aria-label="选择品牌" hidden><option value="all">全部品牌</option></select>
-        <select id="archiveYearSelect" aria-label="选择年份" hidden><option value="all">全部年份</option></select>
-        <input id="archiveSearch" type="search" placeholder="搜索芯片型号" autocomplete="off">
-      </div>
-      <div class="archive-results" id="archiveResults"><div class="empty-state">正在加载芯片档案…</div></div>
-      <div class="official-note glass">档案内容来自当前 chips.json 已收录的数据。尚未录入的历史型号不会自动出现，可在原有数据文件中补充。</div>
+      <button type="button" class="my-device-select-trigger" id="openManualChipPicker"><span><b>⌕</b><span>无法识别？手动选择芯片</span></span><strong>选择芯片　›</strong></button>
     </div>
+
+<div class="stats" id="statsBar"></div>
+
+
+
+
+
+    
+
+    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
+    <div class="compare-actions"><button type="button" class="share-compare-btn" id="shareCompareBtn" hidden>▧ 生成对比分享图片</button></div>
+
+    <div class="card glass summary-card" id="summaryCard" style="display:none">
+      <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </div>
+
+    <div class="card glass" id="compareCard" style="padding:0;overflow:hidden;display:none">
+      <div class="table-toolbar"><button class="zoom-btn" id="openTableModalBtn">⤢ 放大 / 横屏查看</button></div>
+      <div class="table-wrap" style="border:none;background:transparent"><table id="compareTable"></table></div>
+    </div>
+    <div class="empty-state" id="emptyState">请选择至少一款处理器，柱状图和对比表会同步更新。</div>
+
+    
   </section>
 
   <section id="view-settings" class="view-section">
@@ -1629,10 +1607,6 @@ try{
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
   </glass-tab>
-  <glass-tab class="island-btn" value="encyclopedia" data-view="encyclopedia">
-    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>
-    <span>芯片百科</span>
-  </glass-tab>
   <glass-tab class="island-btn" value="settings" data-view="settings">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a2 2 0 0 0 .3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     <span>设置</span>
@@ -1646,10 +1620,6 @@ try{
   <button type="button" class="island-btn" data-view="compare">
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
-  </button>
-  <button type="button" class="island-btn" data-view="encyclopedia">
-    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>
-    <span>芯片百科</span>
   </button>
   <button type="button" class="island-btn" data-view="settings">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a2 2 0 0 0 .3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -1687,14 +1657,6 @@ try{
 
 
   </div>
-</div>
-
-<div class="archive-picker-backdrop" id="archivePickerBackdrop" aria-hidden="true">
-  <section class="archive-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="archivePickerTitle">
-    <div class="archive-picker-handle"></div>
-    <div class="archive-picker-head"><div><span class="picker-caption">历代芯片档案</span><h3 id="archivePickerTitle">选择品牌</h3></div><button type="button" id="archivePickerClose" aria-label="关闭">✕</button></div>
-    <div class="archive-picker-options" id="archivePickerOptions"></div>
-  </section>
 </div>
 
 <div class="picker-backdrop" id="languagePickerModal" aria-hidden="true">
@@ -1791,14 +1753,20 @@ const CHANGELOG=[
     version:"1.4.0（正式版）",
     date:"2026-12-31",
     sections:[
-      {title:"新增功能",items:[
-        "将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置"
+      {title:"体验升级",items:[
+        "重整首页芯片信息层级、卡片密度与官方/实测数据展示",
+        "优化芯片详情参数分组、来源信息与代表机型展示",
+        "重排芯片对比页面，增加清晰的已选芯片管理与单独移除",
+        "扩展搜索范围，支持名称、别名、品牌、系列、型号与年份",
+        "统一普通弹窗底部弹出样式，并优化深浅色与安全区域适配",
+        "优化液态玻璃浮岛的层次反射，并按性能档位控制动画成本",
+        "新增 APK 原生冷启动画面：黑底白色云间芯片标识，轻柔淡入后进入首页"
       ]},
-      {title:"体验优化",items:[
-        "重新设计手动选择芯片弹窗，加入搜索和品牌筛选",
-        "重新设计语言切换弹窗，提供更清晰的语言选中状态"
+      {title:"功能调整",items:[
+        "彻底移除芯片百科入口、百科页面与其专属历代档案，保留主芯片数据库历史型号",
+        "设置页保持两列矩形卡片，性能模式位于第五项、版本信息位于第六项"
       ]},
-      {title:"问题修复",items:[]}
+      {title:"问题修复",items:["修正近三个月芯片数据筛选条件，避免把较早记录混入近期列表"]}
     ]
   },
   {
@@ -1983,8 +1951,14 @@ function isNewChip(c){
 function newBadge(c){return isNewChip(c)?'<span class="new-badge">NEW</span>':""}
 
 function extractRecentChips(allChips){
+  const cutoff=Date.now()-90*24*60*60*1000;
   return allChips
-    .filter(c => c.review || c.official)
+    .filter(c => {
+      if(!(c.review||c.official))return false;
+      const raw=c.date||c.added_date||c.addedAt;
+      const stamp=raw?Date.parse(raw):NaN;
+      return Number.isFinite(stamp)&&stamp<=Date.now()&&stamp>=cutoff;
+    })
     .map(c => ({
       id: c.id || c.name,
       name: c.name,
@@ -2069,7 +2043,12 @@ function renderRecentChips(){
   });
 }
 
-function searchHay(c){return norm(c.name+" "+(c.aliases||[]).join(" ")+" "+(c.year||""))}
+function searchHay(c){
+  const fields=[c.name,c.v,VENDOR_NAMES[c.v],c.brand,c.series,c.model,c.year,c.id,
+    ...(Array.isArray(c.aliases)?c.aliases:[]),...(Array.isArray(c.socModels)?c.socModels:[]),
+    ...(Array.isArray(c.phones)?c.phones.flatMap(phone=>[phone.brand,phone.name,phone.model]):[])];
+  return norm(fields.filter(v=>v!==undefined&&v!==null).join(" "));
+}
 function matchesSearch(c,q){
   if(!q)return true;
   const tokens=q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -2085,15 +2064,7 @@ function filteredChips(){
 }
 
 function renderStats(){
-  const q=CHIPS.filter(c=>c.v==="qualcomm").length;
-  const m=CHIPS.filter(c=>c.v==="mediatek").length;
-  const a=CHIPS.filter(c=>c.v==="apple").length;
-  statsBar.innerHTML=`
-    <div class="stat glass t"><div class="n">${CHIPS.length}</div><div class="l">收录处理器</div></div>
-    <div class="stat glass q"><div class="n">${q}</div><div class="l">骁龙</div></div>
-    <div class="stat glass m"><div class="n">${m}</div><div class="l">天玑</div></div>
-    <div class="stat glass a"><div class="n">${a}</div><div class="l">苹果 A 系列</div></div>
-    <div class="stat glass"><div class="n" id="statSel">${selected.size}</div><div class="l">已选对比</div></div>`;
+  statsBar.innerHTML=`<div class="stat glass t"><div class="n">${CHIPS.length}</div><div class="l">已收录芯片数量</div></div>`;
 }
 
 function buildYearSkeletons(){
@@ -2205,12 +2176,12 @@ function updateBodyScrollLock(){
     document.getElementById("wechatModal").classList.contains("show") ||
     siteModal.classList.contains("show") ||
     detailModal.classList.contains("show") ||
-    document.getElementById("archivePickerBackdrop")?.classList.contains("show") ||
     document.getElementById("languagePickerModal")?.classList.contains("show") ||
     document.getElementById("chipPickerModal")?.classList.contains("show") ||
     document.getElementById("performanceModal")?.classList.contains("show");
   document.body.style.overflow = anyOpen ? "hidden" : "";
   document.body.classList.toggle("island-modal-open",anyOpen);
+  if(!anyOpen)document.body.classList.remove("island-hidden");
 }
 
 function showToast(msg, ms=2200){
@@ -2295,7 +2266,7 @@ function renderSelectionBar(){
     return;
   }
   const chips=Array.from(selected).map(n=>CHIPS.find(c=>c.name===n)).filter(Boolean).sort((a,b)=>b.score-a.score);
-  selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("")+
+  selectionBar.innerHTML=`<span class="selection-heading">已选芯片</span>`+chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <button type="button" class="x" data-name="${escapeHtml(c.name)}" aria-label="移除 ${escapeHtml(c.name)}">×</button></span>`).join("")+
     `<button class="btn btn-danger" id="clearBtn">清空</button>`;
   bindSelectionActions();
   selectionBar.querySelectorAll(".x").forEach(x=>x.onclick=e=>{
@@ -2718,22 +2689,26 @@ function openDetail(name){
     ["厂商", VENDOR_NAMES[c.v]||c.v],
     ["定位", TIER_NAMES[c.tier]||c.tier||"—"],
     ["年份", c.year||"—"],
-    ["<button class=\"term-link\" data-term=\"process\">制程工艺</button>", c.p||"—"],
+    ["制程工艺", c.p||"—"],
     ["最高主频", c.f!=null?c.f+" GHz":"—"],
-    ["<button class=\"term-link\" data-term=\"tdp\">功耗 TDP</button>", c.tdp!=null?c.tdp+" W":"—"],
+    ["功耗 TDP", c.tdp!=null?c.tdp+" W":"—"],
     ["GB6 单核", c.s||"—"],
     ["GB6 多核", c.m||"—"],
     ["综合评分", c.score],
     ["全球排名", "#"+c.globalRank]
   ];
   let html=`<div class="detail-head"><span class="detail-name">${escapeHtml(c.name)}</span><span class="meta-tag vendor-${escapeHtml(c.v)}">${escapeHtml(VENDOR_NAMES[c.v]||c.v)}</span></div>`;
-  html+=`<div class="detail-grid">${cells.map(([k,v])=>`<div class="detail-cell"><div class="k">${String(k).includes("term-link")?k:escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div></div>`).join("")}</div>`;
-  if(c.cores) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="cpu">CPU 架构</button></span><span class="v">${escapeHtml(c.cores)}</span></div>`;
-  if(c.gpu) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="gpu">GPU</button></span><span class="v">${escapeHtml(c.gpu)}</span></div>`;
-  if(c.npu) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="npu">NPU</button></span><span class="v">${escapeHtml(c.npu)}</span></div>`;
-  if(c.isp) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="isp">ISP</button></span><span class="v">${escapeHtml(c.isp)}</span></div>`;
-  if(c.baseband||c.modem) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="baseband">基带</button></span><span class="v">${escapeHtml(c.baseband||c.modem)}</span></div>`;
-  if(c.cache) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="cache">缓存</button></span><span class="v">${escapeHtml(c.cache)}</span></div>`;
+  html+=`<div class="detail-grid">${cells.map(([k,v])=>`<div class="detail-cell"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div></div>`).join("")}</div>`;
+  if(c.cores) html+=`<div class="detail-full"><span class="k">CPU 架构</span><span class="v">${escapeHtml(c.cores)}</span></div>`;
+  if(c.gpu) html+=`<div class="detail-full"><span class="k">GPU</span><span class="v">${escapeHtml(c.gpu)}</span></div>`;
+  if(c.npu) html+=`<div class="detail-full"><span class="k">NPU</span><span class="v">${escapeHtml(c.npu)}</span></div>`;
+  if(c.isp) html+=`<div class="detail-full"><span class="k">ISP</span><span class="v">${escapeHtml(c.isp)}</span></div>`;
+  if(c.baseband||c.modem) html+=`<div class="detail-full"><span class="k">基带</span><span class="v">${escapeHtml(c.baseband||c.modem)}</span></div>`;
+  if(c.cache) html+=`<div class="detail-full"><span class="k">缓存</span><span class="v">${escapeHtml(c.cache)}</span></div>`;
+  const representativeModels=Array.isArray(c.representativeModels)?c.representativeModels:(Array.isArray(c.phones)?c.phones:[]);
+  if(representativeModels.length){
+    html+=`<div class="detail-full representative-models"><span class="k">代表机型</span><span class="v">${representativeModels.map(item=>typeof item==="string"?escapeHtml(item):escapeHtml([item.brand,item.model||item.name].filter(Boolean).join(" "))).filter(Boolean).join("、")}</span></div>`;
+  }
   const offRows=Object.entries(c.official||{});
   const revRows=Object.entries(c.review||{}).filter(([k])=>k!=="verdict");
   if(offRows.length||revRows.length){
@@ -2781,108 +2756,7 @@ detailBody.addEventListener("click",e=>{
   }
 });
 
-const GLOSSARY_TERMS=[
-  {id:"cpu",name:"CPU（中央处理器）",desc:"负责执行系统和应用的大部分通用计算任务。核心数量、架构设计和频率都会影响运算能力，但实际体验还取决于功耗、散热和系统调度。"},
-  {id:"gpu",name:"GPU（图形处理器）",desc:"主要负责图形渲染、游戏画面和并行计算。游戏帧率不仅由 GPU 决定，也会受到屏幕分辨率、散热和游戏优化影响。"},
-  {id:"npu",name:"NPU（神经网络处理器）",desc:"面向人工智能模型推理等任务的专用计算单元，可提升部分 AI 功能的效率；不同厂商的算力口径和测试条件不完全相同。"},
-  {id:"isp",name:"ISP（图像信号处理器）",desc:"处理摄像头传感器采集的原始图像数据，参与降噪、色彩、曝光和 HDR 等流程。最终成像还取决于传感器、镜头和厂商算法。"},
-  {id:"baseband",name:"基带",desc:"负责蜂窝通信相关的信号处理与协议功能，影响手机对移动网络制式、频段和通信能力的支持。"},
-  {id:"cache",name:"缓存",desc:"位于处理器内部或附近的高速存储，用于暂存常用数据，减少访问主存的等待时间。缓存容量和层级设计会影响部分任务表现。"},
-  {id:"process",name:"制程工艺",desc:"描述芯片制造工艺所处的技术节点。不同厂商的节点命名不能简单按数字直接横向等同，节点更小也不保证所有手机都更省电。"},
-  {id:"soc",name:"SoC（系统级芯片）",desc:"把 CPU、GPU、通信、影像等多个功能模块集成在一颗芯片上的设计，是现代智能手机常见的主处理平台。"},
-  {id:"frequency",name:"主频",desc:"处理器核心运行时钟频率的指标之一，通常以 GHz 表示。主频更高不代表综合性能一定更强，还要看架构、核心类型和功耗限制。"},
-  {id:"tdp",name:"TDP（热设计功耗）",desc:"用于描述散热设计所需考虑的热功耗指标。手机芯片并没有统一公开且可直接横向比较的 TDP 测量标准，不能把不同来源的数字简单当作实际耗电。"}
-];
-let archiveMode="brand";
-function renderGlossary(){
-  const el=document.getElementById("glossaryGrid");if(!el)return;
-  el.innerHTML=GLOSSARY_TERMS.map(t=>`<article class="glossary-card" id="glossary-${t.id}"><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p></article>`).join("");
-}
-function initArchiveFilters(){
-  const brand=document.getElementById("archiveBrandSelect"),year=document.getElementById("archiveYearSelect");if(!brand||!year)return;
-  brand.innerHTML='<option value="all">全部品牌</option>'+VENDORS.map(v=>`<option value="${v}">${escapeHtml(VENDOR_NAMES[v]||v)}</option>`).join("");
-  const years=[...new Set(CHIPS.map(c=>Number(c.year)).filter(Number.isFinite))].sort((a,b)=>b-a);
-  year.innerHTML='<option value="all">全部年份</option>'+years.map(y=>`<option value="${y}">${y} 年</option>`).join("");
-  if(typeof syncArchivePickerLabels==="function")syncArchivePickerLabels();
-}
-function renderArchive(){
-  const out=document.getElementById("archiveResults");if(!out)return;
-  const brand=document.getElementById("archiveBrandSelect")?.value||"all";
-  const year=document.getElementById("archiveYearSelect")?.value||"all";
-  const q=norm(document.getElementById("archiveSearch")?.value||"");
-  let list=CHIPS.filter(c=>(!q||norm(c.name+" "+(c.aliases||[]).join(" ")).includes(q)));
-  if(archiveMode==="brand"){
-    if(brand!=="all")list=list.filter(c=>c.v===brand);
-    if(year!=="all")list=list.filter(c=>String(c.year)===year);
-    const groups=new Map();
-    list.sort((a,b)=>(b.year||0)-(a.year||0)||b.score-a.score).forEach(c=>{const k=(brand==="all"?(VENDOR_NAMES[c.v]||c.v)+" · ":"")+`${c.year||"年份待补"} 年`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)});
-    out.innerHTML=groups.size?[...groups].map(([k,arr])=>`<div class="archive-group glass"><div class="archive-group-title">${escapeHtml(k)} · ${arr.length} 款</div>${arr.map(c=>`<button class="archive-chip" data-archive-chip="${escapeHtml(c.name)}"><span>${escapeHtml(c.name)}${newBadge(c)}</span><small>${escapeHtml(TIER_NAMES[c.tier]||c.tier||"定位待补")}</small></button>`).join("")}</div>`).join(""):'<div class="empty-state">没有找到符合条件的芯片</div>';
-  }else{
-    if(year!=="all")list=list.filter(c=>String(c.year)===year);
-    if(brand!=="all")list=list.filter(c=>c.v===brand);
-    const groups=new Map();
-    list.sort((a,b)=>(a.v||"").localeCompare(b.v||"")||b.score-a.score).forEach(c=>{const k=VENDOR_NAMES[c.v]||c.v;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)});
-    out.innerHTML=groups.size?[...groups].map(([k,arr])=>`<div class="archive-group glass"><div class="archive-group-title">${escapeHtml(k)} · ${arr.length} 款</div>${arr.map(c=>`<button class="archive-chip" data-archive-chip="${escapeHtml(c.name)}"><span>${escapeHtml(c.name)}${newBadge(c)}</span><small>${c.year||"年份待补"} 年 · ${escapeHtml(TIER_NAMES[c.tier]||c.tier||"定位待补")}</small></button>`).join("")}</div>`).join(""):'<div class="empty-state">没有找到符合条件的芯片</div>';
-  }
-}
-function setEncyclopediaTab(tab){
-  const glossary=tab!=="archive";
-  document.getElementById("encyGlossaryPanel").style.display=glossary?"block":"none";
-  document.getElementById("encyArchivePanel").style.display=glossary?"none":"block";
-  document.querySelectorAll(".ency-tab").forEach(b=>b.classList.toggle("active",b.dataset.encyTab===(glossary?"glossary":"archive")));
-  if(!glossary)renderArchive();
-}
-document.querySelectorAll(".ency-tab").forEach(b=>b.addEventListener("click",()=>setEncyclopediaTab(b.dataset.encyTab)));
-document.querySelectorAll(".archive-mode-btn").forEach(b=>b.addEventListener("click",()=>{archiveMode=b.dataset.archiveMode;document.querySelectorAll(".archive-mode-btn").forEach(x=>x.classList.toggle("active",x===b));renderArchive()}));
-document.getElementById("archiveBrandSelect").addEventListener("change",renderArchive);
-document.getElementById("archiveYearSelect").addEventListener("change",renderArchive);
-document.getElementById("archiveSearch").addEventListener("input",renderArchive);
-
-/* 自定义品牌/年份选择面板，避免调用老式系统原生下拉弹窗。 */
-const archivePickerBackdrop=document.getElementById("archivePickerBackdrop");
-const archivePickerTitle=document.getElementById("archivePickerTitle");
-const archivePickerOptions=document.getElementById("archivePickerOptions");
-let activeArchivePicker="brand";
-function syncArchivePickerLabels(){
-  const brand=document.getElementById("archiveBrandSelect"),year=document.getElementById("archiveYearSelect");
-  document.getElementById("archiveBrandValue").textContent=brand.selectedOptions[0]?.textContent||"全部品牌";
-  document.getElementById("archiveYearValue").textContent=year.selectedOptions[0]?.textContent||"全部年份";
-}
-function openArchivePicker(kind){
-  activeArchivePicker=kind;
-  const select=document.getElementById(kind==="brand"?"archiveBrandSelect":"archiveYearSelect");
-  archivePickerTitle.textContent=kind==="brand"?"选择芯片品牌":"选择发布年份";
-  archivePickerOptions.innerHTML=[...select.options].map(opt=>`<button type="button" class="archive-picker-option${opt.selected?" active":""}" data-picker-value="${escapeHtml(opt.value)}"><span>${escapeHtml(opt.textContent)}</span>${opt.selected?'<span class="option-check">✓</span>':''}</button>`).join("");
-  archivePickerBackdrop.classList.add("show");
-  archivePickerBackdrop.setAttribute("aria-hidden","false");
-  updateBodyScrollLock();
-}
-function closeArchivePicker(){
-  archivePickerBackdrop.classList.remove("show");
-  archivePickerBackdrop.setAttribute("aria-hidden","true");
-  updateBodyScrollLock();
-}
-document.getElementById("archiveBrandTrigger").addEventListener("click",()=>openArchivePicker("brand"));
-document.getElementById("archiveYearTrigger").addEventListener("click",()=>openArchivePicker("year"));
-document.getElementById("archivePickerClose").addEventListener("click",closeArchivePicker);
-archivePickerBackdrop.addEventListener("click",e=>{if(e.target===archivePickerBackdrop)closeArchivePicker();});
-archivePickerOptions.addEventListener("click",e=>{
-  const option=e.target.closest("[data-picker-value]");if(!option)return;
-  const select=document.getElementById(activeArchivePicker==="brand"?"archiveBrandSelect":"archiveYearSelect");
-  select.value=option.dataset.pickerValue;
-  select.dispatchEvent(new Event("change",{bubbles:true}));
-  syncArchivePickerLabels();
-  closeArchivePicker();
-});
-document.getElementById("archiveResults").addEventListener("click",e=>{const b=e.target.closest("[data-archive-chip]");if(b)openDetail(b.dataset.archiveChip)});
-detailBody.addEventListener("click",e=>{
-  const term=e.target.closest("[data-term]");if(!term)return;
-  const id=term.dataset.term;closeDetailModal();switchView("encyclopedia");setEncyclopediaTab("glossary");
-  requestAnimationFrame(()=>document.getElementById("glossary-"+id)?.scrollIntoView({behavior:"smooth",block:"center"}));
-});
-renderGlossary();
-
-const VIEW_ORDER={recent:0,compare:1,encyclopedia:2,settings:3};
+const VIEW_ORDER={recent:0,compare:1,settings:2};
 function switchView(view, opts){
   const current=document.querySelector(".view-section.active");
   const next=document.getElementById("view-"+view);
@@ -2917,9 +2791,6 @@ function switchView(view, opts){
       Object.keys(openYearByVendor).forEach(v=>openYearByVendor[v]=null);
     }
     requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()});
-  }
-  if(view==="encyclopedia"){
-    requestAnimationFrame(()=>{renderArchive()});
   }
 }
 document.querySelectorAll(".floating-island .island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
@@ -3379,7 +3250,7 @@ document.getElementById("openVersionSettings").addEventListener("click",()=>{
 });
 
 /* ===== 浮岛拖动切换：拖到哪个入口上方，松手就进入哪个模块 ===== */
-const SWIPE_ORDER=["recent","compare","encyclopedia","settings"];
+const SWIPE_ORDER=["recent","compare","settings"];
 const islands=[...document.querySelectorAll(".floating-island")];
 let islandDrag=null;
 let suppressIslandClickUntil=0;
@@ -3445,7 +3316,7 @@ islands.forEach(island=>{
 /* 页面纵向手势：手指滑动期间隐藏，抬起即恢复；不等待惯性滚动结束。 */
 let pageTouch=null;
 document.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1||e.target.closest(".floating-island")||e.target.closest(".archive-picker-sheet"))return;
+  if(e.touches.length!==1||e.target.closest(".floating-island,.picker-sheet,.bg-modal-card,.table-modal"))return;
   const t=e.touches[0];pageTouch={x:t.clientX,y:t.clientY,vertical:false};
 },{passive:true,capture:true});
 document.addEventListener("touchmove",e=>{
@@ -3473,7 +3344,11 @@ function cleanupBackgroundTasks(){
   closeSiteModal();
   closeDetailModal();
   closeChartModal();
-  if(typeof closeArchivePicker==="function")closeArchivePicker();
+  if(typeof closePicker==="function"){
+    if(typeof languagePickerModal!=="undefined")closePicker(languagePickerModal);
+    if(typeof chipPickerModal!=="undefined")closePicker(chipPickerModal);
+  }
+  document.getElementById("performanceModal")?.classList.remove("show");
   if(tableModal.classList.contains("show")){
     tableModal.classList.remove("show");
   }
@@ -3507,20 +3382,20 @@ async function fetchJSON(url){
 const I18N={
   zh:{},
   en:{
-    "近三个月芯片发布数据":"Chip Releases · Last 3 Months","官方 vs 博主实测":"Official vs Independent Tests","设置":"Settings","外观与关于":"Appearance & About","调整页面外观、查看版本信息与联系方式。":"Customize appearance, view version information and contact details.","访问网站":"Open Website","打开在线版网页":"Open the web version","数据纠错反馈":"Data Feedback","发现参数有误可反馈给作者":"Report incorrect specifications","外观与背景":"Appearance & Background","切换深色模式与背景主题":"Theme and background settings","版本":"Version","查看版本号与更新内容":"View version and release notes","品牌官方网站":"Official Websites","语言 / Language":"Language","简体中文 · English · 日本語":"Chinese · English · Japanese","我的手机芯片":"My Phone Chip","正在检测设备…":"Detecting device…","尚未识别":"Not identified","查看我的芯片":"View My Chip","加入对比":"Add to Comparison","复制网页链接":"Copy Website Link","已复制网页链接":"Website link copied","历史更新日志":"Version History","本次更新内容":"What's New","当前版本":"Current Version","对比结果分享":"Share Comparison","生成对比分享图片":"Create Comparison Image","处理器列表":"Processor List","指标图表":"Charts","对比结论":"Comparison Summary","柱状图":"Bar Chart","六维雷达图":"Six-Axis Radar","定位":"Tier","全部":"All","旗舰":"Flagship","次旗舰":"Upper Midrange","中端":"Midrange","入门":"Entry","最高主频":"Peak Clock","功耗 TDP":"Power TDP","综合评分":"Overall Score","GB6 单核":"GB6 Single-Core","GB6 多核":"GB6 Multi-Core","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","芯片百科":"Chip Encyclopedia","名词解释":"Glossary","历代芯片档案":"Chip Archive","按品牌查看":"By Brand","按年份查看":"By Year","搜索芯片型号":"Search chip model","淡色模式":"Light Mode","深色模式":"Dark Mode","性能模式":"Performance Mode","自动、标准、均衡与流畅模式":"Auto, Standard, Balanced and Smooth modes","选择运行档位":"Choose a performance mode","适配不同设备":"For different devices","选择界面语言":"Choose display language","更改后立即应用到整个页面":"Changes apply across the page immediately","手动选择芯片":"Select a chip manually","搜索型号，或按品牌筛选":"Search by model or filter by brand","搜索芯片名称…":"Search chip name…","选择芯片":"Select chip","没有找到匹配的芯片":"No matching chips found","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"Moved Performance Mode into its own settings card and repositioned Version.","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"Redesigned the manual chip picker with search and brand filters.","重新设计语言切换弹窗，提供更清晰的语言选中状态":"Redesigned the language picker with clearer selection states.","自动":"Auto","标准":"Standard","均衡":"Balanced","流畅":"Smooth","查看历史版本":"View all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its full release notes.","返回当前版本":"Back to Current Version","返回历史版本":"Back to Version History",
-    "按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。":"Sorted by recent review date, with official specifications and independent test results.",
+    "近三个月芯片发布数据":"Chip Releases · Last 3 Months","官方 vs 博主实测":"Official vs Independent Tests","设置":"Settings","外观与关于":"Appearance & About","调整页面外观、查看版本信息与联系方式。":"Customize appearance, view version information and contact details.","访问网站":"Open Website","打开在线版网页":"Open the web version","数据纠错反馈":"Data Feedback","发现参数有误可反馈给作者":"Report incorrect specifications","外观与背景":"Appearance & Background","切换深色模式与背景主题":"Theme and background settings","版本":"Version","查看版本号与更新内容":"View version and release notes","品牌官方网站":"Official Websites","语言 / Language":"Language","简体中文 · English · 日本語":"Chinese · English · Japanese","我的手机芯片":"My Phone Chip","正在检测设备…":"Detecting device…","尚未识别":"Not identified","查看我的芯片":"View My Chip","加入对比":"Add to Comparison","复制网页链接":"Copy Website Link","已复制网页链接":"Website link copied","历史更新日志":"Version History","本次更新内容":"What's New","当前版本":"Current Version","对比结果分享":"Share Comparison","生成对比分享图片":"Create Comparison Image","所有芯片":"Processor List","指标图表":"Charts","对比结论":"Comparison Summary","柱状图":"Bar Chart","六维雷达图":"Six-Axis Radar","定位":"Tier","全部":"All","旗舰":"Flagship","次旗舰":"Upper Midrange","中端":"Midrange","入门":"Entry","最高主频":"Peak Clock","功耗 TDP":"Power TDP","综合评分":"Overall Score","GB6 单核":"GB6 Single-Core","GB6 多核":"GB6 Multi-Core","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"Light Mode","深色模式":"Dark Mode","性能模式":"Performance Mode","自动、标准、均衡与流畅模式":"Auto, Standard, Balanced and Smooth modes","选择运行档位":"Choose a performance mode","适配不同设备":"For different devices","选择界面语言":"Choose display language","更改后立即应用到整个页面":"Changes apply across the page immediately","手动选择芯片":"Select a chip manually","搜索型号，或按品牌筛选":"Search by model or filter by brand","搜索芯片名称…":"Search chip name…","选择芯片":"Select chip","没有找到匹配的芯片":"No matching chips found","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"Moved Performance Mode into its own settings card and repositioned Version.","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"Redesigned the manual chip picker with search and brand filters.","重新设计语言切换弹窗，提供更清晰的语言选中状态":"Redesigned the language picker with clearer selection states.","自动":"Auto","标准":"Standard","均衡":"Balanced","流畅":"Smooth","查看历史版本":"View all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its full release notes.","返回当前版本":"Back to Current Version","返回历史版本":"Back to Version History",
+    "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"Sorted by recent review date, with official specifications and independent test results.",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"Data note: Official specifications and selected third-party test results are provided for comparison reference.",
-    "正在加载芯片数据...":"Loading chip data...","无法识别？手动选择芯片":"Not detected? Select a chip manually","快速模板":"Quick Presets","旗舰对比":"Flagship Comparison","2026 新款":"2026 Models","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"Compare selected chips by value, or preview the first 15 filtered chips.","柱状图最多对比 8 款处理器。":"Bar chart supports up to 8 processors.","重置":"Reset","放大 / 横屏查看":"Expand / Landscape","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"No processors selected. Expand a brand and year to choose up to 8 chips.","根据已选芯片自动生成":"Automatically generated from selected chips","请选择至少一款处理器，柱状图和对比表会同步更新。":"Select at least one processor to update the chart and comparison table.","按厂商 → 年份分组，评分从高到低":"Grouped by brand and year, sorted by score","看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。":"Explore chip technologies and browse processors by brand or year.","全部品牌":"All Brands","全部年份":"All Years","发布年份":"Release Year","选择品牌":"Select Brand","搜索芯片型号":"Search chip model","档案内容来自当前 chips.json 已收录的数据。尚未录入的历史型号不会自动出现，可在原有数据文件中补充。":"The archive reflects chips currently listed in chips.json. Older unlisted models will not appear automatically.","当前版本更新记录":"Current release notes","查看所有历代版本更新记录":"Browse all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its complete release notes.","添加作者微信":"Add Author on WeChat","复制":"Copy","淡色模式":"Light Mode","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"Background themes are unavailable in dark mode and return when light mode is restored.","改善不同设备的运行流畅度":"Tune performance for different devices","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"Auto mode selects visual effects based on the processor release year. You can also choose manually.","如网址无法使用，请使用APP":"If the website is unavailable, please use the app","正在加载芯片档案…":"Loading chip archive…","当前筛选下没有匹配的处理器":"No processors match the current filters","无匹配":"No matches","最佳：":"Best: ","款":"chips","年":"","分":"pts","已选对比":"Selected","收录处理器":"Processors","苹果 A 系列":"Apple A-Series","处理器":"Processor","厂商":"Brand","年份":"Year","制程":"Process","CPU 架构":"CPU Architecture","功耗":"Power","综合评分第一":"Top Overall Score","GB6 单核最强":"Best GB6 Single-Core","GB6 多核最强":"Best GB6 Multi-Core","最高主频":"Peak Clock","无法识别当前设备的芯片型号":"Unable to identify this device's processor",
-    "按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。":"Sorted by review date, with official specs and independent test results.",
+    "正在加载芯片数据...":"Loading chip data...","无法识别？手动选择芯片":"Not detected? Select a chip manually","快速模板":"Quick Presets","旗舰对比":"Flagship Comparison","2026 新款":"2026 Models","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"Compare selected chips by value, or preview the first 15 filtered chips.","柱状图最多对比 8 款处理器。":"Bar chart supports up to 8 processors.","重置":"Reset","放大 / 横屏查看":"Expand / Landscape","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"No processors selected. Expand a brand and year to choose up to 8 chips.","根据已选芯片自动生成":"Automatically generated from selected chips","请选择至少一款处理器，柱状图和对比表会同步更新。":"Select at least one processor to update the chart and comparison table.","按厂商 → 年份分组，评分从高到低":"Grouped by brand and year, sorted by score","当前版本更新记录":"Current release notes","查看所有历代版本更新记录":"Browse all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its complete release notes.","添加作者微信":"Add Author on WeChat","复制":"Copy","淡色模式":"Light Mode","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"Background themes are unavailable in dark mode and return when light mode is restored.","改善不同设备的运行流畅度":"Tune performance for different devices","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"Auto mode selects visual effects based on the processor release year. You can also choose manually.","如网址无法使用，请使用APP":"If the website is unavailable, please use the app","款":"chips","年":"","分":"pts","已选对比":"Selected","收录处理器":"Processors","苹果 A 系列":"Apple A-Series","处理器":"Processor","厂商":"Brand","年份":"Year","制程":"Process","CPU 架构":"CPU Architecture","功耗":"Power","综合评分第一":"Top Overall Score","GB6 单核最强":"Best GB6 Single-Core","GB6 多核最强":"Best GB6 Multi-Core","最高主频":"Peak Clock","无法识别当前设备的芯片型号":"Unable to identify this device's processor",
+    "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"Sorted by review date, with official specs and independent test results.",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"Data note: Official specifications and selected third-party test results are provided for reference.",
-    "芯片":"Chips","对比":"Compare","芯片百科":"Chip Encyclopedia","设置":"Settings","收录处理器":"Processors","已选对比":"Selected","处理器列表":"Processor List","处理器":"Processor","厂商":"Brand","年份":"Year","制程":"Process","CPU 架构":"CPU Architecture","功耗":"Power","综合评分":"Overall Score","全部品牌":"All Brands","全部年份":"All Years","简体中文":"Simplified Chinese","历史更新日志":"Version History","新增功能":"New Features","体验优化":"Experience Improvements","问题修复":"Bug Fixes","本版暂无单独列出的内容":"No separate fixes listed for this release",
+    "芯片":"Chips","对比":"Compare","设置":"Settings","收录处理器":"Processors","已选对比":"Selected","所有芯片":"Processor List","处理器":"Processor","厂商":"Brand","年份":"Year","制程":"Process","CPU 架构":"CPU Architecture","功耗":"Power","综合评分":"Overall Score","简体中文":"Simplified Chinese","历史更新日志":"Version History","新增功能":"New Features","体验优化":"Experience Improvements","问题修复":"Bug Fixes","本版暂无单独列出的内容":"No separate fixes listed for this release",
     "新增网页链接复制，可在访问网站窗口中一键复制在线版网址":"Added one-tap copying of the online website URL.",
     "新增芯片对比结果图片生成与系统分享，便于保存和转发":"Added comparison image generation and system sharing.",
     "新增我的手机芯片入口，支持设备信息匹配及手动选择后加入对比":"Added My Phone Chip with device matching and manual selection.",
     "骁龙、天玑、苹果品牌列表改为默认全部收起，用户点击后再展开":"Brand lists now start collapsed and expand on tap.",
     "设置页面调整为双列矩形卡片，并增加中文、英语、日语语言选择":"Settings now use a two-column card layout and support Chinese, English and Japanese.",
     "优化深色模式下的液态玻璃浮岛，降低偏白高光与边框亮度，使其更贴合深色界面":"Refined the liquid-glass island in dark mode by reducing pale highlights and border brightness.",
-    "增强芯片百科 CPU、GPU、NPU 等讲解卡片在浅色模式下的边框辨识度，并修正深色模式下边框和文字对比度":"Improved borders on CPU, GPU and NPU glossary cards in light mode and corrected text and border contrast in dark mode.",
+    
     "移除浮岛液态玻璃上层多余的淡色椭圆高光装饰，保留主体折射与镜片放大效果":"Removed an extra pale oval highlight while preserving the main refraction and lens magnification.",
     "降低浮岛玻璃的高斯模糊强度，让背景更通透、细节更容易辨认，同时保留液态玻璃质感":"Reduced island blur for a clearer background while preserving the liquid-glass appearance.",
     "增强高画质浮岛液态玻璃的光线折射表现，提升背景光线扭曲、色散与动态高光层次":"Enhanced refraction, light distortion, dispersion and dynamic highlights in high-quality liquid glass.",
@@ -3533,9 +3408,9 @@ const I18N={
     "恢复高画质完整液态玻璃效果；均衡与流畅模式继续完全关闭液态玻璃":"Restored the full high-quality liquid-glass effect while keeping it disabled in Balanced and Smooth modes.",
     "调整页面纵向滑动时浮岛隐藏、手指抬起立即重新显示的逻辑":"Updated island visibility during vertical scrolling so it reappears as soon as the finger lifts.",
     "打开置顶弹窗时自动隐藏浮岛，关闭弹窗后恢复显示":"Automatically hides the island while a modal is open and restores it when closed.",
-    "重新设计历代芯片档案的品牌与年份选择面板，保留原有筛选功能":"Redesigned the brand and year selectors in the chip archive while preserving filtering.",
-    "新增芯片百科，提供 CPU、GPU、NPU、ISP、基带、缓存及制程工艺等名词解释":"Added a chip encyclopedia covering CPU, GPU, NPU, ISP, modem, cache and process terminology.",
-    "新增历代芯片档案，支持按品牌或年份浏览 chips.json 中已收录的芯片":"Added a chip archive for browsing chips in chips.json by brand or year.",
+    
+    
+    
     "新增芯片 NEW 标识，依据 added_date 字段显示 30 天":"Added a NEW badge displayed for 30 days based on the added_date field.",
     "新增一键回到顶部、纯白壁纸，并改善页面边界滚动体验":"Added a back-to-top button and pure-white background, and improved edge scrolling.",
     "调整底部浮岛入口，品牌官方网站移动至设置页面底部":"Updated bottom-island navigation and moved brand websites to the bottom of Settings.",
@@ -3556,16 +3431,16 @@ const I18N={
     "图表支持点击查看详情、图例隐藏厂商及全屏横屏查看":"Charts support detail viewing, hiding brands via the legend and full-screen landscape mode.",
     "提供品牌官网入口、数据纠错反馈及作者微信入口":"Added brand website links, data feedback and an author WeChat contact entry.",
     "更新日志改为当前版本、历史版本列表、指定版本详情三级结构":"Release notes now have current release, version history and version detail views.",
-    "已自动识别设备芯片":"Device chip identified automatically","设备返回：":"Device reports: ","浏览器无法读取 SoC，可手动选择":"This browser cannot read the SoC. Select a chip manually.","已手动选择芯片":"Chip selected manually","等待选择":"Waiting for selection","请先自动识别或手动选择芯片":"Identify or select a chip first","这款芯片已经在对比列表中":"This chip is already in the comparison","请先选择要对比的芯片":"Select chips to compare first","图片生成失败，请重试":"Could not generate the image. Please try again.","对比图片已生成":"Comparison image generated","暂无近期芯片数据":"No recent chip data","最近评测：":"Latest review: ","厂家官方数据":"Official Manufacturer Data","博主实测数据":"Independent Test Results","发布会 / 官网":"Launch Event / Website","第三方测试":"Third-party Tests","已关联 · 综合 #":"Linked · Overall #","未关联":"Not linked","机型：":"Device: ","系统：":"System: ","跑分版本：":"Benchmark version: ","数据有误？反馈纠错":"Incorrect data? Send feedback","制程工艺":"Process Technology","全球排名":"Global Rank","名词解释 · 历代档案":"Glossary · Chip Archive","看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。":"Learn key chip technologies and browse processors by brand or year.","CPU（中央处理器）":"CPU (Central Processing Unit)","负责执行系统和应用的大部分通用计算任务。核心数量、架构设计和频率都会影响运算能力，但实际体验还取决于功耗、散热和系统调度。":"Handles most general computing tasks. Core count, architecture and frequency matter, while power, cooling and scheduling also affect real-world performance.","GPU（图形处理器）":"GPU (Graphics Processing Unit)","主要负责图形渲染、游戏画面和并行计算。游戏帧率不仅由 GPU 决定，也会受到屏幕分辨率、散热和游戏优化影响。":"Handles graphics, games and parallel computing. Frame rates also depend on resolution, cooling and game optimization.","NPU（神经网络处理器）":"NPU (Neural Processing Unit)","面向人工智能模型推理等任务的专用计算单元，可提升部分 AI 功能的效率；不同厂商的算力口径和测试条件不完全相同。":"A dedicated unit for AI inference that can accelerate some AI features. Performance metrics and test conditions vary by vendor.","ISP（图像信号处理器）":"ISP (Image Signal Processor)","处理摄像头传感器采集的原始图像数据，参与降噪、色彩、曝光和 HDR 等流程。最终成像还取决于传感器、镜头和厂商算法。":"Processes raw camera sensor data for noise reduction, color, exposure and HDR. Final image quality also depends on sensors, lenses and software.","基带":"Modem / Baseband","负责蜂窝通信相关的信号处理与协议功能，影响手机对移动网络制式、频段和通信能力的支持。":"Handles cellular signal processing and protocols, affecting supported network standards, bands and connectivity.","缓存":"Cache","位于处理器内部或附近的高速存储，用于暂存常用数据，减少访问主存的等待时间。缓存容量和层级设计会影响部分任务表现。":"Fast memory in or near the processor that stores frequently used data. Capacity and cache hierarchy can affect some workloads.","制程工艺":"Manufacturing Process","描述芯片制造工艺所处的技术节点。不同厂商的节点命名不能简单按数字直接横向等同，节点更小也不保证所有手机都更省电。":"Describes a semiconductor manufacturing node. Node names are not directly comparable across vendors, and a smaller number does not guarantee lower power use.","主频":"Clock Frequency","处理器核心运行时钟频率的指标之一，通常以 GHz 表示。主频更高不代表综合性能一定更强，还要看架构、核心类型和功耗限制。":"A processor clock-rate metric, usually shown in GHz. Higher frequency alone does not guarantee better overall performance.","TDP（热设计功耗）":"TDP (Thermal Design Power)","用于描述散热设计所需考虑的热功耗指标。手机芯片并没有统一公开且可直接横向比较的 TDP 测量标准，不能把不同来源的数字简单当作实际耗电。":"A thermal design metric. Mobile chips lack a single public TDP standard, so figures from different sources should not be treated as actual power consumption."
+    "已自动识别设备芯片":"Device chip identified automatically","设备返回：":"Device reports: ","浏览器无法读取 SoC，可手动选择":"This browser cannot read the SoC. Select a chip manually.","已手动选择芯片":"Chip selected manually","等待选择":"Waiting for selection","请先自动识别或手动选择芯片":"Identify or select a chip first","这款芯片已经在对比列表中":"This chip is already in the comparison","请先选择要对比的芯片":"Select chips to compare first","图片生成失败，请重试":"Could not generate the image. Please try again.","对比图片已生成":"Comparison image generated","暂无近期芯片数据":"No recent chip data","最近评测：":"Latest review: ","厂家官方数据":"Official Manufacturer Data","博主实测数据":"Independent Test Results","发布会 / 官网":"Launch Event / Website","第三方测试":"Third-party Tests","已关联 · 综合 #":"Linked · Overall #","未关联":"Not linked","机型：":"Device: ","系统：":"System: ","跑分版本：":"Benchmark version: ","数据有误？反馈纠错":"Incorrect data? Send feedback","制程工艺":"Process Technology","全球排名":"Global Rank","制程工艺":"Manufacturing Process",
   },
   ja:{
-    "近三个月芯片发布数据":"過去3か月のチップ発表","官方 vs 博主实测":"公式仕様と第三者実測","设置":"設定","外观与关于":"外観・情報","调整页面外观、查看版本信息与联系方式。":"外観、バージョン情報、連絡先を設定します。","访问网站":"ウェブサイトを開く","打开在线版网页":"ウェブ版を開く","数据纠错反馈":"データ修正の報告","发现参数有误可反馈给作者":"仕様の誤りを報告","外观与背景":"外観と背景","切换深色模式与背景主题":"テーマと背景を変更","版本":"バージョン","查看版本号与更新内容":"バージョンと更新内容","品牌官方网站":"各ブランド公式サイト","语言 / Language":"言語","简体中文 · English · 日本語":"中国語・英語・日本語","我的手机芯片":"自分のスマートフォンのチップ","正在检测设备…":"端末を確認中…","尚未识别":"未認識","查看我的芯片":"自分のチップを見る","加入对比":"比較に追加","复制网页链接":"ウェブリンクをコピー","已复制网页链接":"リンクをコピーしました","历史更新日志":"更新履歴","本次更新内容":"今回の更新内容","当前版本":"現在のバージョン","对比结果分享":"比較結果を共有","生成对比分享图片":"比較画像を作成","处理器列表":"プロセッサ一覧","指标图表":"指標チャート","对比结论":"比較結果","柱状图":"棒グラフ","六维雷达图":"6軸レーダーチャート","定位":"クラス","全部":"すべて","旗舰":"フラッグシップ","次旗舰":"準フラッグシップ","中端":"ミドルレンジ","入门":"エントリー","最高主频":"最大クロック","功耗 TDP":"消費電力 TDP","综合评分":"総合スコア","GB6 单核":"GB6 シングル","GB6 多核":"GB6 マルチ","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","芯片百科":"チップ百科","名词解释":"用語解説","历代芯片档案":"歴代チップ一覧","按品牌查看":"ブランド別","按年份查看":"年別","搜索芯片型号":"チップ名を検索","淡色模式":"ライトモード","深色模式":"ダークモード","性能模式":"パフォーマンス","自动、标准、均衡与流畅模式":"自動・標準・バランス・スムーズモード","选择运行档位":"パフォーマンスモードを選択","适配不同设备":"さまざまな端末に対応","选择界面语言":"表示言語を選択","更改后立即应用到整个页面":"変更はページ全体にすぐ反映されます","手动选择芯片":"チップを手動で選択","搜索型号，或按品牌筛选":"モデルを検索、またはブランドで絞り込み","搜索芯片名称…":"チップ名を検索…","选择芯片":"チップを選択","没有找到匹配的芯片":"一致するチップがありません","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"パフォーマンスモードを独立した設定カードに移動し、バージョン情報の位置を調整しました。","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"チップ手動選択画面を再設計し、検索とブランド絞り込みを追加しました。","重新设计语言切换弹窗，提供更清晰的语言选中状态":"言語選択画面を再設計し、選択状態を分かりやすくしました。","自动":"自動","标准":"標準","均衡":"バランス","流畅":"スムーズ","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して更新内容を確認します。","返回当前版本":"現在のバージョンに戻る","返回历史版本":"履歴に戻る",
-    "按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。":"評価日の新しい順に、公式仕様と第三者の実測結果を表示します。",
+    "近三个月芯片发布数据":"過去3か月のチップ発表","官方 vs 博主实测":"公式仕様と第三者実測","设置":"設定","外观与关于":"外観・情報","调整页面外观、查看版本信息与联系方式。":"外観、バージョン情報、連絡先を設定します。","访问网站":"ウェブサイトを開く","打开在线版网页":"ウェブ版を開く","数据纠错反馈":"データ修正の報告","发现参数有误可反馈给作者":"仕様の誤りを報告","外观与背景":"外観と背景","切换深色模式与背景主题":"テーマと背景を変更","版本":"バージョン","查看版本号与更新内容":"バージョンと更新内容","品牌官方网站":"各ブランド公式サイト","语言 / Language":"言語","简体中文 · English · 日本語":"中国語・英語・日本語","我的手机芯片":"自分のスマートフォンのチップ","正在检测设备…":"端末を確認中…","尚未识别":"未認識","查看我的芯片":"自分のチップを見る","加入对比":"比較に追加","复制网页链接":"ウェブリンクをコピー","已复制网页链接":"リンクをコピーしました","历史更新日志":"更新履歴","本次更新内容":"今回の更新内容","当前版本":"現在のバージョン","对比结果分享":"比較結果を共有","生成对比分享图片":"比較画像を作成","所有芯片":"プロセッサ一覧","搜索芯片名称、品牌、系列、型号或年份…":"チップ名、ブランド、シリーズ、モデル、年で検索…","指标图表":"指標チャート","对比结论":"比較結果","柱状图":"棒グラフ","六维雷达图":"6軸レーダーチャート","定位":"クラス","全部":"すべて","旗舰":"フラッグシップ","次旗舰":"準フラッグシップ","中端":"ミドルレンジ","入门":"エントリー","最高主频":"最大クロック","功耗 TDP":"消費電力 TDP","综合评分":"総合スコア","GB6 单核":"GB6 シングル","GB6 多核":"GB6 マルチ","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"ライトモード","深色模式":"ダークモード","性能模式":"パフォーマンス","自动、标准、均衡与流畅模式":"自動・標準・バランス・スムーズモード","选择运行档位":"パフォーマンスモードを選択","适配不同设备":"さまざまな端末に対応","选择界面语言":"表示言語を選択","更改后立即应用到整个页面":"変更はページ全体にすぐ反映されます","手动选择芯片":"チップを手動で選択","搜索型号，或按品牌筛选":"モデルを検索、またはブランドで絞り込み","搜索芯片名称…":"チップ名を検索…","选择芯片":"チップを選択","没有找到匹配的芯片":"一致するチップがありません","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"パフォーマンスモードを独立した設定カードに移動し、バージョン情報の位置を調整しました。","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"チップ手動選択画面を再設計し、検索とブランド絞り込みを追加しました。","重新设计语言切换弹窗，提供更清晰的语言选中状态":"言語選択画面を再設計し、選択状態を分かりやすくしました。","自动":"自動","标准":"標準","均衡":"バランス","流畅":"スムーズ","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して更新内容を確認します。","返回当前版本":"現在のバージョンに戻る","返回历史版本":"履歴に戻る",
+    "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"評価日の新しい順に、公式仕様と第三者の実測結果を表示します。",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"データ注記：メーカーの公式仕様と第三者の実測値を比較参考として掲載しています。",
-    "正在加载芯片数据...":"チップデータを読み込み中…","无法识别？手动选择芯片":"認識できない場合は手動で選択","快速模板":"クイック比較","旗舰对比":"フラッグシップ比較","2026 新款":"2026年モデル","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"選択したチップを数値で比較。未選択時は絞り込み上位15件を表示します。","柱状图最多对比 8 款处理器。":"棒グラフは最大8製品を比較できます。","重置":"リセット","放大 / 横屏查看":"拡大・横向き表示","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"チップが未選択です。ブランドと年を開いて選択してください（最大8件）。","根据已选芯片自动生成":"選択したチップから自動生成","请选择至少一款处理器，柱状图和对比表会同步更新。":"チップを1つ以上選択すると、チャートと比較表が更新されます。","按厂商 → 年份分组，评分从高到低":"ブランド・年別、スコア順","看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。":"チップ技術を学び、ブランドや年別に製品を検索できます。","全部品牌":"すべてのブランド","全部年份":"すべての年","发布年份":"発売年","选择品牌":"ブランドを選択","搜索芯片型号":"チップ名を検索","档案内容来自当前 chips.json 已收录的数据。尚未录入的历史型号不会自动出现，可在原有数据文件中补充。":"アーカイブは chips.json の登録データに基づきます。未登録の旧モデルは表示されません。","当前版本更新记录":"現在のリリースノート","查看所有历代版本更新记录":"過去のリリースをすべて表示","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して詳細を確認します。","添加作者微信":"作者のWeChatを追加","复制":"コピー","淡色模式":"ライトモード","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"ダークモードでは背景テーマを使用できません。ライトモードに戻すと復元されます。","改善不同设备的运行流畅度":"端末に合わせて動作を調整","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"自動モードはチップの発売年に応じて表示品質を選択します。手動変更も可能です。","如网址无法使用，请使用APP":"ウェブサイトを利用できない場合はアプリをご利用ください","正在加载芯片档案…":"チップ一覧を読み込み中…","当前筛选下没有匹配的处理器":"条件に一致するチップがありません","无匹配":"一致なし","最佳：":"最高：","款":"件","年":"年","分":"点","已选对比":"選択中","收录处理器":"登録チップ","苹果 A 系列":"Apple Aシリーズ","处理器":"プロセッサ","厂商":"メーカー","年份":"年","制程":"プロセス","CPU 架构":"CPUアーキテクチャ","功耗":"消費電力","综合评分第一":"総合スコア1位","GB6 单核最强":"GB6シングル最高","GB6 多核最强":"GB6マルチ最高","最高主频":"最大クロック","无法识别当前设备的芯片型号":"端末のチップを特定できません",
-    "按最近评测日期从新到旧，左侧官方规格，右侧第三方实测汇总。":"評価日の新しい順に、公式仕様と第三者の実測結果を表示します。",
+    "正在加载芯片数据...":"チップデータを読み込み中…","无法识别？手动选择芯片":"認識できない場合は手動で選択","快速模板":"クイック比較","旗舰对比":"フラッグシップ比較","2026 新款":"2026年モデル","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"選択したチップを数値で比較。未選択時は絞り込み上位15件を表示します。","柱状图最多对比 8 款处理器。":"棒グラフは最大8製品を比較できます。","重置":"リセット","放大 / 横屏查看":"拡大・横向き表示","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"チップが未選択です。ブランドと年を開いて選択してください（最大8件）。","根据已选芯片自动生成":"選択したチップから自動生成","请选择至少一款处理器，柱状图和对比表会同步更新。":"チップを1つ以上選択すると、チャートと比較表が更新されます。","按厂商 → 年份分组，评分从高到低":"ブランド・年別、スコア順","当前版本更新记录":"現在のリリースノート","查看所有历代版本更新记录":"過去のリリースをすべて表示","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して詳細を確認します。","添加作者微信":"作者のWeChatを追加","复制":"コピー","淡色模式":"ライトモード","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"ダークモードでは背景テーマを使用できません。ライトモードに戻すと復元されます。","改善不同设备的运行流畅度":"端末に合わせて動作を調整","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"自動モードはチップの発売年に応じて表示品質を選択します。手動変更も可能です。","如网址无法使用，请使用APP":"ウェブサイトを利用できない場合はアプリをご利用ください","款":"件","年":"年","分":"点","已选对比":"選択中","收录处理器":"登録チップ","苹果 A 系列":"Apple Aシリーズ","处理器":"プロセッサ","厂商":"メーカー","年份":"年","制程":"プロセス","CPU 架构":"CPUアーキテクチャ","功耗":"消費電力","综合评分第一":"総合スコア1位","GB6 单核最强":"GB6シングル最高","GB6 多核最强":"GB6マルチ最高","最高主频":"最大クロック","无法识别当前设备的芯片型号":"端末のチップを特定できません",
+    "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"評価日の新しい順に、公式仕様と第三者の実測結果を表示します。",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"データ注記：メーカーの公式仕様と第三者の実測値を比較参考として掲載しています。",
-    "芯片":"チップ","对比":"比較","芯片百科":"チップ百科","设置":"設定","收录处理器":"登録プロセッサ","已选对比":"選択中","处理器列表":"プロセッサ一覧","处理器":"プロセッサ","厂商":"メーカー","年份":"年","制程":"プロセス","CPU 架构":"CPUアーキテクチャ","功耗":"消費電力","综合评分":"総合スコア","全部品牌":"すべてのブランド","全部年份":"すべての年","简体中文":"簡体字中国語","历史更新日志":"更新履歴","新增功能":"新機能","体验优化":"操作性の改善","问题修复":"不具合修正","本版暂无单独列出的内容":"このリリースで個別の修正項目はありません",
+    "芯片":"チップ","对比":"比較","设置":"設定","收录处理器":"登録プロセッサ","已选对比":"選択中","所有芯片":"プロセッサ一覧","搜索芯片名称、品牌、系列、型号或年份…":"チップ名、ブランド、シリーズ、モデル、年で検索…","处理器":"プロセッサ","厂商":"メーカー","年份":"年","制程":"プロセス","CPU 架构":"CPUアーキテクチャ","功耗":"消費電力","综合评分":"総合スコア","简体中文":"簡体字中国語","历史更新日志":"更新履歴","新增功能":"新機能","体验优化":"操作性の改善","问题修复":"不具合修正","本版暂无单独列出的内容":"このリリースで個別の修正項目はありません",
     "新增网页链接复制，可在访问网站窗口中一键复制在线版网址":"ウェブサイト画面からURLをワンタップでコピーできるようになりました。",
     "新增芯片对比结果图片生成与系统分享，便于保存和转发":"比較結果の画像生成と共有に対応しました。",
     "新增我的手机芯片入口，支持设备信息匹配及手动选择后加入对比":"自分の端末のチップ表示を追加し、端末情報の照合と手動選択に対応しました。",
@@ -3608,7 +3483,7 @@ const I18N={
     "图表支持点击查看详情、图例隐藏厂商及全屏横屏查看":"チャートから詳細を表示でき、凡例でブランドを非表示にし、全画面横向き表示も可能です。",
     "提供品牌官网入口、数据纠错反馈及作者微信入口":"ブランド公式サイト、データ修正報告、作者WeChatへの入口を用意しました。",
     "更新日志改为当前版本、历史版本列表、指定版本详情三级结构":"更新履歴を現在の版、履歴一覧、各版の詳細の3段階に変更しました。",
-    "已自动识别设备芯片":"端末のチップを自動認識しました","设备返回：":"端末情報：","浏览器无法读取 SoC，可手动选择":"ブラウザーではSoCを取得できません。手動で選択してください。","已手动选择芯片":"チップを手動選択しました","等待选择":"選択待ち","请先自动识别或手动选择芯片":"先にチップを認識または手動選択してください","这款芯片已经在对比列表中":"このチップはすでに比較リストにあります","请先选择要对比的芯片":"比較するチップを選択してください","图片生成失败，请重试":"画像を作成できませんでした。もう一度お試しください。","对比图片已生成":"比較画像を作成しました","暂无近期芯片数据":"最近のチップデータはありません","最近评测：":"最新レビュー：","厂家官方数据":"メーカー公式データ","博主实测数据":"第三者の実測データ","发布会 / 官网":"発表会・公式サイト","第三方测试":"第三者テスト","已关联 · 综合 #":"関連済み・総合 #","未关联":"未関連","机型：":"端末：","系统：":"システム：","跑分版本：":"ベンチマーク版：","数据有误？反馈纠错":"データに誤りがありますか？","制程工艺":"製造プロセス","全球排名":"世界ランキング","名词解释 · 历代档案":"用語解説・歴代アーカイブ","看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。":"チップの技術を学び、ブランドや年別に登録製品を検索できます。","CPU（中央处理器）":"CPU（中央処理装置）","负责执行系统和应用的大部分通用计算任务。核心数量、架构设计和频率都会影响运算能力，但实际体验还取决于功耗、散热和系统调度。":"OSやアプリの一般的な計算処理を担当します。コア数、設計、周波数に加え、消費電力や冷却、制御も性能に影響します。","GPU（图形处理器）":"GPU（画像処理装置）","主要负责图形渲染、游戏画面和并行计算。游戏帧率不仅由 GPU 决定，也会受到屏幕分辨率、散热和游戏优化影响。":"画像描画、ゲーム、並列計算を担当します。フレームレートは解像度、冷却、ゲーム最適化にも左右されます。","NPU（神经网络处理器）":"NPU（ニューラル処理装置）","面向人工智能模型推理等任务的专用计算单元，可提升部分 AI 功能的效率；不同厂商的算力口径和测试条件不完全相同。":"AIモデルの推論などを行う専用演算ユニットです。性能指標やテスト条件はメーカーごとに異なります。","ISP（图像信号处理器）":"ISP（画像信号処理装置）","处理摄像头传感器采集的原始图像数据，参与降噪、色彩、曝光和 HDR 等流程。最终成像还取决于传感器、镜头和厂商算法。":"カメラセンサーの画像データを処理し、ノイズ低減、色、露出、HDRなどを担います。画質はセンサーやレンズ、ソフトにも左右されます。","基带":"ベースバンド","负责蜂窝通信相关的信号处理与协议功能，影响手机对移动网络制式、频段和通信能力的支持。":"携帯通信の信号処理とプロトコルを担当し、対応規格や周波数帯、通信機能に関係します。","缓存":"キャッシュ","位于处理器内部或附近的高速存储，用于暂存常用数据，减少访问主存的等待时间。缓存容量和层级设计会影响部分任务表现。":"プロセッサ内または近くにある高速メモリで、よく使うデータを一時保存し、メインメモリへのアクセス待ちを減らします。","制程工艺":"製造プロセス","描述芯片制造工艺所处的技术节点。不同厂商的节点命名不能简单按数字直接横向等同，节点更小也不保证所有手机都更省电。":"半導体製造の技術ノードを示します。メーカー間で数値を単純比較できず、数字が小さくても必ず省電力とは限りません。","主频":"クロック周波数","处理器核心运行时钟频率的指标之一，通常以 GHz 表示。主频更高不代表综合性能一定更强，还要看架构、核心类型和功耗限制。":"通常GHzで示すCPUコアの動作周波数です。高い周波数だけで総合性能が高いとは限りません。","TDP（热设计功耗）":"TDP（熱設計電力）","用于描述散热设计所需考虑的热功耗指标。手机芯片并没有统一公开且可直接横向比较的 TDP 测量标准，不能把不同来源的数字简单当作实际耗电。":"冷却設計で考慮する熱出力の指標です。スマートフォン向けチップには統一された公開基準がなく、実際の消費電力とは異なります。"
+    "已自动识别设备芯片":"端末のチップを自動認識しました","设备返回：":"端末情報：","浏览器无法读取 SoC，可手动选择":"ブラウザーではSoCを取得できません。手動で選択してください。","已手动选择芯片":"チップを手動選択しました","等待选择":"選択待ち","请先自动识别或手动选择芯片":"先にチップを認識または手動選択してください","这款芯片已经在对比列表中":"このチップはすでに比較リストにあります","请先选择要对比的芯片":"比較するチップを選択してください","图片生成失败，请重试":"画像を作成できませんでした。もう一度お試しください。","对比图片已生成":"比較画像を作成しました","暂无近期芯片数据":"最近のチップデータはありません","最近评测：":"最新レビュー：","厂家官方数据":"メーカー公式データ","博主实测数据":"第三者の実測データ","发布会 / 官网":"発表会・公式サイト","第三方测试":"第三者テスト","已关联 · 综合 #":"関連済み・総合 #","未关联":"未関連","机型：":"端末：","系统：":"システム：","跑分版本：":"ベンチマーク版：","数据有误？反馈纠错":"データに誤りがありますか？","制程工艺":"製造プロセス","全球排名":"世界ランキング","制程工艺":"製造プロセス",
   }
 };
 let currentLanguage="zh";
@@ -3659,7 +3534,7 @@ document.querySelectorAll("[data-picker-close]").forEach(btn=>btn.addEventListen
 let chipPickerVendor="all";
 function renderChipPicker(){
   const q=(document.getElementById("chipPickerSearch").value||"").trim().toLowerCase();
-  const list=CHIPS.filter(c=>(chipPickerVendor==="all"||c.v===chipPickerVendor)&&(!q||c.name.toLowerCase().includes(q)||String(c.year).includes(q)||String(c.g||"").toLowerCase().includes(q))).sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name,"zh-CN"));
+  const list=CHIPS.filter(c=>(chipPickerVendor==="all"||c.v===chipPickerVendor)&&(!q||matchesSearch(c,q))).sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name,"zh-CN"));
   const box=document.getElementById("chipPickerResults");
   box.innerHTML=list.length?list.map(c=>`<button type="button" class="chip-picker-item${myPhoneChip&&myPhoneChip.name===c.name?" selected":""}" data-chip-name="${escapeHtml(c.name)}"><span><b>${escapeHtml(c.name)}</b><small>${escapeHtml(VENDOR_NAMES[c.v]||c.v)} · ${c.year} 年 · ${escapeHtml(c.p||"制程信息暂无")}</small></span><i>${myPhoneChip&&myPhoneChip.name===c.name?"✓":"›"}</i></button>`).join(""):'<div class="chip-picker-empty">没有找到匹配的芯片</div>';
   box.querySelectorAll("[data-chip-name]").forEach(btn=>btn.addEventListener("click",()=>selectManualChip(btn.dataset.chipName)));
@@ -3756,11 +3631,12 @@ async function loadData(){
   renderStats();
   restoreSelection();
   initMyDeviceChip();
+  const savedPerformance=(()=>{try{return localStorage.getItem("yunjian_performance")||"auto"}catch(e){return "auto"}})();
+  applyPerformanceMode(savedPerformance,true);
   applyFilterAndRender(false);
   refreshAfterSelectionChange();
   renderVersionContent();
-  initArchiveFilters();
-  renderArchive();
+  try{if(window.AndroidDeviceInfo&&typeof window.AndroidDeviceInfo.onAppReady==="function")window.AndroidDeviceInfo.onAppReady()}catch(e){}
 }
 
 const backTopBtn=document.getElementById("backTopBtn");

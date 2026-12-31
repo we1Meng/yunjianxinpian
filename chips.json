@@ -15,7 +15,21 @@
     "aliases": [
       "s800"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 3"
+      },
+      {
+        "brand": "LG",
+        "name": "LG G2"
+      },
+      {
+        "brand": "Google",
+        "name": "Nexus 5"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_801",
@@ -33,7 +47,21 @@
     "aliases": [
       "s801"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 4"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S5"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_805",
@@ -51,7 +79,17 @@
     "aliases": [
       "s805"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "三星",
+        "name": "Galaxy Note 4"
+      },
+      {
+        "brand": "Google",
+        "name": "Nexus 6"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_808",
@@ -69,7 +107,17 @@
     "aliases": [
       "s808"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "LG",
+        "name": "LG G4"
+      },
+      {
+        "brand": "Google",
+        "name": "Nexus 5X"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_810",
@@ -87,7 +135,21 @@
     "aliases": [
       "s810"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "HTC",
+        "name": "HTC One M9"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 2"
+      },
+      {
+        "brand": "索尼",
+        "name": "Xperia Z5"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_820",
@@ -105,7 +167,25 @@
     "aliases": [
       "s820"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 5"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S7"
+      },
+      {
+        "brand": "LG",
+        "name": "LG G5"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 3"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_821",
@@ -123,7 +203,21 @@
     "aliases": [
       "s821"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "一加",
+        "name": "一加手机 3T"
+      },
+      {
+        "brand": "Google",
+        "name": "Pixel XL"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 5s"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_835",
@@ -141,7 +235,25 @@
     "aliases": [
       "s835"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 6"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 5"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S8"
+      },
+      {
+        "brand": "Google",
+        "name": "Pixel 2"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_845",
@@ -159,7 +271,25 @@
     "aliases": [
       "s845"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 8"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 6"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO F1"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S9"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_855",
@@ -177,7 +307,25 @@
     "aliases": [
       "s855"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 9"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 7 Pro"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S10"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi K20 Pro"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_855_plus",
@@ -195,7 +343,21 @@
     "aliases": [
       "s855plus"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "华硕",
+        "name": "ROG Phone II"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 7T"
+      },
+      {
+        "brand": "realme",
+        "name": "realme X3 SuperZoom"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_865",
@@ -213,7 +375,25 @@
     "aliases": [
       "s865"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 10"
+      },
+      {
+        "brand": "一加",
+        "name": "一加手机 8 Pro"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S20"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X2 Pro"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_865_plus",
@@ -231,7 +411,21 @@
     "aliases": [
       "s865plus"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "华硕",
+        "name": "ROG Phone 3"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy Z Fold2 5G"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 10 至尊纪念版"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_888",
@@ -249,7 +443,25 @@
     "aliases": [
       "s888"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 11"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 9 Pro"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S21"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 7"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_888_plus",
@@ -267,7 +479,17 @@
     "aliases": [
       "s888plus"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "华硕",
+        "name": "ROG Phone 5s"
+      },
+      {
+        "brand": "荣耀",
+        "name": "Magic3 至臻版"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_8_gen_1",
@@ -288,6 +510,24 @@
     ],
     "socModels": [
       "SM8450"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 12 Pro"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 10 Pro"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S22 Ultra"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 9 Pro"
+      }
     ]
   },
   {
@@ -309,6 +549,24 @@
     ],
     "socModels": [
       "SM8475"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 12S Ultra"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 10T"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 10 Pro"
+      },
+      {
+        "brand": "华硕",
+        "name": "ROG Phone 6"
+      }
     ]
   },
   {
@@ -327,7 +585,8 @@
     "aliases": [
       "8+gen1领先版"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_gen_2",
@@ -348,6 +607,24 @@
     ],
     "socModels": [
       "SM8550"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 13"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 11"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S23 Ultra"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 11"
+      }
     ]
   },
   {
@@ -366,7 +643,13 @@
     "aliases": [
       "8gen2领先版"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "努比亚",
+        "name": "红魔 8 Pro+"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_8_gen_3",
@@ -387,6 +670,24 @@
     ],
     "socModels": [
       "SM8650"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 14"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 12"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S24 Ultra"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 12"
+      }
     ]
   },
   {
@@ -405,7 +706,13 @@
     "aliases": [
       "8gen3领先版"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "努比亚",
+        "name": "红魔 9 Pro+"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_8_elite",
@@ -426,6 +733,24 @@
     ],
     "socModels": [
       "SM8750"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 15"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 13"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy S25 Ultra"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO 13"
+      }
     ]
   },
   {
@@ -468,7 +793,8 @@
         "name": "WHYLAB"
       }
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_gen_5_pro",
@@ -486,7 +812,8 @@
     "aliases": [
       "8gen5pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_5",
@@ -509,7 +836,8 @@
       "SM8850",
       "SM8850-5-AC",
       "SM8850-1-AB"
-    ]
+    ],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_5_leading",
@@ -528,7 +856,8 @@
       "8elitegen5领先版",
       "8e5领先版"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_5_v",
@@ -547,7 +876,8 @@
       "8elitegen5v",
       "8e5v"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_5_pro",
@@ -566,7 +896,8 @@
       "8elitegen5pro",
       "8e5pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_6",
@@ -613,7 +944,8 @@
         "name": "大米评测"
       }
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_6_pro",
@@ -632,7 +964,8 @@
       "8elitegen6pro",
       "8e6pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8_elite_gen_6_v",
@@ -651,7 +984,8 @@
       "8elitegen6v",
       "8e6v"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8s_gen_3",
@@ -671,6 +1005,24 @@
     ],
     "socModels": [
       "SM8635"
+    ],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "Civi 4 Pro"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO F6"
+      },
+      {
+        "brand": "荣耀",
+        "name": "荣耀 200 Pro"
+      },
+      {
+        "brand": "realme",
+        "name": "realme GT 6"
+      }
     ]
   },
   {
@@ -691,6 +1043,16 @@
     ],
     "socModels": [
       "SM8735"
+    ],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO F7"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 Nord 5"
+      }
     ]
   },
   {
@@ -709,7 +1071,8 @@
     "aliases": [
       "8selite"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_8s_gen_5",
@@ -727,7 +1090,8 @@
     "aliases": [
       "8sgen5"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_7_plus_gen_2",
@@ -747,6 +1111,16 @@
     ],
     "socModels": [
       "SM7475"
+    ],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO F5"
+      },
+      {
+        "brand": "realme",
+        "name": "realme GT Neo5 SE"
+      }
     ]
   },
   {
@@ -767,6 +1141,20 @@
     ],
     "socModels": [
       "SM7675"
+    ],
+    "phones": [
+      {
+        "brand": "一加",
+        "name": "一加 Ace 3V"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 Nord 4"
+      },
+      {
+        "brand": "realme",
+        "name": "realme GT Neo6 SE"
+      }
     ]
   },
   {
@@ -785,7 +1173,8 @@
     "aliases": [
       "7+gen4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_7_gen_1",
@@ -803,7 +1192,21 @@
     "aliases": [
       "7gen1"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "荣耀",
+        "name": "荣耀 90"
+      },
+      {
+        "brand": "小米",
+        "name": "Civi 2"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy M55"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_7_gen_3",
@@ -823,6 +1226,20 @@
     ],
     "socModels": [
       "SM7550"
+    ],
+    "phones": [
+      {
+        "brand": "荣耀",
+        "name": "荣耀 100"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo V30"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 Nord CE4"
+      }
     ]
   },
   {
@@ -841,7 +1258,13 @@
     "aliases": [
       "7gen4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "realme 15 Pro"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_7_gen_5",
@@ -859,7 +1282,8 @@
     "aliases": [
       "7gen5"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_7s_gen_2",
@@ -879,6 +1303,20 @@
     ],
     "socModels": [
       "SM7435"
+    ],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 13 Pro 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO X6"
+      },
+      {
+        "brand": "realme",
+        "name": "realme 12 Pro+"
+      }
     ]
   },
   {
@@ -899,6 +1337,16 @@
     ],
     "socModels": [
       "SM7635"
+    ],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 14 Pro+ 5G"
+      },
+      {
+        "brand": "Nothing",
+        "name": "Phone (3a)"
+      }
     ]
   },
   {
@@ -917,7 +1365,8 @@
     "aliases": [
       "7sgen4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_778g",
@@ -935,7 +1384,25 @@
     "aliases": [
       "778g"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "三星",
+        "name": "Galaxy A52s 5G"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 11 Lite 5G NE"
+      },
+      {
+        "brand": "荣耀",
+        "name": "荣耀 50"
+      },
+      {
+        "brand": "realme",
+        "name": "realme GT 大师探索版"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_780g",
@@ -953,7 +1420,13 @@
     "aliases": [
       "780g"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "小米 11 青春版"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_870",
@@ -971,7 +1444,25 @@
     "aliases": [
       "s870"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO F3"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO Neo6"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 9R"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi K40"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_860",
@@ -989,7 +1480,13 @@
     "aliases": [
       "s860"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO X3 Pro"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_768g",
@@ -1007,7 +1504,17 @@
     "aliases": [
       "768g"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi K30 5G 极速版"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo X50 Pro"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_765g",
@@ -1025,7 +1532,21 @@
     "aliases": [
       "765g"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Google",
+        "name": "Pixel 5"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 Nord"
+      },
+      {
+        "brand": "LG",
+        "name": "LG Velvet"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_750g",
@@ -1043,7 +1564,21 @@
     "aliases": [
       "750g"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "三星",
+        "name": "Galaxy A42 5G"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 9 Pro 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G 5G"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_695",
@@ -1061,7 +1596,21 @@
     "aliases": [
       "s695"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 11 Pro 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO X4 Pro 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G82"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_6_gen_1",
@@ -1079,7 +1628,25 @@
     "aliases": [
       "6gen1"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "iQOO",
+        "name": "iQOO Z8x"
+      },
+      {
+        "brand": "荣耀",
+        "name": "荣耀 X50"
+      },
+      {
+        "brand": "realme",
+        "name": "realme 12 Pro"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo Y200"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_6_gen_3",
@@ -1097,7 +1664,17 @@
     "aliases": [
       "6gen3"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "三星",
+        "name": "Galaxy A36 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G75 5G"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_6_gen_4",
@@ -1115,7 +1692,17 @@
     "aliases": [
       "6gen4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "realme 14 5G"
+      },
+      {
+        "brand": "OPPO",
+        "name": "OPPO K13"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_6_gen_5",
@@ -1133,7 +1720,8 @@
     "aliases": [
       "6gen5"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_6s_gen_3",
@@ -1151,7 +1739,17 @@
     "aliases": [
       "6sgen3"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G45 5G"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi 15 5G"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_6s_gen_4",
@@ -1169,7 +1767,8 @@
     "aliases": [
       "6sgen4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_4_gen_1",
@@ -1187,7 +1786,17 @@
     "aliases": [
       "4gen1"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 12 5G"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO Z6 Lite"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_4_gen_2",
@@ -1205,7 +1814,17 @@
     "aliases": [
       "4gen2"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi 12 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO M6 Pro 5G"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_4_gen_3",
@@ -1223,7 +1842,8 @@
     "aliases": [
       "4gen3"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_4s_gen_2",
@@ -1241,7 +1861,8 @@
     "aliases": [
       "4sgen2"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_4s_gen_3",
@@ -1259,7 +1880,8 @@
     "aliases": [
       "4sgen3"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "qualcomm_snapdragon_480_plus",
@@ -1277,7 +1899,17 @@
     "aliases": [
       "480plus"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "诺基亚",
+        "name": "Nokia G400 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G51 5G"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_680",
@@ -1295,7 +1927,21 @@
     "aliases": [
       "s680"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi Note 11"
+      },
+      {
+        "brand": "OPPO",
+        "name": "OPPO A96"
+      },
+      {
+        "brand": "realme",
+        "name": "realme 9i"
+      }
+    ]
   },
   {
     "id": "qualcomm_snapdragon_660",
@@ -1313,7 +1959,21 @@
     "aliases": [
       "s660"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "Redmi Note 7"
+      },
+      {
+        "brand": "诺基亚",
+        "name": "Nokia 7 Plus"
+      },
+      {
+        "brand": "OPPO",
+        "name": "OPPO R11s"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_1000",
@@ -1331,7 +1991,13 @@
     "aliases": [
       "d1000"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "OPPO",
+        "name": "Reno3 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_1000_plus",
@@ -1349,7 +2015,17 @@
     "aliases": [
       "d1000+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "iQOO",
+        "name": "iQOO Z1"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi K30 至尊纪念版"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_1200",
@@ -1367,7 +2043,25 @@
     "aliases": [
       "d1200"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "一加",
+        "name": "一加 Nord 2"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 11T"
+      },
+      {
+        "brand": "realme",
+        "name": "realme GT Neo"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo X70 Pro"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_9000",
@@ -1387,6 +2081,20 @@
     ],
     "socModels": [
       "MT6983"
+    ],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X80"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X5 Pro 天玑版"
+      },
+      {
+        "brand": "荣耀",
+        "name": "荣耀 70 Pro+"
+      }
     ]
   },
   {
@@ -1405,7 +2113,17 @@
     "aliases": [
       "d9000+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "华硕",
+        "name": "ROG Phone 6D Ultimate"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 12 Pro 天玑版"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_9000s",
@@ -1423,7 +2141,8 @@
     "aliases": [
       "d9000s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9200",
@@ -1443,6 +2162,16 @@
     ],
     "socModels": [
       "MT6985"
+    ],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X90"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X6"
+      }
     ]
   },
   {
@@ -1461,7 +2190,17 @@
     "aliases": [
       "d9200+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "iQOO",
+        "name": "iQOO Neo8 Pro"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo X90 Pro+"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_9200s",
@@ -1479,7 +2218,8 @@
     "aliases": [
       "d9200s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9300",
@@ -1499,6 +2239,20 @@
     ],
     "socModels": [
       "MT6989"
+    ],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X100"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo X100 Pro"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X7"
+      }
     ]
   },
   {
@@ -1517,7 +2271,17 @@
     "aliases": [
       "d9300+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X100s"
+      },
+      {
+        "brand": "iQOO",
+        "name": "iQOO Neo9S Pro+"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_9300s",
@@ -1535,7 +2299,8 @@
     "aliases": [
       "d9300s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9300d",
@@ -1553,7 +2318,8 @@
     "aliases": [
       "d9300d"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9400",
@@ -1573,6 +2339,20 @@
     ],
     "socModels": [
       "MT6991"
+    ],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X200 Pro"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X8 Pro"
+      },
+      {
+        "brand": "荣耀",
+        "name": "Magic7 Pro"
+      }
     ]
   },
   {
@@ -1591,7 +2371,13 @@
     "aliases": [
       "d9400+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X200s"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_9400s",
@@ -1609,7 +2395,8 @@
     "aliases": [
       "d9400s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9400d",
@@ -1627,7 +2414,8 @@
     "aliases": [
       "d9400d"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9500",
@@ -1647,6 +2435,16 @@
     ],
     "socModels": [
       "MT6993"
+    ],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X300 Pro"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Find X9 Pro"
+      }
     ]
   },
   {
@@ -1666,7 +2464,8 @@
       "d9500s",
       "9500s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9500d",
@@ -1684,7 +2483,8 @@
     "aliases": [
       "d9500d"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9500_plus",
@@ -1702,7 +2502,8 @@
     "aliases": [
       "d9500+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9600",
@@ -1748,7 +2549,8 @@
         "name": "WHYLAB"
       }
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9600m",
@@ -1767,7 +2569,8 @@
       "d9600m",
       "9600m"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9600_pro",
@@ -1809,7 +2612,8 @@
         "name": "WHYLAB"
       }
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9600_pro_max",
@@ -1827,7 +2631,8 @@
     "aliases": [
       "d9600promax"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_9400e",
@@ -1845,7 +2650,13 @@
     "aliases": [
       "d9400e"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "vivo",
+        "name": "vivo X200 FE"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8450",
@@ -1863,7 +2674,17 @@
     "aliases": [
       "d8450"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "OPPO",
+        "name": "Reno14 Pro"
+      },
+      {
+        "brand": "OPPO",
+        "name": "K13 Turbo Pro"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8400",
@@ -1881,7 +2702,21 @@
     "aliases": [
       "d8400"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO X7 Pro"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi Turbo 4"
+      },
+      {
+        "brand": "realme",
+        "name": "Neo7 SE"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8400s",
@@ -1899,7 +2734,8 @@
     "aliases": [
       "d8400s"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_8400_ultra",
@@ -1917,7 +2753,8 @@
     "aliases": [
       "d8400ultra"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_8350",
@@ -1935,7 +2772,21 @@
     "aliases": [
       "d8350"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "OPPO",
+        "name": "Reno13"
+      },
+      {
+        "brand": "OPPO",
+        "name": "Reno13 Pro"
+      },
+      {
+        "brand": "realme",
+        "name": "P3 Ultra"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8300",
@@ -1955,6 +2806,16 @@
     ],
     "socModels": [
       "MT6897"
+    ],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO X6 Pro"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 14T"
+      }
     ]
   },
   {
@@ -1973,7 +2834,17 @@
     "aliases": [
       "d8300ultra"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi K70E"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Redmi Turbo 3"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8250",
@@ -1991,7 +2862,8 @@
     "aliases": [
       "d8250"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_8200",
@@ -2011,6 +2883,20 @@
     ],
     "socModels": [
       "MT6896"
+    ],
+    "phones": [
+      {
+        "brand": "iQOO",
+        "name": "iQOO Neo7 SE"
+      },
+      {
+        "brand": "vivo",
+        "name": "vivo V27 Pro"
+      },
+      {
+        "brand": "小米",
+        "name": "小米 13T"
+      }
     ]
   },
   {
@@ -2029,7 +2915,13 @@
     "aliases": [
       "d8200ultra"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "小米",
+        "name": "Civi 3"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8100",
@@ -2049,6 +2941,24 @@
     ],
     "socModels": [
       "MT6895"
+    ],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Redmi K50"
+      },
+      {
+        "brand": "POCO",
+        "name": "POCO X4 GT"
+      },
+      {
+        "brand": "realme",
+        "name": "GT Neo3"
+      },
+      {
+        "brand": "一加",
+        "name": "一加 10R"
+      }
     ]
   },
   {
@@ -2067,7 +2977,13 @@
     "aliases": [
       "d8100max"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "一加",
+        "name": "一加 Ace"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_8050",
@@ -2087,6 +3003,16 @@
     ],
     "socModels": [
       "MT6893"
+    ],
+    "phones": [
+      {
+        "brand": "Infinix",
+        "name": "GT 10 Pro"
+      },
+      {
+        "brand": "Tecno",
+        "name": "Camon 20 Pro 5G"
+      }
     ]
   },
   {
@@ -2105,7 +3031,13 @@
     "aliases": [
       "d8000"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "OPPO",
+        "name": "K10 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7400",
@@ -2123,7 +3055,17 @@
     "aliases": [
       "d7400"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "Narzo 80 Pro 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Edge 60 Fusion"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7400x",
@@ -2141,7 +3083,8 @@
     "aliases": [
       "d7400x"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_7300",
@@ -2159,7 +3102,21 @@
     "aliases": [
       "d7300"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "POCO",
+        "name": "POCO X7"
+      },
+      {
+        "brand": "realme",
+        "name": "13+ 5G"
+      },
+      {
+        "brand": "Tecno",
+        "name": "Camon 40 Pro 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7300x",
@@ -2177,7 +3134,13 @@
     "aliases": [
       "d7300x"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "摩托罗拉",
+        "name": "Razr 50"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7200",
@@ -2195,7 +3158,17 @@
     "aliases": [
       "d7200"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Nothing",
+        "name": "Phone (2a)"
+      },
+      {
+        "brand": "iQOO",
+        "name": "Z9 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7200_ultra",
@@ -2213,7 +3186,13 @@
     "aliases": [
       "d7200ultra"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 13 Pro+ 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7050",
@@ -2231,7 +3210,17 @@
     "aliases": [
       "d7050"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "11 Pro+ 5G"
+      },
+      {
+        "brand": "Infinix",
+        "name": "Note 30 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_7025",
@@ -2249,7 +3238,17 @@
     "aliases": [
       "d7025"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 14 5G"
+      },
+      {
+        "brand": "摩托罗拉",
+        "name": "Moto G55"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_6400",
@@ -2267,7 +3266,8 @@
     "aliases": [
       "d6400"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_6300",
@@ -2285,7 +3285,21 @@
     "aliases": [
       "d6300"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "C65 5G"
+      },
+      {
+        "brand": "realme",
+        "name": "Narzo 70x 5G"
+      },
+      {
+        "brand": "vivo",
+        "name": "T3 Lite"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_6300m",
@@ -2303,7 +3317,8 @@
     "aliases": [
       "d6300m"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_6100_plus",
@@ -2321,7 +3336,21 @@
     "aliases": [
       "d6100+"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "11x 5G"
+      },
+      {
+        "brand": "三星",
+        "name": "Galaxy A15 5G"
+      },
+      {
+        "brand": "realme",
+        "name": "Narzo 60x 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_6100",
@@ -2339,7 +3368,8 @@
     "aliases": [
       "d6100"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "mediatek_dimensity_6080",
@@ -2357,7 +3387,17 @@
     "aliases": [
       "d6080"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 13 5G"
+      },
+      {
+        "brand": "Infinix",
+        "name": "Note 30 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_6020",
@@ -2375,7 +3415,17 @@
     "aliases": [
       "d6020"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "11 Prime 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "M4 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_900",
@@ -2393,7 +3443,13 @@
     "aliases": [
       "d900"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 11T 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_810",
@@ -2411,7 +3467,21 @@
     "aliases": [
       "d810"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 11T 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "M4 Pro 5G"
+      },
+      {
+        "brand": "realme",
+        "name": "9 5G Speed Edition"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_800",
@@ -2429,7 +3499,13 @@
     "aliases": [
       "d800"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "OPPO",
+        "name": "A92s"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_720",
@@ -2447,7 +3523,13 @@
     "aliases": [
       "d720"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 9 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_700",
@@ -2465,7 +3547,21 @@
     "aliases": [
       "d700"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "realme",
+        "name": "8 5G"
+      },
+      {
+        "brand": "Redmi",
+        "name": "Note 10 5G"
+      },
+      {
+        "brand": "POCO",
+        "name": "M3 Pro 5G"
+      }
+    ]
   },
   {
     "id": "mediatek_dimensity_1080",
@@ -2483,7 +3579,17 @@
     "aliases": [
       "d1080"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Redmi",
+        "name": "Note 12 Pro 5G"
+      },
+      {
+        "brand": "realme",
+        "name": "10 Pro+"
+      }
+    ]
   },
   {
     "id": "apple_a4",
@@ -2501,7 +3607,13 @@
     "aliases": [
       "a4"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 4"
+      }
+    ]
   },
   {
     "id": "apple_a5",
@@ -2519,7 +3631,13 @@
     "aliases": [
       "a5"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 4s"
+      }
+    ]
   },
   {
     "id": "apple_a6",
@@ -2537,7 +3655,17 @@
     "aliases": [
       "a6"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 5"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 5c"
+      }
+    ]
   },
   {
     "id": "apple_a7",
@@ -2555,7 +3683,13 @@
     "aliases": [
       "a7"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 5s"
+      }
+    ]
   },
   {
     "id": "apple_a8",
@@ -2573,7 +3707,17 @@
     "aliases": [
       "a8"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 6"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 6 Plus"
+      }
+    ]
   },
   {
     "id": "apple_a9",
@@ -2591,7 +3735,21 @@
     "aliases": [
       "a9"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 6s"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 6s Plus"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone SE（第一代）"
+      }
+    ]
   },
   {
     "id": "apple_a9x",
@@ -2609,7 +3767,8 @@
     "aliases": [
       "a9x"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "apple_a10",
@@ -2628,7 +3787,17 @@
       "a10",
       "a10fusion"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 7"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 7 Plus"
+      }
+    ]
   },
   {
     "id": "apple_a10x",
@@ -2646,7 +3815,8 @@
     "aliases": [
       "a10x"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "apple_a11",
@@ -2665,7 +3835,21 @@
       "a11",
       "a11bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 8"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 8 Plus"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone X"
+      }
+    ]
   },
   {
     "id": "apple_a12",
@@ -2684,7 +3868,21 @@
       "a12",
       "a12bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone XS"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone XS Max"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone XR"
+      }
+    ]
   },
   {
     "id": "apple_a12x",
@@ -2702,7 +3900,8 @@
     "aliases": [
       "a12x"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "apple_a12z",
@@ -2720,7 +3919,8 @@
     "aliases": [
       "a12z"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "apple_a13",
@@ -2739,7 +3939,25 @@
       "a13",
       "a13bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 11"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 11 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 11 Pro Max"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone SE（第二代）"
+      }
+    ]
   },
   {
     "id": "apple_a14",
@@ -2758,7 +3976,25 @@
       "a14",
       "a14bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 12"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 12 mini"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 12 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 12 Pro Max"
+      }
+    ]
   },
   {
     "id": "apple_a15",
@@ -2777,7 +4013,37 @@
       "a15",
       "a15bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 13"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 13 mini"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 13 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 13 Pro Max"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone SE（第三代）"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 14"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 14 Plus"
+      }
+    ]
   },
   {
     "id": "apple_a16",
@@ -2796,7 +4062,25 @@
       "a16",
       "a16bionic"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 14 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 14 Pro Max"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 15"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 15 Plus"
+      }
+    ]
   },
   {
     "id": "apple_a17_pro",
@@ -2814,7 +4098,17 @@
     "aliases": [
       "a17pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 15 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 15 Pro Max"
+      }
+    ]
   },
   {
     "id": "apple_a18",
@@ -2832,7 +4126,21 @@
     "aliases": [
       "a18"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 16"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 16 Plus"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 16e"
+      }
+    ]
   },
   {
     "id": "apple_a18_pro",
@@ -2850,7 +4158,17 @@
     "aliases": [
       "a18pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 16 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 16 Pro Max"
+      }
+    ]
   },
   {
     "id": "apple_a19",
@@ -2868,7 +4186,13 @@
     "aliases": [
       "a19"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 17"
+      }
+    ]
   },
   {
     "id": "apple_a19_pro",
@@ -2886,7 +4210,21 @@
     "aliases": [
       "a19pro"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": [
+      {
+        "brand": "Apple",
+        "name": "iPhone 17 Pro"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone 17 Pro Max"
+      },
+      {
+        "brand": "Apple",
+        "name": "iPhone Air"
+      }
+    ]
   },
   {
     "id": "apple_a20",
@@ -2904,7 +4242,8 @@
     "aliases": [
       "a20"
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   },
   {
     "id": "apple_a20_pro",
@@ -2949,6 +4288,7 @@
         "name": "大米评测"
       }
     ],
-    "socModels": []
+    "socModels": [],
+    "phones": []
   }
 ]

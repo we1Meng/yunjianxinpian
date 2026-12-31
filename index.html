@@ -14,12 +14,12 @@
     --app-vh:100vh;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:hidden}
+  html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-y:none}
   body{
     font-family:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     background:linear-gradient(135deg,#eef4ff 0%,#f7f9ff 30%,#ffffff 55%,#f3f0ff 80%,#fff0f8 100%);
     background-attachment:fixed;
-    color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;
+    color:var(--text);min-height:100vh;padding:28px 12px calc(126px + env(safe-area-inset-bottom, 0px));line-height:1.55;overscroll-behavior-y:none;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     transition:background .4s ease,color .25s ease;
     -webkit-tap-highlight-color:transparent;
@@ -58,6 +58,8 @@
   body[data-bg="cyan"]{background:linear-gradient(135deg,#cffafe 0%,#ecfeff 35%,#ffffff 60%,#c9f7ff 100%)}
   body[data-bg="blue"]{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 35%,#ffffff 60%,#d6e4ff 100%)}
   body[data-bg="purple"]{background:linear-gradient(135deg,#ede9fe 0%,#f5f3ff 35%,#ffffff 60%,#e4dcff 100%)}
+  body[data-bg="white"]{background:#fff}
+  body[data-bg="white"]::before{display:none}
 
   .glass{
     position:relative;
@@ -388,6 +390,8 @@
     transition:transform .14s ease,box-shadow .18s ease;
   }
   .bg-swatch:active{transform:scale(.9)}
+  .bg-swatch[data-bg="white"]{--c:#fff!important;border:1px solid #cbd5e1}
+  .bg-swatch[data-bg="white"].active{outline:2px solid #64748b;outline-offset:2px}
   .bg-swatch.active{
     box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5px var(--c);
   }
@@ -514,6 +518,9 @@
   }
 
   .settings-list{display:flex;flex-direction:column;gap:14px}
+  .settings-official{margin-top:24px}
+  .settings-official h3{font-size:15px;font-weight:850;margin:0 0 10px 2px}
+  .settings-official .official-list{gap:10px}
   .setting-card{
     display:flex;align-items:center;justify-content:space-between;gap:14px;
     padding:16px 18px;border-radius:18px;cursor:pointer;
@@ -534,6 +541,30 @@
   .setting-right{font-size:12px;font-weight:750;color:#1d4ed8;white-space:nowrap;flex-shrink:0}
   .setting-arrow{font-size:14px;color:var(--dim);margin-left:2px}
 
+  .ency-tabs,.archive-mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .ency-tab,.archive-mode-btn{border:1px solid rgba(130,150,190,.25);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.58);color:var(--muted);font-size:12px;font-weight:750}
+  .ency-tab.active,.archive-mode-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(139,92,246,.16));color:#1d4ed8;border-color:rgba(59,130,246,.35)}
+  .glossary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .glossary-card{padding:13px;border-radius:15px;text-align:left;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.48);color:var(--text);scroll-margin-top:16px}
+  .glossary-card h3{font-size:13px;font-weight:850;margin-bottom:5px}
+  .glossary-card p{font-size:11.5px;line-height:1.55;color:var(--muted)}
+  .archive-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .archive-controls input,.archive-controls select{width:100%;min-width:0;border:1px solid rgba(130,150,190,.28);border-radius:11px;padding:10px;background:rgba(255,255,255,.72);color:var(--text);font-size:12px}
+  .archive-results{display:flex;flex-direction:column;gap:12px}
+  .archive-group{padding:13px;border-radius:15px}
+  .archive-group-title{font-size:13px;font-weight:850;margin-bottom:9px}
+  .archive-chip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid rgba(130,150,190,.18);border-radius:10px;padding:9px 10px;margin-top:6px;background:rgba(255,255,255,.48);color:var(--text);font-size:12px}
+  .archive-chip small{color:var(--dim);font-size:10px;white-space:nowrap}
+  .term-link{border:0;background:none;padding:0;color:#2563eb;text-decoration:underline;text-decoration-style:dotted;font:inherit;font-weight:750;cursor:pointer}
+  .new-badge{display:inline-flex;align-items:center;border-radius:5px;padding:1px 5px;margin-left:5px;background:#fff0e8;color:#e05220;font-size:9px;font-weight:900;letter-spacing:.3px;vertical-align:middle}
+  .representative-phones{padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8)}
+  .representative-phones h3{font-size:13px;font-weight:850;margin-bottom:8px}
+  .phone-name-list{display:flex;flex-wrap:wrap;gap:7px}
+  .phone-name-item{font-size:11.5px;font-weight:700;color:var(--text);padding:6px 9px;border-radius:9px;background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.14)}
+  .back-top{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:998;width:42px;height:42px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(40,60,100,.18);color:#2563eb;font-size:20px;font-weight:900;display:none;align-items:center;justify-content:center}
+  .back-top.show{display:flex}
+  .back-top:active{transform:scale(.94)}
+  .detail-body,.bg-modal-card{overscroll-behavior:contain}
   .version-modal-card{
     width:min(380px,88vw);
     max-height:76vh;
@@ -870,6 +901,9 @@
     .vendor-top{display:none}
     .vendor-header{padding:11px 12px}
     .floating-island{width:278px;padding:5px 8px;gap:6px}
+    .glossary-grid{grid-template-columns:1fr}
+    .archive-controls{grid-template-columns:1fr}
+    .back-top{right:10px}
     .island-btn{width:54px;height:46px}
     .table-modal{padding:6px}
     .official-card{padding:14px 14px;gap:10px}
@@ -878,7 +912,7 @@
     .setting-card{padding:14px 14px;gap:10px}
     .setting-name{font-size:14.5px}
     .setting-icon{width:34px;height:34px}
-    .version-modal-card{padding:46px 16px 16px}
+  .version-modal-card{padding:46px 16px 16px}
   }
 </style>
 </head>
@@ -951,7 +985,7 @@
       </div>
     </div>
 
-    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span><button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button></div>
+    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
 
     <div class="card glass summary-card" id="summaryCard" style="display:none">
       <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
@@ -1007,54 +1041,27 @@
     </div>
   </section>
 
-  <section id="view-official" class="view-section">
-    <div class="recent-intro">
-      <div>
-        <h2>品牌官网入口 <span>点击卡片直达官网</span></h2>
-        <p>选择你想访问的品牌，跳转到对应的官方网站。</p>
+  <section id="view-encyclopedia" class="view-section">
+    <div class="recent-intro"><div><h2>芯片百科 <span>名词解释 · 历代档案</span></h2><p>看懂芯片关键技术，也可以按品牌或年份查找已收录的处理器。</p></div></div>
+    <div class="ency-tabs">
+      <button class="ency-tab active" data-ency-tab="glossary">名词解释</button>
+      <button class="ency-tab" data-ency-tab="archive">历代芯片档案</button>
+    </div>
+    <div id="encyGlossaryPanel">
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </div>
+    <div id="encyArchivePanel" style="display:none">
+      <div class="archive-mode-tabs">
+        <button class="archive-mode-btn active" data-archive-mode="brand">按品牌查看</button>
+        <button class="archive-mode-btn" data-archive-mode="year">按年份查看</button>
       </div>
-    </div>
-
-    <div class="official-list">
-      <a class="official-card glass" href="https://www.qualcomm.cn/snapdragon" data-official-url="https://www.qualcomm.cn/snapdragon" data-official-name="骁龙官网">
-        <div class="official-left">
-          <span class="official-dot" style="background:var(--q)"></span>
-          <div class="official-info">
-            <div class="official-name">骁龙官网</div>
-            <div class="official-desc">高通骁龙移动平台 · 官方中文站</div>
-            <div class="official-url">qualcomm.cn/snapdragon</div>
-          </div>
-        </div>
-        <span class="official-go">进入官网 →</span>
-      </a>
-
-      <a class="official-card glass" href="https://www.mediatek.com/zh-cn/" data-official-url="https://www.mediatek.com/zh-cn/" data-official-name="天玑官网">
-        <div class="official-left">
-          <span class="official-dot" style="background:var(--m)"></span>
-          <div class="official-info">
-            <div class="official-name">天玑官网</div>
-            <div class="official-desc">MediaTek 联发科 · 天玑系列官方站</div>
-            <div class="official-url">mediatek.com</div>
-          </div>
-        </div>
-        <span class="official-go">进入官网 →</span>
-      </a>
-
-      <a class="official-card glass" href="https://www.apple.com.cn/" data-official-url="https://www.apple.com.cn/" data-official-name="苹果官网">
-        <div class="official-left">
-          <span class="official-dot" style="background:var(--a)"></span>
-          <div class="official-info">
-            <div class="official-name">苹果官网</div>
-            <div class="official-desc">Apple 中国大陆 · 官方网站</div>
-            <div class="official-url">apple.com.cn</div>
-          </div>
-        </div>
-        <span class="official-go">进入官网 →</span>
-      </a>
-    </div>
-
-    <div class="official-note glass">
-      点击任意卡片即可跳转至对应品牌的官方网站；若在应用内无法直接打开，会自动尝试在当前窗口跳转。
+      <div class="archive-controls">
+        <select id="archiveBrandSelect" aria-label="选择品牌"><option value="all">全部品牌</option></select>
+        <select id="archiveYearSelect" aria-label="选择年份"><option value="all">全部年份</option></select>
+        <input id="archiveSearch" type="search" placeholder="搜索芯片型号" autocomplete="off">
+      </div>
+      <div class="archive-results" id="archiveResults"><div class="empty-state">正在加载芯片档案…</div></div>
+      <div class="official-note glass">档案内容来自当前 chips.json 已收录的数据。尚未录入的历史型号不会自动出现，可在原有数据文件中补充。</div>
     </div>
   </section>
 
@@ -1120,6 +1127,58 @@
         <span class="setting-arrow">›</span>
       </div>
     </div>
+    <div class="settings-official">
+      <h3>品牌官方网站</h3>
+    <div class="official-list">
+      <a class="official-card glass" href="https://www.qualcomm.cn/snapdragon" data-official-url="https://www.qualcomm.cn/snapdragon" data-official-name="骁龙官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--q)"></span>
+          <div class="official-info">
+            <div class="official-name">骁龙官网</div>
+            <div class="official-desc">高通骁龙移动平台 · 官方中文站</div>
+            <div class="official-url">qualcomm.cn/snapdragon</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+
+      <a class="official-card glass" href="https://www.mediatek.com/zh-cn/" data-official-url="https://www.mediatek.com/zh-cn/" data-official-name="天玑官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--m)"></span>
+          <div class="official-info">
+            <div class="official-name">天玑官网</div>
+            <div class="official-desc">MediaTek 联发科 · 天玑系列官方站</div>
+            <div class="official-url">mediatek.com</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+
+      <a class="official-card glass" href="https://www.apple.com.cn/" data-official-url="https://www.apple.com.cn/" data-official-name="苹果官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:var(--a)"></span>
+          <div class="official-info">
+            <div class="official-name">苹果官网</div>
+            <div class="official-desc">Apple 中国大陆 · 官方网站</div>
+            <div class="official-url">apple.com.cn</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+
+      <a class="official-card glass" href="https://semiconductor.samsung.com/processor/mobile-processor/" data-official-url="https://semiconductor.samsung.com/processor/mobile-processor/" data-official-name="三星 Exynos 官网">
+        <div class="official-left">
+          <span class="official-dot" style="background:#1428a0"></span>
+          <div class="official-info">
+            <div class="official-name">三星 Exynos 官网</div>
+            <div class="official-desc">Samsung Semiconductor · 移动处理器官方资料</div>
+            <div class="official-url">semiconductor.samsung.com</div>
+          </div>
+        </div>
+        <span class="official-go">进入官网 →</span>
+      </a>
+    </div>
+    </div>
   </section>
 </div>
 
@@ -1157,9 +1216,9 @@
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     <span>对比</span>
   </button>
-  <button class="island-btn" data-view="official">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></svg>
-    <span>官网</span>
+  <button class="island-btn" data-view="encyclopedia">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>
+    <span>芯片百科</span>
   </button>
   <button class="island-btn" data-view="settings">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -1181,7 +1240,8 @@
         <button class="bg-swatch" data-bg="green" style="--c:#22c55e"></button>
         <button class="bg-swatch" data-bg="cyan" style="--c:#06b6d4"></button>
         <button class="bg-swatch" data-bg="blue" style="--c:#3b82f6"></button>
-        <button class="bg-swatch" data-bg="purple" style="--c:#8b5cf6"></button>
+        <button class="bg-swatch" data-bg="purple" style="--c:#8b5cf6" aria-label="紫色壁纸"></button>
+        <button class="bg-swatch" data-bg="white" style="--c:#fff" aria-label="纯白壁纸" title="纯白"></button>
       </div>
     </div>
 
@@ -1246,6 +1306,7 @@
   </div>
 </div>
 
+<button class="back-top" id="backTopBtn" aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1256,8 +1317,21 @@ const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
 const MAX_RADAR_SELECT=3;
 
-const APP_VERSION="1.2.0（正式版）";
+const APP_VERSION="1.3.0（正式版）";
 const CHANGELOG=[
+  {
+    version:"1.3.0（正式版）",
+    date:"2026-12-31",
+    items:[
+      "新增芯片百科，提供 CPU、GPU、NPU、ISP、基带、缓存及制程工艺等名词解释",
+      "新增历代芯片档案，支持按品牌或年份浏览 chips.json 中已收录的芯片",
+      "芯片详情页新增代表机型展示，手机品牌和型号直接维护在对应芯片数据中",
+      "新增芯片 NEW 标识，依据 added_date 字段显示 30 天",
+      "新增一键回到顶部、纯白壁纸，并改善页面边界滚动体验",
+      "调整底部浮岛入口，品牌官方网站移动至设置页面底部",
+      "移除全选当前按钮，保留清空已选芯片功能"
+    ]
+  },
   {
     version:"1.2.0（正式版）",
     date:"2026-12-30",
@@ -1367,6 +1441,16 @@ function prepareChips(list){
   return arr;
 }
 
+function isNewChip(c){
+  const raw=c && (c.added_date || c.addedAt);
+  if(!raw)return false;
+  const t=Date.parse(raw);
+  if(!Number.isFinite(t))return false;
+  const age=Date.now()-t;
+  return age>=0 && age<=30*24*60*60*1000;
+}
+function newBadge(c){return isNewChip(c)?'<span class="new-badge">NEW</span>':""}
+
 function extractRecentChips(allChips){
   return allChips
     .filter(c => c.review || c.official)
@@ -1375,6 +1459,7 @@ function extractRecentChips(allChips){
       name: c.name,
       vendor: c.v,
       date: c.date || "",
+      added_date: c.added_date || "",
       tier: TIER_NAMES[c.tier] || c.tier || "",
       official: c.official || {},
       review: c.review || {},
@@ -1430,7 +1515,7 @@ function renderRecentChips(){
 
     card.innerHTML=`
       <div class="recent-head"><div class="recent-title-wrap">
-        <span class="recent-name">${escapeHtml(chip.name)}</span>
+        <span class="recent-name">${escapeHtml(chip.name)}${newBadge(chip.linkedChip||chip)}</span>
         <span class="meta-tag vendor-${escapeHtml(chip.vendor)}">${escapeHtml(VENDOR_NAMES[chip.vendor]||chip.vendor)}</span>
         <span class="meta-tag">最近评测：${escapeHtml(chip.date||"未知")}</span>
         <span class="meta-tag">${escapeHtml(chip.tier||"")}</span>
@@ -1528,7 +1613,7 @@ function renderYearCards(v, year){
     const isSel=selected.has(c.name);
     return `<div class="chip-card${isSel?" sel":""}" data-name="${escapeHtml(c.name)}">
       <div class="row1">
-        <span class="nm">${escapeHtml(c.name)}</span>
+        <span class="nm">${escapeHtml(c.name)}${newBadge(c)}</span>
         <span class="card-actions">
           <button class="info-btn" data-info="${escapeHtml(c.name)}" aria-label="查看 ${escapeHtml(c.name)} 详情">i</button>
           <span class="vd" style="color:${VENDOR_COLORS[c.v]};background:${VENDOR_COLORS[c.v]}1a;">${VENDOR_NAMES[c.v]}</span>
@@ -1661,15 +1746,7 @@ function toggleSelect(name){
 function updateSelStat(){const el=document.getElementById("statSel");if(el)el.textContent=selected.size}
 
 function bindSelectionActions(){
-  const selectBtn=document.getElementById("selectVisibleBtn");
   const clearBtn=document.getElementById("clearBtn");
-  if(selectBtn) selectBtn.onclick=()=>{
-    const list=filteredChips();
-    const limit=chartMode==="radar"?MAX_RADAR_SELECT:MAX_SELECT;
-    for(const c of list){if(selected.size>=limit)break;selected.add(c.name)}
-    document.querySelectorAll(".chip-card").forEach(card=>{if(selected.has(card.dataset.name))card.classList.add("sel")});
-    refreshAfterSelectionChange();
-  };
   if(clearBtn) clearBtn.onclick=()=>{
     selected.clear();
     document.querySelectorAll(".chip-card").forEach(card=>card.classList.remove("sel"));
@@ -1679,13 +1756,13 @@ function bindSelectionActions(){
 
 function renderSelectionBar(){
   if(!selected.size){
-    selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span><button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button>`;
+    selectionBar.innerHTML=`<span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 ${MAX_SELECT} 款）。</span>`;
     bindSelectionActions();
     return;
   }
   const chips=Array.from(selected).map(n=>CHIPS.find(c=>c.name===n)).filter(Boolean).sort((a,b)=>b.score-a.score);
   selectionBar.innerHTML=chips.map(c=>`<span class="sel-pill">${escapeHtml(c.name)} <span class="x" data-name="${escapeHtml(c.name)}">×</span></span>`).join("")+
-    `<button class="btn btn-ghost" id="selectVisibleBtn">全选当前</button><button class="btn btn-danger" id="clearBtn">清空</button>`;
+    `<button class="btn btn-danger" id="clearBtn">清空</button>`;
   bindSelectionActions();
   selectionBar.querySelectorAll(".x").forEach(x=>x.onclick=e=>{
     e.stopPropagation(); const name=x.dataset.name; selected.delete(name);
@@ -2094,18 +2171,24 @@ function openDetail(name){
     ["厂商", VENDOR_NAMES[c.v]||c.v],
     ["定位", TIER_NAMES[c.tier]||c.tier||"—"],
     ["年份", c.year||"—"],
-    ["制程", c.p||"—"],
+    ["<button class=\"term-link\" data-term=\"process\">制程工艺</button>", c.p||"—"],
     ["最高主频", c.f!=null?c.f+" GHz":"—"],
-    ["功耗 TDP", c.tdp!=null?c.tdp+" W":"—"],
+    ["<button class=\"term-link\" data-term=\"tdp\">功耗 TDP</button>", c.tdp!=null?c.tdp+" W":"—"],
     ["GB6 单核", c.s||"—"],
     ["GB6 多核", c.m||"—"],
     ["综合评分", c.score],
     ["全球排名", "#"+c.globalRank]
   ];
   let html=`<div class="detail-head"><span class="detail-name">${escapeHtml(c.name)}</span><span class="meta-tag vendor-${escapeHtml(c.v)}">${escapeHtml(VENDOR_NAMES[c.v]||c.v)}</span></div>`;
-  html+=`<div class="detail-grid">${cells.map(([k,v])=>`<div class="detail-cell"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div></div>`).join("")}</div>`;
-  if(c.cores) html+=`<div class="detail-full"><span class="k">CPU 架构</span><span class="v">${escapeHtml(c.cores)}</span></div>`;
-  if(c.gpu) html+=`<div class="detail-full"><span class="k">GPU</span><span class="v">${escapeHtml(c.gpu)}</span></div>`;
+  html+=`<div class="detail-grid">${cells.map(([k,v])=>`<div class="detail-cell"><div class="k">${String(k).includes("term-link")?k:escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div></div>`).join("")}</div>`;
+  if(c.cores) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="cpu">CPU 架构</button></span><span class="v">${escapeHtml(c.cores)}</span></div>`;
+  if(c.gpu) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="gpu">GPU</button></span><span class="v">${escapeHtml(c.gpu)}</span></div>`;
+  if(c.npu) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="npu">NPU</button></span><span class="v">${escapeHtml(c.npu)}</span></div>`;
+  if(c.isp) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="isp">ISP</button></span><span class="v">${escapeHtml(c.isp)}</span></div>`;
+  if(c.baseband||c.modem) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="baseband">基带</button></span><span class="v">${escapeHtml(c.baseband||c.modem)}</span></div>`;
+  if(c.cache) html+=`<div class="detail-full"><span class="k"><button class="term-link" data-term="cache">缓存</button></span><span class="v">${escapeHtml(c.cache)}</span></div>`;
+  const phones=Array.isArray(c.phones)?c.phones:[];
+  html+=`<div class="representative-phones"><h3>代表机型</h3>${phones.length?`<div class="phone-name-list">${phones.map(ph=>{const brand=typeof ph==="string"?"":(ph.brand||"");const model=typeof ph==="string"?ph:(ph.name||ph.model||"");return `<span class="phone-name-item">${escapeHtml([brand,model].filter(Boolean).join(" · "))}</span>`}).join("")}</div>`:`<div class="empty-state">暂未收录代表机型</div>`}</div>`;
 
   const offRows=Object.entries(c.official||{});
   const revRows=Object.entries(c.review||{}).filter(([k])=>k!=="verdict");
@@ -2154,7 +2237,70 @@ detailBody.addEventListener("click",e=>{
   }
 });
 
-const VIEW_ORDER={recent:0,compare:1,official:2,settings:3};
+const GLOSSARY_TERMS=[
+  {id:"cpu",name:"CPU（中央处理器）",desc:"负责执行系统和应用的大部分通用计算任务。核心数量、架构设计和频率都会影响运算能力，但实际体验还取决于功耗、散热和系统调度。"},
+  {id:"gpu",name:"GPU（图形处理器）",desc:"主要负责图形渲染、游戏画面和并行计算。游戏帧率不仅由 GPU 决定，也会受到屏幕分辨率、散热和游戏优化影响。"},
+  {id:"npu",name:"NPU（神经网络处理器）",desc:"面向人工智能模型推理等任务的专用计算单元，可提升部分 AI 功能的效率；不同厂商的算力口径和测试条件不完全相同。"},
+  {id:"isp",name:"ISP（图像信号处理器）",desc:"处理摄像头传感器采集的原始图像数据，参与降噪、色彩、曝光和 HDR 等流程。最终成像还取决于传感器、镜头和厂商算法。"},
+  {id:"baseband",name:"基带",desc:"负责蜂窝通信相关的信号处理与协议功能，影响手机对移动网络制式、频段和通信能力的支持。"},
+  {id:"cache",name:"缓存",desc:"位于处理器内部或附近的高速存储，用于暂存常用数据，减少访问主存的等待时间。缓存容量和层级设计会影响部分任务表现。"},
+  {id:"process",name:"制程工艺",desc:"描述芯片制造工艺所处的技术节点。不同厂商的节点命名不能简单按数字直接横向等同，节点更小也不保证所有手机都更省电。"},
+  {id:"soc",name:"SoC（系统级芯片）",desc:"把 CPU、GPU、通信、影像等多个功能模块集成在一颗芯片上的设计，是现代智能手机常见的主处理平台。"},
+  {id:"frequency",name:"主频",desc:"处理器核心运行时钟频率的指标之一，通常以 GHz 表示。主频更高不代表综合性能一定更强，还要看架构、核心类型和功耗限制。"},
+  {id:"tdp",name:"TDP（热设计功耗）",desc:"用于描述散热设计所需考虑的热功耗指标。手机芯片并没有统一公开且可直接横向比较的 TDP 测量标准，不能把不同来源的数字简单当作实际耗电。"}
+];
+let archiveMode="brand";
+function renderGlossary(){
+  const el=document.getElementById("glossaryGrid");if(!el)return;
+  el.innerHTML=GLOSSARY_TERMS.map(t=>`<article class="glossary-card" id="glossary-${t.id}"><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p></article>`).join("");
+}
+function initArchiveFilters(){
+  const brand=document.getElementById("archiveBrandSelect"),year=document.getElementById("archiveYearSelect");if(!brand||!year)return;
+  brand.innerHTML='<option value="all">全部品牌</option>'+VENDORS.map(v=>`<option value="${v}">${escapeHtml(VENDOR_NAMES[v]||v)}</option>`).join("");
+  const years=[...new Set(CHIPS.map(c=>Number(c.year)).filter(Number.isFinite))].sort((a,b)=>b-a);
+  year.innerHTML='<option value="all">全部年份</option>'+years.map(y=>`<option value="${y}">${y} 年</option>`).join("");
+}
+function renderArchive(){
+  const out=document.getElementById("archiveResults");if(!out)return;
+  const brand=document.getElementById("archiveBrandSelect")?.value||"all";
+  const year=document.getElementById("archiveYearSelect")?.value||"all";
+  const q=norm(document.getElementById("archiveSearch")?.value||"");
+  let list=CHIPS.filter(c=>(!q||norm(c.name+" "+(c.aliases||[]).join(" ")).includes(q)));
+  if(archiveMode==="brand"){
+    if(brand!=="all")list=list.filter(c=>c.v===brand);
+    if(year!=="all")list=list.filter(c=>String(c.year)===year);
+    const groups=new Map();
+    list.sort((a,b)=>(b.year||0)-(a.year||0)||b.score-a.score).forEach(c=>{const k=(brand==="all"?(VENDOR_NAMES[c.v]||c.v)+" · ":"")+`${c.year||"年份待补"} 年`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)});
+    out.innerHTML=groups.size?[...groups].map(([k,arr])=>`<div class="archive-group glass"><div class="archive-group-title">${escapeHtml(k)} · ${arr.length} 款</div>${arr.map(c=>`<button class="archive-chip" data-archive-chip="${escapeHtml(c.name)}"><span>${escapeHtml(c.name)}${newBadge(c)}</span><small>${escapeHtml(TIER_NAMES[c.tier]||c.tier||"定位待补")}</small></button>`).join("")}</div>`).join(""):'<div class="empty-state">没有找到符合条件的芯片</div>';
+  }else{
+    if(year!=="all")list=list.filter(c=>String(c.year)===year);
+    if(brand!=="all")list=list.filter(c=>c.v===brand);
+    const groups=new Map();
+    list.sort((a,b)=>(a.v||"").localeCompare(b.v||"")||b.score-a.score).forEach(c=>{const k=VENDOR_NAMES[c.v]||c.v;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)});
+    out.innerHTML=groups.size?[...groups].map(([k,arr])=>`<div class="archive-group glass"><div class="archive-group-title">${escapeHtml(k)} · ${arr.length} 款</div>${arr.map(c=>`<button class="archive-chip" data-archive-chip="${escapeHtml(c.name)}"><span>${escapeHtml(c.name)}${newBadge(c)}</span><small>${c.year||"年份待补"} 年 · ${escapeHtml(TIER_NAMES[c.tier]||c.tier||"定位待补")}</small></button>`).join("")}</div>`).join(""):'<div class="empty-state">没有找到符合条件的芯片</div>';
+  }
+}
+function setEncyclopediaTab(tab){
+  const glossary=tab!=="archive";
+  document.getElementById("encyGlossaryPanel").style.display=glossary?"block":"none";
+  document.getElementById("encyArchivePanel").style.display=glossary?"none":"block";
+  document.querySelectorAll(".ency-tab").forEach(b=>b.classList.toggle("active",b.dataset.encyTab===(glossary?"glossary":"archive")));
+  if(!glossary)renderArchive();
+}
+document.querySelectorAll(".ency-tab").forEach(b=>b.addEventListener("click",()=>setEncyclopediaTab(b.dataset.encyTab)));
+document.querySelectorAll(".archive-mode-btn").forEach(b=>b.addEventListener("click",()=>{archiveMode=b.dataset.archiveMode;document.querySelectorAll(".archive-mode-btn").forEach(x=>x.classList.toggle("active",x===b));renderArchive()}));
+document.getElementById("archiveBrandSelect").addEventListener("change",renderArchive);
+document.getElementById("archiveYearSelect").addEventListener("change",renderArchive);
+document.getElementById("archiveSearch").addEventListener("input",renderArchive);
+document.getElementById("archiveResults").addEventListener("click",e=>{const b=e.target.closest("[data-archive-chip]");if(b)openDetail(b.dataset.archiveChip)});
+detailBody.addEventListener("click",e=>{
+  const term=e.target.closest("[data-term]");if(!term)return;
+  const id=term.dataset.term;closeDetailModal();switchView("encyclopedia");setEncyclopediaTab("glossary");
+  requestAnimationFrame(()=>document.getElementById("glossary-"+id)?.scrollIntoView({behavior:"smooth",block:"center"}));
+});
+renderGlossary();
+
+const VIEW_ORDER={recent:0,compare:1,encyclopedia:2,settings:3};
 function switchView(view, opts){
   const current=document.querySelector(".view-section.active");
   const next=document.getElementById("view-"+view);
@@ -2185,6 +2331,9 @@ function switchView(view, opts){
 
   if(view==="compare"){
     requestAnimationFrame(()=>{applyFilterAndRender(false);renderChart()});
+  }
+  if(view==="encyclopedia"){
+    requestAnimationFrame(()=>{renderArchive()});
   }
 }
 document.querySelectorAll(".island-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
@@ -2480,7 +2629,7 @@ document.getElementById("openVersionSettings").addEventListener("click",()=>{
 });
 
 /* ===== 滑动切换页面 ===== */
-const SWIPE_ORDER=["recent","compare","official","settings"];
+const SWIPE_ORDER=["recent","compare","encyclopedia","settings"];
 const SWIPE_MIN=60;
 let swipeStartX=null, swipeStartY=null, swipeTracking=false;
 
@@ -2663,7 +2812,14 @@ async function loadData(){
   applyFilterAndRender(false);
   refreshAfterSelectionChange();
   renderVersionContent();
+  initArchiveFilters();
+  renderArchive();
 }
+
+const backTopBtn=document.getElementById("backTopBtn");
+window.addEventListener("scroll",()=>backTopBtn.classList.toggle("show",window.scrollY>420),{passive:true});
+backTopBtn.classList.toggle("show",window.scrollY>420);
+backTopBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
 syncViewport();
 loadData();

@@ -67,6 +67,7 @@ jobs:
           import android.graphics.Typeface;
           import android.graphics.drawable.Drawable;
           import android.animation.ValueAnimator;
+          import android.view.animation.DecelerateInterpolator;
           import android.webkit.JavascriptInterface;
           import android.webkit.WebView;
 
@@ -74,6 +75,7 @@ jobs:
 
           public class MainActivity extends BridgeActivity {
               private volatile boolean contentRevealed = false;
+              private boolean bridgeInstalled = false;
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -86,19 +88,23 @@ jobs:
               private static final class StartupSplashDrawable extends Drawable {
                   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
                   private int alpha = 0;
+                  private float scale = 0.88f;
 
                   StartupSplashDrawable(float density) {
                       paint.setColor(Color.WHITE);
                       paint.setTextAlign(Paint.Align.CENTER);
                       paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
                       paint.setTextSize(23f * density);
-                      ValueAnimator fade = ValueAnimator.ofInt(0, 255);
-                      fade.setDuration(460L);
-                      fade.addUpdateListener(animator -> {
-                          alpha = (Integer) animator.getAnimatedValue();
+                      ValueAnimator entrance = ValueAnimator.ofFloat(0f, 1f);
+                      entrance.setDuration(720L);
+                      entrance.setInterpolator(new DecelerateInterpolator());
+                      entrance.addUpdateListener(animator -> {
+                          float progress = (Float) animator.getAnimatedValue();
+                          alpha = Math.min(255, Math.max(0, Math.round(progress * 255f)));
+                          scale = 0.88f + 0.12f * progress;
                           invalidateSelf();
                       });
-                      fade.start();
+                      entrance.start();
                   }
 
                   @Override
@@ -108,7 +114,10 @@ jobs:
                       paint.setAlpha(alpha);
                       Paint.FontMetrics metrics = paint.getFontMetrics();
                       float baseline = bounds.exactCenterY() - (metrics.ascent + metrics.descent) / 2f;
+                      canvas.save();
+                      canvas.scale(scale, scale, bounds.exactCenterX(), bounds.exactCenterY());
                       canvas.drawText("云间芯片", bounds.exactCenterX(), baseline, paint);
+                      canvas.restore();
                   }
 
                   @Override public void setAlpha(int value) { alpha = value; invalidateSelf(); }
@@ -117,16 +126,16 @@ jobs:
               }
 
               private void installDeviceInfoBridge() {
-                  if (getBridge() != null) {
-                      WebView webView = getBridge().getWebView();
-                      if (webView != null) {
-                          if (!contentRevealed) {
-                              webView.setAlpha(0f);
-                              webView.postDelayed(this::revealContent, 5000L);
-                          }
-                          webView.addJavascriptInterface(new DeviceInfoBridge(this), "AndroidDeviceInfo");
-                      }
+                  if (bridgeInstalled || getBridge() == null) return;
+                  WebView webView = getBridge().getWebView();
+                  if (webView == null) return;
+                  bridgeInstalled = true;
+                  if (!contentRevealed) {
+                      webView.setBackgroundColor(Color.TRANSPARENT);
+                      webView.setAlpha(0f);
+                      webView.postDelayed(this::revealContent, 2600L);
                   }
+                  webView.addJavascriptInterface(new DeviceInfoBridge(this), "AndroidDeviceInfo");
               }
 
               private void revealContent() {
@@ -139,8 +148,8 @@ jobs:
 
               @Override
               public void onStart() {
-                  installDeviceInfoBridge();
                   super.onStart();
+                  installDeviceInfoBridge();
 
                   if (getBridge() != null) {
                       WebView webView = getBridge().getWebView();

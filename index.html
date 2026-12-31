@@ -1363,6 +1363,19 @@ try{
       </div>
     </div>
 
+    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
+
+    <div class="card glass summary-card" id="summaryCard" style="display:none">
+      <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </div>
+
+    <div class="card glass" id="compareCard" style="padding:0;overflow:hidden;display:none">
+      <div class="table-toolbar"><button class="zoom-btn" id="openTableModalBtn">⤢ 放大 / 横屏查看</button></div>
+      <div class="table-wrap" style="border:none;background:transparent"><table id="compareTable"></table></div>
+    </div>
+    <div class="empty-state" id="emptyState">请选择至少一款处理器，柱状图和对比表会同步更新。</div>
+
 <div class="card glass">
       <div class="card-title">所有芯片 <small id="listCount">按厂商 → 年份分组，评分从高到低</small></div>
       <div class="vendor-accordion" id="vendorAccordion">
@@ -1423,19 +1436,12 @@ try{
 
     
 
-    <div class="selection-bar" id="selectionBar"><span class="sel-empty">尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。</span></div>
-    <div class="compare-actions"><button type="button" class="share-compare-btn" id="shareCompareBtn" hidden>▧ 生成对比分享图片</button></div>
 
-    <div class="card glass summary-card" id="summaryCard" style="display:none">
-      <div class="card-title">对比结论 <small>根据已选芯片自动生成</small></div>
-      <div class="summary-grid" id="summaryGrid"></div>
-    </div>
 
-    <div class="card glass" id="compareCard" style="padding:0;overflow:hidden;display:none">
-      <div class="table-toolbar"><button class="zoom-btn" id="openTableModalBtn">⤢ 放大 / 横屏查看</button></div>
-      <div class="table-wrap" style="border:none;background:transparent"><table id="compareTable"></table></div>
-    </div>
-    <div class="empty-state" id="emptyState">请选择至少一款处理器，柱状图和对比表会同步更新。</div>
+
+
+
+
 
     
   </section>
@@ -1747,8 +1753,19 @@ const VENDORS=["qualcomm","mediatek","apple"];
 const MAX_SELECT=8;
 const MAX_RADAR_SELECT=3;
 
-const APP_VERSION="1.4.0（正式版）";
+const APP_VERSION="1.4.1（正式版）";
 const CHANGELOG=[
+  {
+    version:"1.4.1（正式版）",
+    date:"2026-12-31",
+    sections:[
+      {title:"对比页调整",items:[
+        "将已选芯片、对比结论与横向对比表移至指标图表之后、所有芯片列表之前",
+        "彻底移除生成对比分享图片功能"
+      ]},
+      {title:"启动体验",items:["修正 Android 冷启动画面显示流程，加入品牌文字淡入与轻微缩放"]}
+    ]
+  },
   {
     version:"1.4.0（正式版）",
     date:"2026-12-31",
@@ -2225,7 +2242,6 @@ function saveFilters(){
 
 function refreshAfterSelectionChange(){
   renderSelectionBar();
-  if(shareCompareBtn)shareCompareBtn.hidden=!selected.size;
   renderTable();
   renderChart();
   renderSummary();
@@ -3134,52 +3150,6 @@ copyWechatBtn.addEventListener("click",async ()=>{
   }
 });
 
-/* ===== 对比结果图片分享 ===== */
-const shareCompareBtn=document.getElementById("shareCompareBtn");
-function drawShareText(ctx,text,x,y,maxWidth,lineHeight){
-  const chars=Array.from(String(text||""));let line="",lines=[];
-  chars.forEach(ch=>{const test=line+ch;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=ch;}else line=test;});
-  if(line)lines.push(line);
-  lines.forEach((row,i)=>ctx.fillText(row,x,y+i*lineHeight));
-  return lines.length;
-}
-async function shareCompareImage(){
-  const chips=Array.from(selected).map(name=>CHIPS.find(c=>c.name===name)).filter(Boolean);
-  if(!chips.length){showToast("请先选择要对比的芯片");return;}
-  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
-  const width=1080,cardH=238,gap=18,headerH=160,footerH=72;
-  canvas.width=width;canvas.height=headerH+chips.length*(cardH+gap)+footerH;
-  const dark=document.body.dataset.mode==="dark";
-  const bg=ctx.createLinearGradient(0,0,width,canvas.height);bg.addColorStop(0,dark?"#111b2d":"#eef4ff");bg.addColorStop(1,dark?"#1c1830":"#f8faff");ctx.fillStyle=bg;ctx.fillRect(0,0,width,canvas.height);
-  const shareTitle=currentLanguage==="en"?"Yunjian Chip · Comparison":currentLanguage==="ja"?"雲間チップ · 比較":"云间芯片 · 芯片对比";
-  ctx.fillStyle=dark?"#edf3ff":"#17243b";ctx.font="800 38px system-ui, sans-serif";ctx.fillText(shareTitle,56,66);
-  ctx.font="500 19px system-ui, sans-serif";ctx.fillStyle=dark?"#9eacc4":"#60718d";ctx.fillText(`${chips.length} ${currentLanguage==="en"?"chips":currentLanguage==="ja"?"件":"款芯片"} · ${new Date().toLocaleDateString()}`,58,105);
-  const metrics=[["CPU 架构",c=>c.cores||"—"],["GPU",c=>c.gpu||"—"],["制程",c=>c.p||"—"],["最高主频",c=>c.f!=null?`${c.f} GHz`:"—"],["功耗 TDP",c=>c.tdp!=null?`${c.tdp} W`:"—"],["GB6 单核 / 多核",c=>`${c.s||"—"} / ${c.m||"—"}`],["综合评分",c=>`${c.score} 分`]];
-  chips.forEach((c,index)=>{
-    const y=headerH+index*(cardH+gap),x=48,w=width-96;
-    ctx.fillStyle=dark?"rgba(255,255,255,.075)":"rgba(255,255,255,.82)";ctx.strokeStyle=dark?"rgba(255,255,255,.16)":"rgba(120,145,190,.25)";ctx.lineWidth=2;
-    ctx.beginPath();if(typeof ctx.roundRect==="function")ctx.roundRect(x,y,w,cardH,20);else ctx.rect(x,y,w,cardH);ctx.fill();ctx.stroke();
-    ctx.fillStyle=dark?"#f0f5ff":"#1b2b45";ctx.font="800 25px system-ui, sans-serif";ctx.fillText(c.name,x+24,y+42);
-    const vendorLabel=translateI18nText(VENDOR_NAMES[c.v]||"");
-    const scoreLabel=translateI18nText("综合评分");
-    ctx.fillStyle=dark?"#9eacc4":"#64748b";ctx.font="500 16px system-ui, sans-serif";ctx.fillText(`${vendorLabel} · ${c.year} · ${scoreLabel} ${c.score}`,x+24,y+70);
-    metrics.forEach(([label,get],i)=>{
-      const col=i%2,row=Math.floor(i/2),tx=x+24+col*490,ty=y+112+row*34;
-      ctx.fillStyle=dark?"#93a2bb":"#6b7b95";ctx.font="650 15px system-ui, sans-serif";ctx.fillText(translateI18nText(label),tx,ty);
-      ctx.fillStyle=dark?"#edf3ff":"#1b2b45";ctx.font="700 16px system-ui, sans-serif";drawShareText(ctx,String(get(c)),tx+150,ty,310,19);
-    });
-  });
-  ctx.fillStyle=dark?"#8190aa":"#7b8ba6";ctx.font="500 15px system-ui, sans-serif";ctx.fillText(currentLanguage==="en"?"For reference only · Yunjian Chip":currentLanguage==="ja"?"参考情報 · 雲間チップ":"数据仅供参考 · 云间芯片",56,canvas.height-30);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-  if(!blob){showToast("图片生成失败，请重试");return;}
-  let file=null;try{file=new File([blob],"云间芯片-对比结果.png",{type:"image/png"});}catch(e){}
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:"云间芯片对比结果"});return;}catch(err){if(err&&err.name==="AbortError")return;}
-  }
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="云间芯片-对比结果.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);showToast("对比图片已生成");
-}
-shareCompareBtn.addEventListener("click",shareCompareImage);
-
 /* ===== 版本弹窗 ===== */
 const versionModal=document.getElementById("versionModal");
 const versionClose=document.getElementById("versionClose");
@@ -3382,7 +3352,7 @@ async function fetchJSON(url){
 const I18N={
   zh:{},
   en:{
-    "近三个月芯片发布数据":"Chip Releases · Last 3 Months","官方 vs 博主实测":"Official vs Independent Tests","设置":"Settings","外观与关于":"Appearance & About","调整页面外观、查看版本信息与联系方式。":"Customize appearance, view version information and contact details.","访问网站":"Open Website","打开在线版网页":"Open the web version","数据纠错反馈":"Data Feedback","发现参数有误可反馈给作者":"Report incorrect specifications","外观与背景":"Appearance & Background","切换深色模式与背景主题":"Theme and background settings","版本":"Version","查看版本号与更新内容":"View version and release notes","品牌官方网站":"Official Websites","语言 / Language":"Language","简体中文 · English · 日本語":"Chinese · English · Japanese","我的手机芯片":"My Phone Chip","正在检测设备…":"Detecting device…","尚未识别":"Not identified","查看我的芯片":"View My Chip","加入对比":"Add to Comparison","复制网页链接":"Copy Website Link","已复制网页链接":"Website link copied","历史更新日志":"Version History","本次更新内容":"What's New","当前版本":"Current Version","对比结果分享":"Share Comparison","生成对比分享图片":"Create Comparison Image","所有芯片":"Processor List","指标图表":"Charts","对比结论":"Comparison Summary","柱状图":"Bar Chart","六维雷达图":"Six-Axis Radar","定位":"Tier","全部":"All","旗舰":"Flagship","次旗舰":"Upper Midrange","中端":"Midrange","入门":"Entry","最高主频":"Peak Clock","功耗 TDP":"Power TDP","综合评分":"Overall Score","GB6 单核":"GB6 Single-Core","GB6 多核":"GB6 Multi-Core","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"Light Mode","深色模式":"Dark Mode","性能模式":"Performance Mode","自动、标准、均衡与流畅模式":"Auto, Standard, Balanced and Smooth modes","选择运行档位":"Choose a performance mode","适配不同设备":"For different devices","选择界面语言":"Choose display language","更改后立即应用到整个页面":"Changes apply across the page immediately","手动选择芯片":"Select a chip manually","搜索型号，或按品牌筛选":"Search by model or filter by brand","搜索芯片名称…":"Search chip name…","选择芯片":"Select chip","没有找到匹配的芯片":"No matching chips found","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"Moved Performance Mode into its own settings card and repositioned Version.","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"Redesigned the manual chip picker with search and brand filters.","重新设计语言切换弹窗，提供更清晰的语言选中状态":"Redesigned the language picker with clearer selection states.","自动":"Auto","标准":"Standard","均衡":"Balanced","流畅":"Smooth","查看历史版本":"View all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its full release notes.","返回当前版本":"Back to Current Version","返回历史版本":"Back to Version History",
+    "近三个月芯片发布数据":"Chip Releases · Last 3 Months","官方 vs 博主实测":"Official vs Independent Tests","设置":"Settings","外观与关于":"Appearance & About","调整页面外观、查看版本信息与联系方式。":"Customize appearance, view version information and contact details.","访问网站":"Open Website","打开在线版网页":"Open the web version","数据纠错反馈":"Data Feedback","发现参数有误可反馈给作者":"Report incorrect specifications","外观与背景":"Appearance & Background","切换深色模式与背景主题":"Theme and background settings","版本":"Version","查看版本号与更新内容":"View version and release notes","品牌官方网站":"Official Websites","语言 / Language":"Language","简体中文 · English · 日本語":"Chinese · English · Japanese","我的手机芯片":"My Phone Chip","正在检测设备…":"Detecting device…","尚未识别":"Not identified","查看我的芯片":"View My Chip","加入对比":"Add to Comparison","复制网页链接":"Copy Website Link","已复制网页链接":"Website link copied","历史更新日志":"Version History","本次更新内容":"What's New","当前版本":"Current Version","所有芯片":"Processor List","指标图表":"Charts","对比结论":"Comparison Summary","柱状图":"Bar Chart","六维雷达图":"Six-Axis Radar","定位":"Tier","全部":"All","旗舰":"Flagship","次旗舰":"Upper Midrange","中端":"Midrange","入门":"Entry","最高主频":"Peak Clock","功耗 TDP":"Power TDP","综合评分":"Overall Score","GB6 单核":"GB6 Single-Core","GB6 多核":"GB6 Multi-Core","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"Light Mode","深色模式":"Dark Mode","性能模式":"Performance Mode","自动、标准、均衡与流畅模式":"Auto, Standard, Balanced and Smooth modes","选择运行档位":"Choose a performance mode","适配不同设备":"For different devices","选择界面语言":"Choose display language","更改后立即应用到整个页面":"Changes apply across the page immediately","手动选择芯片":"Select a chip manually","搜索型号，或按品牌筛选":"Search by model or filter by brand","搜索芯片名称…":"Search chip name…","选择芯片":"Select chip","没有找到匹配的芯片":"No matching chips found","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"Moved Performance Mode into its own settings card and repositioned Version.","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"Redesigned the manual chip picker with search and brand filters.","重新设计语言切换弹窗，提供更清晰的语言选中状态":"Redesigned the language picker with clearer selection states.","自动":"Auto","标准":"Standard","均衡":"Balanced","流畅":"Smooth","查看历史版本":"View all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its full release notes.","返回当前版本":"Back to Current Version","返回历史版本":"Back to Version History",
     "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"Sorted by recent review date, with official specifications and independent test results.",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"Data note: Official specifications and selected third-party test results are provided for comparison reference.",
     "正在加载芯片数据...":"Loading chip data...","无法识别？手动选择芯片":"Not detected? Select a chip manually","快速模板":"Quick Presets","旗舰对比":"Flagship Comparison","2026 新款":"2026 Models","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"Compare selected chips by value, or preview the first 15 filtered chips.","柱状图最多对比 8 款处理器。":"Bar chart supports up to 8 processors.","重置":"Reset","放大 / 横屏查看":"Expand / Landscape","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"No processors selected. Expand a brand and year to choose up to 8 chips.","根据已选芯片自动生成":"Automatically generated from selected chips","请选择至少一款处理器，柱状图和对比表会同步更新。":"Select at least one processor to update the chart and comparison table.","按厂商 → 年份分组，评分从高到低":"Grouped by brand and year, sorted by score","当前版本更新记录":"Current release notes","查看所有历代版本更新记录":"Browse all previous releases","选择一个版本号，查看该版本的完整更新内容。":"Select a version to view its complete release notes.","添加作者微信":"Add Author on WeChat","复制":"Copy","淡色模式":"Light Mode","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"Background themes are unavailable in dark mode and return when light mode is restored.","改善不同设备的运行流畅度":"Tune performance for different devices","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"Auto mode selects visual effects based on the processor release year. You can also choose manually.","如网址无法使用，请使用APP":"If the website is unavailable, please use the app","款":"chips","年":"","分":"pts","已选对比":"Selected","收录处理器":"Processors","苹果 A 系列":"Apple A-Series","处理器":"Processor","厂商":"Brand","年份":"Year","制程":"Process","CPU 架构":"CPU Architecture","功耗":"Power","综合评分第一":"Top Overall Score","GB6 单核最强":"Best GB6 Single-Core","GB6 多核最强":"Best GB6 Multi-Core","最高主频":"Peak Clock","无法识别当前设备的芯片型号":"Unable to identify this device's processor",
@@ -3434,7 +3404,7 @@ const I18N={
     "已自动识别设备芯片":"Device chip identified automatically","设备返回：":"Device reports: ","浏览器无法读取 SoC，可手动选择":"This browser cannot read the SoC. Select a chip manually.","已手动选择芯片":"Chip selected manually","等待选择":"Waiting for selection","请先自动识别或手动选择芯片":"Identify or select a chip first","这款芯片已经在对比列表中":"This chip is already in the comparison","请先选择要对比的芯片":"Select chips to compare first","图片生成失败，请重试":"Could not generate the image. Please try again.","对比图片已生成":"Comparison image generated","暂无近期芯片数据":"No recent chip data","最近评测：":"Latest review: ","厂家官方数据":"Official Manufacturer Data","博主实测数据":"Independent Test Results","发布会 / 官网":"Launch Event / Website","第三方测试":"Third-party Tests","已关联 · 综合 #":"Linked · Overall #","未关联":"Not linked","机型：":"Device: ","系统：":"System: ","跑分版本：":"Benchmark version: ","数据有误？反馈纠错":"Incorrect data? Send feedback","制程工艺":"Process Technology","全球排名":"Global Rank","制程工艺":"Manufacturing Process",
   },
   ja:{
-    "近三个月芯片发布数据":"過去3か月のチップ発表","官方 vs 博主实测":"公式仕様と第三者実測","设置":"設定","外观与关于":"外観・情報","调整页面外观、查看版本信息与联系方式。":"外観、バージョン情報、連絡先を設定します。","访问网站":"ウェブサイトを開く","打开在线版网页":"ウェブ版を開く","数据纠错反馈":"データ修正の報告","发现参数有误可反馈给作者":"仕様の誤りを報告","外观与背景":"外観と背景","切换深色模式与背景主题":"テーマと背景を変更","版本":"バージョン","查看版本号与更新内容":"バージョンと更新内容","品牌官方网站":"各ブランド公式サイト","语言 / Language":"言語","简体中文 · English · 日本語":"中国語・英語・日本語","我的手机芯片":"自分のスマートフォンのチップ","正在检测设备…":"端末を確認中…","尚未识别":"未認識","查看我的芯片":"自分のチップを見る","加入对比":"比較に追加","复制网页链接":"ウェブリンクをコピー","已复制网页链接":"リンクをコピーしました","历史更新日志":"更新履歴","本次更新内容":"今回の更新内容","当前版本":"現在のバージョン","对比结果分享":"比較結果を共有","生成对比分享图片":"比較画像を作成","所有芯片":"プロセッサ一覧","搜索芯片名称、品牌、系列、型号或年份…":"チップ名、ブランド、シリーズ、モデル、年で検索…","指标图表":"指標チャート","对比结论":"比較結果","柱状图":"棒グラフ","六维雷达图":"6軸レーダーチャート","定位":"クラス","全部":"すべて","旗舰":"フラッグシップ","次旗舰":"準フラッグシップ","中端":"ミドルレンジ","入门":"エントリー","最高主频":"最大クロック","功耗 TDP":"消費電力 TDP","综合评分":"総合スコア","GB6 单核":"GB6 シングル","GB6 多核":"GB6 マルチ","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"ライトモード","深色模式":"ダークモード","性能模式":"パフォーマンス","自动、标准、均衡与流畅模式":"自動・標準・バランス・スムーズモード","选择运行档位":"パフォーマンスモードを選択","适配不同设备":"さまざまな端末に対応","选择界面语言":"表示言語を選択","更改后立即应用到整个页面":"変更はページ全体にすぐ反映されます","手动选择芯片":"チップを手動で選択","搜索型号，或按品牌筛选":"モデルを検索、またはブランドで絞り込み","搜索芯片名称…":"チップ名を検索…","选择芯片":"チップを選択","没有找到匹配的芯片":"一致するチップがありません","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"パフォーマンスモードを独立した設定カードに移動し、バージョン情報の位置を調整しました。","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"チップ手動選択画面を再設計し、検索とブランド絞り込みを追加しました。","重新设计语言切换弹窗，提供更清晰的语言选中状态":"言語選択画面を再設計し、選択状態を分かりやすくしました。","自动":"自動","标准":"標準","均衡":"バランス","流畅":"スムーズ","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して更新内容を確認します。","返回当前版本":"現在のバージョンに戻る","返回历史版本":"履歴に戻る",
+    "近三个月芯片发布数据":"過去3か月のチップ発表","官方 vs 博主实测":"公式仕様と第三者実測","设置":"設定","外观与关于":"外観・情報","调整页面外观、查看版本信息与联系方式。":"外観、バージョン情報、連絡先を設定します。","访问网站":"ウェブサイトを開く","打开在线版网页":"ウェブ版を開く","数据纠错反馈":"データ修正の報告","发现参数有误可反馈给作者":"仕様の誤りを報告","外观与背景":"外観と背景","切换深色模式与背景主题":"テーマと背景を変更","版本":"バージョン","查看版本号与更新内容":"バージョンと更新内容","品牌官方网站":"各ブランド公式サイト","语言 / Language":"言語","简体中文 · English · 日本語":"中国語・英語・日本語","我的手机芯片":"自分のスマートフォンのチップ","正在检测设备…":"端末を確認中…","尚未识别":"未認識","查看我的芯片":"自分のチップを見る","加入对比":"比較に追加","复制网页链接":"ウェブリンクをコピー","已复制网页链接":"リンクをコピーしました","历史更新日志":"更新履歴","本次更新内容":"今回の更新内容","当前版本":"現在のバージョン","所有芯片":"プロセッサ一覧","搜索芯片名称、品牌、系列、型号或年份…":"チップ名、ブランド、シリーズ、モデル、年で検索…","指标图表":"指標チャート","对比结论":"比較結果","柱状图":"棒グラフ","六维雷达图":"6軸レーダーチャート","定位":"クラス","全部":"すべて","旗舰":"フラッグシップ","次旗舰":"準フラッグシップ","中端":"ミドルレンジ","入门":"エントリー","最高主频":"最大クロック","功耗 TDP":"消費電力 TDP","综合评分":"総合スコア","GB6 单核":"GB6 シングル","GB6 多核":"GB6 マルチ","骁龙":"Snapdragon","天玑":"Dimensity","苹果":"Apple","淡色模式":"ライトモード","深色模式":"ダークモード","性能模式":"パフォーマンス","自动、标准、均衡与流畅模式":"自動・標準・バランス・スムーズモード","选择运行档位":"パフォーマンスモードを選択","适配不同设备":"さまざまな端末に対応","选择界面语言":"表示言語を選択","更改后立即应用到整个页面":"変更はページ全体にすぐ反映されます","手动选择芯片":"チップを手動で選択","搜索型号，或按品牌筛选":"モデルを検索、またはブランドで絞り込み","搜索芯片名称…":"チップ名を検索…","选择芯片":"チップを選択","没有找到匹配的芯片":"一致するチップがありません","将性能模式从外观与背景中独立为设置卡片，并调整版本信息位置":"パフォーマンスモードを独立した設定カードに移動し、バージョン情報の位置を調整しました。","重新设计手动选择芯片弹窗，加入搜索和品牌筛选":"チップ手動選択画面を再設計し、検索とブランド絞り込みを追加しました。","重新设计语言切换弹窗，提供更清晰的语言选中状态":"言語選択画面を再設計し、選択状態を分かりやすくしました。","自动":"自動","标准":"標準","均衡":"バランス","流畅":"スムーズ","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して更新内容を確認します。","返回当前版本":"現在のバージョンに戻る","返回历史版本":"履歴に戻る",
     "仅展示最近 90 天内有记录的芯片，左侧官方规格，右侧第三方实测汇总。":"評価日の新しい順に、公式仕様と第三者の実測結果を表示します。",
     "数据说明：官方部分来自厂商发布会与官网公开参数；实测部分综合极客湾、小白测评、WHYLAB、大米评测等公开结果，取典型值，仅供横向参考。":"データ注記：メーカーの公式仕様と第三者の実測値を比較参考として掲載しています。",
     "正在加载芯片数据...":"チップデータを読み込み中…","无法识别？手动选择芯片":"認識できない場合は手動で選択","快速模板":"クイック比較","旗舰对比":"フラッグシップ比較","2026 新款":"2026年モデル","骁龙 vs 天玑":"Snapdragon vs Dimensity","选中后按数值排序对比；未选时预览当前筛选前 15 款":"選択したチップを数値で比較。未選択時は絞り込み上位15件を表示します。","柱状图最多对比 8 款处理器。":"棒グラフは最大8製品を比較できます。","重置":"リセット","放大 / 横屏查看":"拡大・横向き表示","尚未选择处理器。点开厂商 → 年份即可选择对比（最多 8 款）。":"チップが未選択です。ブランドと年を開いて選択してください（最大8件）。","根据已选芯片自动生成":"選択したチップから自動生成","请选择至少一款处理器，柱状图和对比表会同步更新。":"チップを1つ以上選択すると、チャートと比較表が更新されます。","按厂商 → 年份分组，评分从高到低":"ブランド・年別、スコア順","当前版本更新记录":"現在のリリースノート","查看所有历代版本更新记录":"過去のリリースをすべて表示","选择一个版本号，查看该版本的完整更新内容。":"バージョンを選択して詳細を確認します。","添加作者微信":"作者のWeChatを追加","复制":"コピー","淡色模式":"ライトモード","改为深色之后，之前设置的背景主题将无法使用；切回淡色模式可恢复。":"ダークモードでは背景テーマを使用できません。ライトモードに戻すと復元されます。","改善不同设备的运行流畅度":"端末に合わせて動作を調整","自动模式会根据手机搭载芯片的发布时间选择效果档位；也可以手动调整。":"自動モードはチップの発売年に応じて表示品質を選択します。手動変更も可能です。","如网址无法使用，请使用APP":"ウェブサイトを利用できない場合はアプリをご利用ください","款":"件","年":"年","分":"点","已选对比":"選択中","收录处理器":"登録チップ","苹果 A 系列":"Apple Aシリーズ","处理器":"プロセッサ","厂商":"メーカー","年份":"年","制程":"プロセス","CPU 架构":"CPUアーキテクチャ","功耗":"消費電力","综合评分第一":"総合スコア1位","GB6 单核最强":"GB6シングル最高","GB6 多核最强":"GB6マルチ最高","最高主频":"最大クロック","无法识别当前设备的芯片型号":"端末のチップを特定できません",

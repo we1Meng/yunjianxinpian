@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -61,60 +60,186 @@ jobs:
 
           import android.os.Build;
           import android.os.Bundle;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.graphics.Canvas;
+          import android.graphics.Color;
+          import android.graphics.Paint;
+          import android.graphics.Rect;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.Drawable;
+          import android.animation.ValueAnimator;
+          import android.view.animation.DecelerateInterpolator;
           import android.webkit.JavascriptInterface;
           import android.webkit.WebView;
 
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
+              private volatile boolean contentRevealed = false;
+              private boolean bridgeInstalled = false;
+              private boolean webViewPrepared = false;
+              private final Handler mainHandler = new Handler(Looper.getMainLooper());
+              private final Runnable bridgeRetry = new Runnable() {
+                  @Override public void run() {
+                      if (isFinishing() || isDestroyed()) return;
+                      installDeviceInfoBridge();
+                      if (!bridgeInstalled) mainHandler.postDelayed(this, 150L);
+                  }
+              };
+              private final Runnable revealFallback = new Runnable() {
+                  @Override public void run() {
+                      if (contentRevealed || isFinishing() || isDestroyed()) return;
+                      WebView webView = getAppWebView();
+                      if (webView == null) {
+                          mainHandler.postDelayed(this, 250L);
+                          return;
+                      }
+                      revealContent();
+                  }
+              };
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
+                  getWindow().setBackgroundDrawable(new StartupSplashDrawable(getResources().getDisplayMetrics().density));
                   super.onCreate(savedInstanceState);
-                  installDeviceInfoBridge();
+                  mainHandler.post(bridgeRetry);
+                  mainHandler.postDelayed(revealFallback, 8000L);
+              }
+
+              private static final class StartupSplashDrawable extends Drawable {
+                  private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
+                  private int alpha = 0;
+                  private float scale = 0.90f;
+                  private final float density;
+
+                  StartupSplashDrawable(float density) {
+                      this.density = density;
+                      paint.setColor(Color.WHITE);
+                      paint.setTextAlign(Paint.Align.CENTER);
+                      paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                      paint.setTextSize(23f * density);
+                      ValueAnimator entrance = ValueAnimator.ofFloat(0f, 1f);
+                      entrance.setDuration(760L);
+                      entrance.setInterpolator(new DecelerateInterpolator());
+                      entrance.addUpdateListener(animator -> {
+                          float progress = (Float) animator.getAnimatedValue();
+                          alpha = Math.round(progress * 255f);
+                          scale = 0.90f + 0.10f * progress;
+                          invalidateSelf();
+                      });
+                      entrance.start();
+                  }
+
+                  @Override public void draw(Canvas canvas) {
+                      canvas.drawColor(Color.BLACK);
+                      Rect bounds = getBounds();
+                      float cx = bounds.exactCenterX();
+                      float cy = bounds.exactCenterY();
+                      paint.setAlpha(alpha);
+                      canvas.save();
+                      canvas.scale(scale, scale, cx, cy);
+                      float w = 25f * density, h = 25f * density, radius = 5f * density;
+                      Paint.Style oldStyle = paint.getStyle();
+                      float oldWidth = paint.getStrokeWidth();
+                      paint.setStyle(Paint.Style.STROKE);
+                      paint.setStrokeWidth(1.8f * density);
+                      canvas.drawRoundRect(cx-w/2f, cy-42f*density, cx+w/2f, cy-42f*density+h, radius, radius, paint);
+                      for (int n=-1; n<=1; n++) {
+                          float x = cx + n*7f*density;
+                          canvas.drawLine(x, cy-47f*density, x, cy-42f*density, paint);
+                          canvas.drawLine(x, cy-17f*density, x, cy-12f*density, paint);
+                      }
+                      paint.setStyle(Paint.Style.FILL);
+                      canvas.drawCircle(cx, cy-29.5f*density, 2.2f*density, paint);
+                      paint.setStyle(oldStyle);
+                      paint.setStrokeWidth(oldWidth);
+                      paint.setTextAlign(Paint.Align.CENTER);
+                      paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                      paint.setTextSize(23f*density);
+                      Paint.FontMetrics metrics = paint.getFontMetrics();
+                      float baseline = cy + 17f*density - (metrics.ascent + metrics.descent)/2f;
+                      canvas.drawText("云间芯片", cx, baseline, paint);
+                      canvas.restore();
+                  }
+
+                  @Override public void setAlpha(int value) { alpha = value; invalidateSelf(); }
+                  @Override public void setColorFilter(android.graphics.ColorFilter filter) { paint.setColorFilter(filter); invalidateSelf(); }
+                  @Override public int getOpacity() { return android.graphics.PixelFormat.OPAQUE; }
+              }
+
+              private WebView getAppWebView() {
+                  if (getBridge() == null) return null;
+                  return getBridge().getWebView();
               }
 
               private void installDeviceInfoBridge() {
-                  if (getBridge() != null) {
-                      WebView webView = getBridge().getWebView();
-                      if (webView != null) {
-                          webView.addJavascriptInterface(new DeviceInfoBridge(), "AndroidDeviceInfo");
-                      }
+                  WebView webView = getAppWebView();
+                  if (webView == null) return;
+                  if (!webViewPrepared && !contentRevealed) {
+                      webViewPrepared = true;
+                      webView.setBackgroundColor(Color.TRANSPARENT);
+                      webView.setAlpha(0f);
+                  }
+                  if (!bridgeInstalled) {
+                      webView.addJavascriptInterface(new DeviceInfoBridge(this), "AndroidDeviceInfo");
+                      bridgeInstalled = true;
                   }
               }
 
-              @Override
-              public void onStart() {
-                  installDeviceInfoBridge();
-                  super.onStart();
+              private void revealContent() {
+                  mainHandler.post(() -> {
+                      if (contentRevealed || isFinishing() || isDestroyed()) return;
+                      WebView webView = getAppWebView();
+                      if (webView == null) {
+                          mainHandler.postDelayed(this::revealContent, 150L);
+                          return;
+                      }
+                      if (!webViewPrepared) {
+                          webViewPrepared = true;
+                          webView.setBackgroundColor(Color.TRANSPARENT);
+                          webView.setAlpha(0f);
+                      }
+                      contentRevealed = true;
+                      mainHandler.removeCallbacks(revealFallback);
+                      mainHandler.removeCallbacks(bridgeRetry);
+                      webView.animate().alpha(1f).setDuration(360L).start();
+                  });
+              }
 
-                  if (getBridge() != null) {
-                      WebView webView = getBridge().getWebView();
+              @Override public void onStart() {
+                  super.onStart();
+                  mainHandler.post(bridgeRetry);
+                  WebView webView = getAppWebView();
+                  if (webView != null) {
                       webView.resumeTimers();
                       webView.onResume();
                   }
               }
 
-              @Override
-              public void onStop() {
-                  if (getBridge() != null) {
-                      WebView webView = getBridge().getWebView();
+              @Override public void onStop() {
+                  WebView webView = getAppWebView();
+                  if (webView != null) {
                       webView.onPause();
                       webView.pauseTimers();
                   }
-
                   super.onStop();
               }
 
+              @Override protected void onDestroy() {
+                  mainHandler.removeCallbacks(bridgeRetry);
+                  mainHandler.removeCallbacks(revealFallback);
+                  super.onDestroy();
+              }
+
               public static class DeviceInfoBridge {
-                  @JavascriptInterface
-                  public String getSocModel() {
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                          return Build.SOC_MODEL == null ? "" : Build.SOC_MODEL;
-                      }
+                  private final MainActivity activity;
+                  DeviceInfoBridge(MainActivity activity) { this.activity = activity; }
+                  @JavascriptInterface public void onAppReady() { activity.revealContent(); }
+                  @JavascriptInterface public String getSocModel() {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return Build.SOC_MODEL == null ? "" : Build.SOC_MODEL;
                       return "";
                   }
-
               }
           }
           EOF
